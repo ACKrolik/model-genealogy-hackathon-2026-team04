@@ -72,5 +72,24 @@ If a mapped reference can't be scored (gated, too large for the GPU budget), tha
 
 Feature, as L2b but per-student reference: closegap = bpb_ref(student's map) - bpb_student, z within student. Rung L2c_+closeref = prior + raw_z + closegap. Selection rule unchanged (teacher-level LPO Brier on the 7 dev publics, simplest within 0.005). Lockbox untouched.
 
+## Addendum 5b (NOVA, 14:50 PT, still BEFORE any result for this rung): SUPERSEDES addendum 5's map
+Endorsed by Anna (via MIRA/ATLAS 14:40). Rung renamed **L2c_+familyref**, feature `famref_gap` (bits-per-byte, as L2b).
+
+RULE (from the student's OWN config only): the reference is the closest open release from the same vendor with a DIFFERENT weight config. Prefer a different size of the SAME generation; otherwise the previous generation.
+
+Justification: chosen by a public rule from the student's own config; never the same config (Henry 14:38 bans only "the exact same weight config and implementation"); it transfers to new releases.
+
+Map (fixed now):
+
+| student config | reference |
+|---|---|
+| Gemma4 ~12B (unified) | google/gemma-4-31B |
+| Gemma4 ~31B | google/gemma-4-12B (both cached) |
+| gpt-oss-20b | openai/gpt-oss-120b |
+| Apertus v1.5 8B | the other Apertus v1.5 size (70B) |
+| Llama-3.x ~70B (weights-only) | meta-llama/Llama-3.1-8B-Instruct |
+
+A reference that can't be scored falls back to Qwen (logged). Qwen L2b stays as the cross-vendor variant. Addendum 5's Gemma-3 map is withdrawn and was never run.
+
 ## Disclosure at commit time (added by ATLAS, 14:19 PT)
 NOVA, the author, wrote the rules above without seeing any real isolation result. The orchestrator (ATLAS) had already received some node held-out numbers at about 14:15 PT, before this commit: own raw-z 64.62 vs global prior 63.13; raw-z+xcap 64.25; TF-IDF own-output z 62.80 (7 public students, twins grouped). These numbers did not inform the rules above, but they were known to the team when the file was committed.
