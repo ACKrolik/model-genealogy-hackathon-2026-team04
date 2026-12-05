@@ -143,3 +143,11 @@
 - **Use if GO:** one pre-declared change for the 14:35 official, either p_mix replacing the prior for gemma4_unified_text privates, or p_mix entering NOVA's ensemble as a feature (chosen by LPO Brier, per the slot policy). Twin-copy (cos ≥ 0.999) still takes precedence.
 - Apertus p_mix is unvalidated. It can be submitted only if the Gemma-12B gate passes, and is flagged as unvalidated in the writeup.
 
+### Deviation: twin evidence invalid (logged 13:19 PT, 2026-12-05)
+- **The bug:** the node found that `cohort_delta.py` mishandled the square MoE expert tensors in gpt-oss. Square tensors can't be detected as transposed from their shape alone, so the base was subtracted in the wrong orientation. As a result, the gpt-oss raw delta cosines were inflated to ~1 for every pair.
+- **Consequence:** 4664657d's "cos 1.000" was an artefact. Excluding down_proj, its cosines were 0.984 / 0.968. The corrected scan finds **0 private-public pairs at cos ≥ 0.999** in any family, so 4664657d is **not** a weight twin.
+- So the twin-copy rule's first application (Addendum 1, official #2) rested on a buggy cosine. Official #2's +1.33 private gain (69.92 → 71.25) came from the cell changes, not from a valid twin match.
+- Under the corrected scan the twin rule (cos ≥ 0.999, Addendum 2) currently fires on no student. It stays declared as written.
+- Addendum 3's twin collapse in mixture.py uses the corrected `sim_<family>.csv`.
+- <fill: corrected cosine for 4664657d when it lands>
+
