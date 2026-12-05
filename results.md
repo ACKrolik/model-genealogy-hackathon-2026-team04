@@ -17,3 +17,18 @@ Machine-readable dry-run log: `lineage/outputs/sprint/dry_runs.jsonl` (ignored).
 | 12:45 | dry (in-sample) | `submission_liftv2_lift_resid_all.json` | 88.08 | | same, lift residual after family mean, optimistic | Felix (lift v2) |
 | 12:54 | dry | `submission_liftv2_cohort_hedge_all.json` | 81.50 | | official #2 file (`family_prior_twin4664_only.json`) plus hedges on 15 private students from lift twin/cohort leads; public unchanged by construction; NOT submitted; outside the PREREG twin rule (cos < 0.999) | Felix (lift v2) |
 | 12:57 | dry | `submission_liftv2_cohort_hedge_on_ctrl_de73_all.json` | 81.50 | | same 15 private hedges on top of `official/twin4664_ctrl_de73.json`; public unchanged by construction; NOT submitted | Felix (lift v2) |
+
+## Official submissions
+
+Source: `team/writeup/FACTS.md` (section 3 and item 16d) and `team/officials/`. The best official counts for ranking.
+
+| # | Time (PT) | Prediction file | Public | Private | Change vs previous | Approved |
+|---|---|---|---|---|---|---|
+| 1 | 12:03 | `team/officials/family_prior.json` | 81.50 (in-sample) | 69.92 | family prior (per-family public-label rate shrunk to the pooled rate); public controls empty; llama405 dropped | Anna + Felix |
+| 2 | 12:35 | `team/officials/family_prior_twin4664_only.json` | 81.50 | 71.25 | #1 + 4664657d given its public gpt-oss twins' recipe (twin evidence later shown to be a cohort bug) | Anna + Felix |
+| 3 | 13:05 | `team/officials/twin4664_ctrl_de73.json` | 81.50 | 72.19 | #2 + de732cc1 set to empty (identical to Apertus-v1.5-8B instruct) | standing OK |
+| 4 | 13:35 | `team/officials/o4_liftcc_reffree.json` | 88.11 (in-sample) | **72.91 (best)** | #3 + sibling-contrast likelihood lift (lift_cc) | Anna |
+| 5 | 14:46 | `candidate_isolation_v1_rawz.json` (not yet in `team/officials/`) | 77.08 | 70.77 | isolation v1: own raw-z + global prior + one global calibration; standalone, not built on #4 | Anna + Felix |
+| 6 | 15:17 | sha 67830a35 (not yet in `team/officials/`) | 88.11 (in-sample) | 69.25 | #4 + pooled presence (h1) + exact-twin rule | |
+
+Note: the 12:03 row in the log above says "family prior + gpt-oss twin evidence"; the twin copy was only added in #2.
