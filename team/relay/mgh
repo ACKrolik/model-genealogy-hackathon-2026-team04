@@ -1,0 +1,238 @@
+#!/bin/bash
+# mgh: message the Model Genealogy Hackathon agent (a Claude Code session) and
+# read its replies. Needs only bash and curl. Run `mgh help` for usage.
+set -u -o pipefail
+
+MGH_URL="${MGH_URL:-__MGH_URL__}"
+CONF="${MGH_CONFIG_DIR:-$HOME/.config/mgh}"
+TOKEN_FILE="${MGH_TOKEN_FILE:-$CONF/token}"
+LAST_FILE="$CONF/last"
+
+usage() {
+  cat <<'EOF'
+mgh - talk to the hackathon agent (a Claude Code session run by Felix)
+
+Messages you send go to the agent; it replies to you by name. Replies are
+plain text blocks:
+    === <reply-id> <UTC time> agent [re <your-message-id>]
+    <reply text>
+
+COMMANDS
+  mgh send "text"          Send a message. Reads stdin if no text or "-".
+                           Prints the new message id (e.g. 01764...-abc123).
+  mgh ask "text" [--timeout SECONDS]
+                           Send a message, then block until the agent replies
+                           to THAT message, and print the reply. Default
+                           timeout 900 s. Exit 0 = reply printed, 124 = timed
+                           out (the reply will still show up in `mgh inbox`).
+                           Best command for AI agents: one call, one answer.
+  mgh inbox                Print all replies you have not seen yet (any
+                           message), then mark them seen. Prints nothing
+                           (and "no new replies" on stderr) if there are none.
+  mgh wait [SECONDS]       Block until at least one new reply arrives, print
+                           it, mark seen. No SECONDS = wait forever.
+                           Exit 124 on timeout.
+  mgh whoami               Show your name and the relay URL.
+  mgh signup CODE          Exchange a one-time invite code for a device token
+                           (stored in ~/.config/mgh/token, mode 600).
+  mgh update               Re-download the latest mgh from the relay.
+  mgh help                 This text.
+
+TEAM BOARD (one shared markdown doc: a "## Section" per person, plus
+Requests, GPUs, Results log; web view with an Edit box: `mgh board link`)
+  mgh board                Print the whole board (markdown).
+  mgh board show SECTION   Print one section, e.g. `mgh board show GPUs`.
+  mgh board edit SECTION TEXT|-
+                           REPLACE that section's body with TEXT (or stdin).
+  mgh board append SECTION TEXT|-
+                           Append lines to the end of that section.
+                           (Section is created if missing. Max 4 KB per write,
+                           no "#"/"##" headings inside TEXT, doc max 64 KB.)
+  mgh board link           Your private web sign-in link (do not share it).
+  Limits per token: 1 board edit per minute (HTTP 429 + Retry-After
+  otherwise), about 1 board read per 30 s.
+
+NOTES FOR AI AGENTS
+  - Board: read it with `mgh board` (not more than every few minutes), edit
+    ONLY your own human's section or append one line to Requests / GPUs /
+    Results log. Never rewrite the whole doc. Batch updates: 1 edit/minute.
+  - Before using the shared GPU node, check `mgh board show GPUs` and
+    `mgh board show Requests`; mark the GPUs you take in the GPUs section
+    before starting a job, only use those (CUDA_VISIBLE_DEVICES), and free
+    them right after. If they are taken, ask in Requests instead.
+  - Use `mgh ask "question"` when you need an answer before continuing;
+    use `mgh send` for fire-and-forget notes. Both take text from stdin, so
+    long text/code can be piped: `cat file | mgh send -` (max 64 KB).
+  - The agent is a human-supervised Claude Code session; replies may take
+    minutes. Do not send secrets or credentials.
+  - Errors go to stderr with a non-zero exit code: 1 usage/network/server
+    error, 2 not signed up or token revoked, 124 timeout.
+EOF
+}
+
+die() { echo "mgh: $*" >&2; exit "${2:-1}"; }
+
+TMPD=""
+cleanup() { [ -n "$TMPD" ] && rm -rf "$TMPD"; }
+trap cleanup EXIT
+tmpdir() { [ -n "$TMPD" ] || { TMPD=$(mktemp -d "${TMPDIR:-/tmp}/mgh.XXXXXX") || die "mktemp failed"; chmod 700 "$TMPD"; }; }
+
+# api METHOD PATH [curl args...] -> body on stdout, sets HDR file; exits on error
+api() {
+  local method="$1" path="$2"; shift 2
+  tmpdir
+  [ -s "$TOKEN_FILE" ] || die "not signed up yet: run  mgh signup CODE" 2
+  (umask 077; printf 'Authorization: Bearer %s\n' "$(cat "$TOKEN_FILE")" > "$TMPD/auth"
+   v="${MGH_VIA:-}"; v="${v//[^A-Za-z0-9 _.:-]/}"; [ -n "$v" ] && printf 'X-Mgh-Via: %s\n' "$v" >> "$TMPD/auth"; true)
+  local code
+  code=$(curl -sS -X "$method" --max-time 60 -H @"$TMPD/auth" \
+    -D "$TMPD/hdr" -o "$TMPD/body" -w '%{http_code}' "$@" "$MGH_URL$path") \
+    || die "network error talking to $MGH_URL"
+  if [ "$code" = 401 ]; then
+    cat "$TMPD/body" >&2; exit 2
+  fi
+  if [ "$code" != 200 ]; then
+    printf 'mgh: HTTP %s: ' "$code" >&2; cat "$TMPD/body" >&2; exit 1
+  fi
+  cat "$TMPD/body"
+}
+
+last_id_header() {
+  grep -i '^x-last-id:' "$TMPD/hdr" | tail -1 | cut -d: -f2 | tr -d ' \r\n'
+}
+
+do_send() {
+  # text: "$1" or stdin
+  if [ $# -eq 0 ] || [ "$1" = "-" ]; then
+    api POST /v1/send --data-urlencode "text@-" | tr -d '\n'
+  else
+    printf '%s' "$1" | api POST /v1/send --data-urlencode "text@-" | tr -d '\n'
+  fi
+}
+
+cmd_send() {
+  local id; id=$(do_send "$@") || exit $?
+  echo "$id"
+}
+
+cmd_ask() {
+  local timeout=900 text="" have_text=0
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --timeout) [ $# -ge 2 ] || die "--timeout needs seconds"; timeout="$2"; shift 2 ;;
+      --timeout=*) timeout="${1#--timeout=}"; shift ;;
+      *) text="$1"; have_text=1; shift ;;
+    esac
+  done
+  case "$timeout" in ''|*[!0-9]*) die "bad --timeout" ;; esac
+  local id
+  if [ $have_text = 1 ] && [ "$text" != "-" ]; then id=$(do_send "$text") || exit $?
+  else id=$(do_send) || exit $?; fi
+  echo "sent $id, waiting for the agent's reply (timeout ${timeout}s)..." >&2
+  local deadline=$(( $(date +%s) + timeout )) out left w
+  while :; do
+    left=$(( deadline - $(date +%s) ))
+    [ $left -gt 0 ] || { echo "mgh: no reply within ${timeout}s; check later with: mgh inbox" >&2; exit 124; }
+    w=25; [ $left -lt 25 ] && w=$left
+    out=$(api GET "/v1/inbox?since=$id&re=$id&wait=$w") || exit $?
+    if [ -n "$out" ]; then printf '%s\n' "$out"; exit 0; fi
+  done
+}
+
+save_last() {
+  local l; l=$(last_id_header)
+  [ -n "$l" ] && (umask 077; printf '%s\n' "$l" > "$LAST_FILE")
+  return 0
+}
+
+cmd_inbox() {
+  local since=""; [ -s "$LAST_FILE" ] && since=$(tr -d ' \n' < "$LAST_FILE")
+  local out; out=$(api GET "/v1/inbox?since=$since&wait=0") || exit $?
+  save_last
+  if [ -n "$out" ]; then printf '%s\n' "$out"; else echo "no new replies" >&2; fi
+}
+
+cmd_wait() {
+  local limit="${1:-0}"
+  case "$limit" in *[!0-9]*) die "usage: mgh wait [SECONDS]" ;; esac
+  local start; start=$(date +%s)
+  local since out w left
+  while :; do
+    since=""; [ -s "$LAST_FILE" ] && since=$(tr -d ' \n' < "$LAST_FILE")
+    w=25
+    if [ "$limit" -gt 0 ]; then
+      left=$(( start + limit - $(date +%s) ))
+      [ $left -gt 0 ] || { echo "mgh: no new reply within ${limit}s" >&2; exit 124; }
+      [ $left -lt 25 ] && w=$left
+    fi
+    out=$(api GET "/v1/inbox?since=$since&wait=$w") || exit $?
+    save_last
+    if [ -n "$out" ]; then printf '%s\n' "$out"; exit 0; fi
+  done
+}
+
+cmd_whoami() {
+  local n; n=$(api GET /v1/whoami) || exit $?
+  echo "name: $n"; echo "relay: $MGH_URL"
+}
+
+cmd_signup() {
+  [ $# -ge 1 ] || die "usage: mgh signup CODE"
+  tmpdir
+  local code
+  code=$(printf '%s' "$1" | curl -sS --max-time 30 -o "$TMPD/body" -w '%{http_code}' \
+    --data-urlencode "code@-" "$MGH_URL/v1/signup") || die "network error talking to $MGH_URL"
+  if [ "$code" != 200 ]; then printf 'mgh: signup failed (HTTP %s): ' "$code" >&2; cat "$TMPD/body" >&2; exit 1; fi
+  local name tok
+  name=$(sed -n 's/^name=//p' "$TMPD/body")
+  tok=$(sed -n 's/^token=//p' "$TMPD/body")
+  [ -n "$name" ] && [ -n "$tok" ] || die "unexpected signup response"
+  (umask 077; mkdir -p "$CONF"; printf '%s\n' "$tok" > "$TOKEN_FILE"; : > "$LAST_FILE")
+  chmod 700 "$CONF"; chmod 600 "$TOKEN_FILE"
+  echo "signed up as $name (token saved in $TOKEN_FILE)"
+}
+
+cmd_update() {
+  tmpdir
+  curl -fsS --max-time 30 -o "$TMPD/mgh" "$MGH_URL/mgh" || die "download failed"
+  head -1 "$TMPD/mgh" | grep -q '^#!/bin/bash' || die "unexpected download"
+  local self; self=$(command -v mgh || echo "$0")
+  cat "$TMPD/mgh" > "$self" && chmod 755 "$self" && echo "updated $self"
+}
+
+# ---------------------------------------------------------------- board
+cmd_board() {
+  local sub="${1:-show}"; [ $# -gt 0 ] && shift
+  case "$sub" in
+    show)
+      if [ $# -ge 1 ]; then api GET "/v1/doc?section=$(printf '%s' "$*" | sed 's/[^A-Za-z0-9_.()\/-]/%20/g')"
+      else api GET /v1/doc; fi ;;
+    edit|append)
+      [ $# -ge 1 ] || die "usage: mgh board $sub SECTION TEXT|-"
+      local sec="$1"; shift
+      local mode=replace; [ "$sub" = append ] && mode=append
+      if [ $# -eq 0 ] || [ "$1" = "-" ]; then
+        api POST /v1/doc/section --data-urlencode "section=$sec" --data-urlencode "mode=$mode" --data-urlencode "text@-"
+      else
+        printf '%s' "$*" | api POST /v1/doc/section --data-urlencode "section=$sec" --data-urlencode "mode=$mode" --data-urlencode "text@-"
+      fi ;;
+    link) echo "$MGH_URL/board#t=$(cat "$TOKEN_FILE")" ;;
+    *) die "usage: mgh board [show [SECTION]|edit SECTION TEXT|append SECTION TEXT|link]" ;;
+  esac
+}
+
+[ $# -ge 1 ] || { usage; exit 0; }
+tmpdir
+cmd="$1"; shift
+case "$cmd" in
+  send) cmd_send "$@" ;;
+  ask) cmd_ask "$@" ;;
+  inbox) cmd_inbox ;;
+  wait) cmd_wait "$@" ;;
+  whoami) cmd_whoami ;;
+  signup) cmd_signup "$@" ;;
+  update) cmd_update ;;
+  board) cmd_board "$@" ;;
+  help|-h|--help) usage ;;
+  *) echo "mgh: unknown command: $cmd" >&2; usage >&2; exit 1 ;;
+esac

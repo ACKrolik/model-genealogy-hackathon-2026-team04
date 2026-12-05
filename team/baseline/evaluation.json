@@ -1,0 +1,283 @@
+{
+  "official_score": null,
+  "warning": "Scoring formula absent from supplied JS; Brier/log loss are diagnostics only. Lower is better.",
+  "log_loss_clip": 1e-15,
+  "public_students": 9,
+  "cells_per_student": 36,
+  "strategies": {
+    "empirical": {
+      "loo": {
+        "mean": {
+          "brier": 0.0703125,
+          "log_loss_nats_clipped_1e-15": 0.4037446252215613
+        },
+        "per_student": {
+          "henryac/1332faafd21c4f19a6ed208fd74dd9dd": {
+            "brier": 0.03515625,
+            "log_loss_nats_clipped_1e-15": 0.11998491221030812
+          },
+          "henryac/378bfb1c096146f58c5224584dffc505": {
+            "brier": 0.1328125,
+            "log_loss_nats_clipped_1e-15": 1.250451971705988
+          },
+          "henryac/397bf05a05d141c2a3460640ebe2f226": {
+            "brier": 0.0625,
+            "log_loss_nats_clipped_1e-15": 0.1872173602283756
+          },
+          "henryac/5ea7dcfd35dc4b9d82f3d8a801486928": {
+            "brier": 0.0625,
+            "log_loss_nats_clipped_1e-15": 0.1872173602283756
+          },
+          "henryac/d0f25bd646a345d3823c4b1b238c7103": {
+            "brier": 0.09375,
+            "log_loss_nats_clipped_1e-15": 1.1509097789710963
+          },
+          "henryac/d3b3835d3dc148b9a89afae76e9b559a": {
+            "brier": 0.06640625,
+            "log_loss_nats_clipped_1e-15": 0.19520852890759172
+          },
+          "henryac/f1321ca9de0140ae86ae18a27c821e39": {
+            "brier": 0.03515625,
+            "log_loss_nats_clipped_1e-15": 0.11998491221030812
+          },
+          "henryac/fc7a68f0c333419bad1899a077b74179": {
+            "brier": 0.06640625,
+            "log_loss_nats_clipped_1e-15": 0.19520852890759172
+          },
+          "henryac/fe289b95ac2a4133860f62031ced63dd": {
+            "brier": 0.078125,
+            "log_loss_nats_clipped_1e-15": 0.2275182736244162
+          }
+        }
+      },
+      "leave_duplicate_recipe_out": {
+        "mean": {
+          "brier": 0.07695578231292516,
+          "log_loss_nats_clipped_1e-15": 0.6169777208915401
+        },
+        "per_student": {
+          "henryac/1332faafd21c4f19a6ed208fd74dd9dd": {
+            "brier": 0.04591836734693877,
+            "log_loss_nats_clipped_1e-15": 0.1447209707642777
+          },
+          "henryac/378bfb1c096146f58c5224584dffc505": {
+            "brier": 0.1328125,
+            "log_loss_nats_clipped_1e-15": 1.250451971705988
+          },
+          "henryac/397bf05a05d141c2a3460640ebe2f226": {
+            "brier": 0.0816326530612245,
+            "log_loss_nats_clipped_1e-15": 1.122030232189311
+          },
+          "henryac/5ea7dcfd35dc4b9d82f3d8a801486928": {
+            "brier": 0.0816326530612245,
+            "log_loss_nats_clipped_1e-15": 1.122030232189311
+          },
+          "henryac/d0f25bd646a345d3823c4b1b238c7103": {
+            "brier": 0.09375,
+            "log_loss_nats_clipped_1e-15": 1.1509097789710963
+          },
+          "henryac/d3b3835d3dc148b9a89afae76e9b559a": {
+            "brier": 0.06640625,
+            "log_loss_nats_clipped_1e-15": 0.19520852890759172
+          },
+          "henryac/f1321ca9de0140ae86ae18a27c821e39": {
+            "brier": 0.04591836734693877,
+            "log_loss_nats_clipped_1e-15": 0.1447209707642777
+          },
+          "henryac/fc7a68f0c333419bad1899a077b74179": {
+            "brier": 0.06640625,
+            "log_loss_nats_clipped_1e-15": 0.19520852890759172
+          },
+          "henryac/fe289b95ac2a4133860f62031ced63dd": {
+            "brier": 0.078125,
+            "log_loss_nats_clipped_1e-15": 0.2275182736244162
+          }
+        }
+      }
+    },
+    "global_jeffreys": {
+      "loo": {
+        "mean": {
+          "brier": 0.07098765432098766,
+          "log_loss_nats_clipped_1e-15": 0.24366788832175543
+        },
+        "per_student": {
+          "henryac/1332faafd21c4f19a6ed208fd74dd9dd": {
+            "brier": 0.04012345679012346,
+            "log_loss_nats_clipped_1e-15": 0.1678688117043375
+          },
+          "henryac/378bfb1c096146f58c5224584dffc505": {
+            "brier": 0.1258573388203018,
+            "log_loss_nats_clipped_1e-15": 0.3871887774778587
+          },
+          "henryac/397bf05a05d141c2a3460640ebe2f226": {
+            "brier": 0.06412894375857339,
+            "log_loss_nats_clipped_1e-15": 0.22352103395091502
+          },
+          "henryac/5ea7dcfd35dc4b9d82f3d8a801486928": {
+            "brier": 0.06412894375857339,
+            "log_loss_nats_clipped_1e-15": 0.22352103395091502
+          },
+          "henryac/d0f25bd646a345d3823c4b1b238c7103": {
+            "brier": 0.09156378600823045,
+            "log_loss_nats_clipped_1e-15": 0.30572560698933493
+          },
+          "henryac/d3b3835d3dc148b9a89afae76e9b559a": {
+            "brier": 0.06755829903978053,
+            "log_loss_nats_clipped_1e-15": 0.23050199029205132
+          },
+          "henryac/f1321ca9de0140ae86ae18a27c821e39": {
+            "brier": 0.04012345679012346,
+            "log_loss_nats_clipped_1e-15": 0.1678688117043375
+          },
+          "henryac/fc7a68f0c333419bad1899a077b74179": {
+            "brier": 0.06755829903978053,
+            "log_loss_nats_clipped_1e-15": 0.23050199029205132
+          },
+          "henryac/fe289b95ac2a4133860f62031ced63dd": {
+            "brier": 0.07784636488340194,
+            "log_loss_nats_clipped_1e-15": 0.2563129385339975
+          }
+        }
+      },
+      "leave_duplicate_recipe_out": {
+        "mean": {
+          "brier": 0.07714144185337601,
+          "log_loss_nats_clipped_1e-15": 0.2631464947245725
+        },
+        "per_student": {
+          "henryac/1332faafd21c4f19a6ed208fd74dd9dd": {
+            "brier": 0.05078125,
+            "log_loss_nats_clipped_1e-15": 0.19563240772222484
+          },
+          "henryac/378bfb1c096146f58c5224584dffc505": {
+            "brier": 0.1258573388203018,
+            "log_loss_nats_clipped_1e-15": 0.3871887774778587
+          },
+          "henryac/397bf05a05d141c2a3460640ebe2f226": {
+            "brier": 0.08116319444444445,
+            "log_loss_nats_clipped_1e-15": 0.2834111667457045
+          },
+          "henryac/5ea7dcfd35dc4b9d82f3d8a801486928": {
+            "brier": 0.08116319444444445,
+            "log_loss_nats_clipped_1e-15": 0.2834111667457045
+          },
+          "henryac/d0f25bd646a345d3823c4b1b238c7103": {
+            "brier": 0.09156378600823045,
+            "log_loss_nats_clipped_1e-15": 0.30572560698933493
+          },
+          "henryac/d3b3835d3dc148b9a89afae76e9b559a": {
+            "brier": 0.06755829903978053,
+            "log_loss_nats_clipped_1e-15": 0.23050199029205132
+          },
+          "henryac/f1321ca9de0140ae86ae18a27c821e39": {
+            "brier": 0.05078125,
+            "log_loss_nats_clipped_1e-15": 0.19563240772222484
+          },
+          "henryac/fc7a68f0c333419bad1899a077b74179": {
+            "brier": 0.06755829903978053,
+            "log_loss_nats_clipped_1e-15": 0.23050199029205132
+          },
+          "henryac/fe289b95ac2a4133860f62031ced63dd": {
+            "brier": 0.07784636488340194,
+            "log_loss_nats_clipped_1e-15": 0.2563129385339975
+          }
+        }
+      }
+    },
+    "architecture_strength4": {
+      "loo": {
+        "mean": {
+          "brier": 0.06564353333672035,
+          "log_loss_nats_clipped_1e-15": 0.22228178536889084
+        },
+        "per_student": {
+          "henryac/1332faafd21c4f19a6ed208fd74dd9dd": {
+            "brier": 0.047668038408779145,
+            "log_loss_nats_clipped_1e-15": 0.17385366666050822
+          },
+          "henryac/378bfb1c096146f58c5224584dffc505": {
+            "brier": 0.12872466087486664,
+            "log_loss_nats_clipped_1e-15": 0.4010492249522524
+          },
+          "henryac/397bf05a05d141c2a3460640ebe2f226": {
+            "brier": 0.04104252400548697,
+            "log_loss_nats_clipped_1e-15": 0.16064391901147354
+          },
+          "henryac/5ea7dcfd35dc4b9d82f3d8a801486928": {
+            "brier": 0.04104252400548697,
+            "log_loss_nats_clipped_1e-15": 0.16064391901147354
+          },
+          "henryac/d0f25bd646a345d3823c4b1b238c7103": {
+            "brier": 0.10319501600365798,
+            "log_loss_nats_clipped_1e-15": 0.32812491411612293
+          },
+          "henryac/d3b3835d3dc148b9a89afae76e9b559a": {
+            "brier": 0.04957323578722756,
+            "log_loss_nats_clipped_1e-15": 0.17140201216592502
+          },
+          "henryac/f1321ca9de0140ae86ae18a27c821e39": {
+            "brier": 0.05212620027434842,
+            "log_loss_nats_clipped_1e-15": 0.17710346170233915
+          },
+          "henryac/fc7a68f0c333419bad1899a077b74179": {
+            "brier": 0.04957323578722756,
+            "log_loss_nats_clipped_1e-15": 0.17140201216592502
+          },
+          "henryac/fe289b95ac2a4133860f62031ced63dd": {
+            "brier": 0.07784636488340194,
+            "log_loss_nats_clipped_1e-15": 0.2563129385339975
+          }
+        }
+      },
+      "leave_duplicate_recipe_out": {
+        "mean": {
+          "brier": 0.07620247061762266,
+          "log_loss_nats_clipped_1e-15": 0.25408780163462574
+        },
+        "per_student": {
+          "henryac/1332faafd21c4f19a6ed208fd74dd9dd": {
+            "brier": 0.054976851851851846,
+            "log_loss_nats_clipped_1e-15": 0.19245176688309812
+          },
+          "henryac/378bfb1c096146f58c5224584dffc505": {
+            "brier": 0.12872466087486664,
+            "log_loss_nats_clipped_1e-15": 0.4010492249522524
+          },
+          "henryac/397bf05a05d141c2a3460640ebe2f226": {
+            "brier": 0.08116319444444445,
+            "log_loss_nats_clipped_1e-15": 0.2834111667457045
+          },
+          "henryac/5ea7dcfd35dc4b9d82f3d8a801486928": {
+            "brier": 0.08116319444444445,
+            "log_loss_nats_clipped_1e-15": 0.2834111667457045
+          },
+          "henryac/d0f25bd646a345d3823c4b1b238c7103": {
+            "brier": 0.10319501600365798,
+            "log_loss_nats_clipped_1e-15": 0.32812491411612293
+          },
+          "henryac/d3b3835d3dc148b9a89afae76e9b559a": {
+            "brier": 0.04957323578722756,
+            "log_loss_nats_clipped_1e-15": 0.17140201216592502
+          },
+          "henryac/f1321ca9de0140ae86ae18a27c821e39": {
+            "brier": 0.05960648148148148,
+            "log_loss_nats_clipped_1e-15": 0.199225012402902
+          },
+          "henryac/fc7a68f0c333419bad1899a077b74179": {
+            "brier": 0.04957323578722756,
+            "log_loss_nats_clipped_1e-15": 0.17140201216592502
+          },
+          "henryac/fe289b95ac2a4133860f62031ced63dd": {
+            "brier": 0.07784636488340194,
+            "log_loss_nats_clipped_1e-15": 0.2563129385339975
+          }
+        }
+      }
+    }
+  },
+  "all_zero_diagnostic": {
+    "brier": 0.08333333333333333,
+    "log_loss_nats_clipped_1e-15": 2.878231366242557
+  }
+}

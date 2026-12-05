@@ -1,0 +1,17 @@
+# OpenTofu
+.terraform/
+*.tfstate
+*.tfstate.*
+tfplan
+*.tfplan
+crash.log
+# secrets and local
+.env*
+*.pem
+.DS_Store
+.vscode/
+.idea/
+__pycache__/
+.venv/
+node_modules/
+infra/tofu/terraform.tfvars

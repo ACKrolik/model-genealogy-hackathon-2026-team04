@@ -1,0 +1,111 @@
+#!/bin/bash
+# mgh-admin: the agent side of the mgh relay (read teammates' messages, reply,
+# invite). Admin token: line `mgh-relay-admin-token=` in ~/.env (never printed).
+set -u -o pipefail
+
+URL="${MGH_RELAY_URL:-https://mgh-relay-818798931257.us-central1.run.app}"
+STATE="${MGH_ADMIN_STATE:-$HOME/Library/Caches/mgh-relay}"
+LAST="$STATE/last"
+
+usage() {
+  cat <<'EOF'
+mgh-admin - agent side of the hackathon message relay
+
+  mgh-admin inbox                 New messages from teammates since last seen
+                                  (marks them seen). Format:
+                                  === <msg-id> <UTC time> <name>\n<text>
+  mgh-admin wait [SECONDS]        Block until a new message arrives, print it.
+                                  No SECONDS = forever; exit 124 on timeout.
+  mgh-admin all                   Every message ever (does not change state).
+  mgh-admin reply NAME [--re MSGID] TEXT|-
+                                  Reply to NAME (TEXT or stdin). --re ties it to
+                                  a message so that teammate's `mgh ask` returns.
+  mgh-admin invite NAME           New single-use invite code for NAME
+                                  ([a-z0-9-]{1,32}); a new invite for an existing
+                                  name replaces that device's token on signup.
+  mgh-admin revoke NAME           Disable NAME's token now.
+  mgh-admin users                 List users.
+  mgh-admin install-line CODE     Print the one-line install command for CODE.
+  mgh-admin board [show|edit|append|link] ...
+                                  Team board doc, same syntax as `mgh board`,
+                                  acting as felix-agent.
+EOF
+}
+
+die() { echo "mgh-admin: $*" >&2; exit "${2:-1}"; }
+
+TMPD=$(mktemp -d "${TMPDIR:-/tmp}/mgh-admin.XXXXXX") || die "mktemp failed"
+chmod 700 "$TMPD"
+trap 'rm -rf "$TMPD"' EXIT
+mkdir -p "$STATE"; chmod 700 "$STATE"
+
+tok=$(grep '^mgh-relay-admin-token=' "$HOME/.env" 2>/dev/null | tail -1 | cut -d= -f2-)
+[ -n "$tok" ] || die "no mgh-relay-admin-token in ~/.env"
+(umask 077; printf 'Authorization: Bearer %s\n' "$tok" > "$TMPD/auth"; printf '%s\n' "$tok" > "$TMPD/tok")
+unset tok
+
+api() {
+  local method="$1" path="$2"; shift 2
+  local code
+  code=$(curl -sS -X "$method" --max-time 60 -H @"$TMPD/auth" \
+    -D "$TMPD/hdr" -o "$TMPD/body" -w '%{http_code}' "$@" "$URL$path") || die "network error"
+  if [ "$code" != 200 ]; then printf 'mgh-admin: HTTP %s: ' "$code" >&2; cat "$TMPD/body" >&2; exit 1; fi
+  cat "$TMPD/body"
+}
+save_last() {
+  local l; l=$(grep -i '^x-last-id:' "$TMPD/hdr" | tail -1 | cut -d: -f2 | tr -d ' \r\n')
+  [ -n "$l" ] && printf '%s\n' "$l" > "$LAST"; return 0
+}
+since() { [ -s "$LAST" ] && tr -d ' \n' < "$LAST"; return 0; }
+
+[ $# -ge 1 ] || { usage; exit 0; }
+cmd="$1"; shift
+case "$cmd" in
+  inbox)
+    out=$(api GET "/v1/admin/messages?since=$(since)&wait=0") || exit $?
+    save_last
+    if [ -n "$out" ]; then printf '%s\n' "$out"; else echo "no new messages" >&2; fi ;;
+  all)
+    out=$(api GET "/v1/admin/messages?wait=0") || exit $?
+    printf '%s\n' "$out" ;;
+  wait)
+    limit="${1:-0}"; start=$(date +%s)
+    case "$limit" in *[!0-9]*) die "usage: mgh-admin wait [SECONDS]" ;; esac
+    while :; do
+      w=25
+      if [ "$limit" -gt 0 ]; then
+        left=$(( start + limit - $(date +%s) ))
+        [ $left -gt 0 ] || { echo "no new messages within ${limit}s" >&2; exit 124; }
+        [ $left -lt 25 ] && w=$left
+      fi
+      out=$(api GET "/v1/admin/messages?since=$(since)&wait=$w") || exit $?
+      save_last
+      if [ -n "$out" ]; then printf '%s\n' "$out"; exit 0; fi
+    done ;;
+  reply)
+    [ $# -ge 1 ] || die "usage: mgh-admin reply NAME [--re MSGID] TEXT|-"
+    name="$1"; shift; re=""
+    if [ "${1:-}" = "--re" ]; then [ $# -ge 2 ] || die "--re needs an id"; re="$2"; shift 2; fi
+    if [ $# -eq 0 ] || [ "$1" = "-" ]; then
+      api POST /v1/admin/reply --data-urlencode "to=$name" --data-urlencode "re=$re" --data-urlencode "text@-"
+    else
+      printf '%s' "$*" | api POST /v1/admin/reply --data-urlencode "to=$name" --data-urlencode "re=$re" --data-urlencode "text@-"
+    fi ;;
+  invite)
+    [ $# -eq 1 ] || die "usage: mgh-admin invite NAME"
+    api POST /v1/admin/invite --data-urlencode "name=$1" ;;
+  revoke)
+    [ $# -eq 1 ] || die "usage: mgh-admin revoke NAME"
+    api POST /v1/admin/revoke --data-urlencode "name=$1" ;;
+  users) api GET /v1/admin/users ;;
+  board)
+    # team board: same commands as mgh, acting as felix-agent
+    MGH_URL="$URL" MGH_TOKEN_FILE="$TMPD/tok" MGH_VIA="${MGH_VIA:-}" \
+      bash "$(cd "$(dirname "$0")" && pwd)/mgh" "$cmd" "$@"
+    exit $? ;;
+  install-line)
+    [ $# -eq 1 ] || die "usage: mgh-admin install-line CODE"
+    echo "curl -fsSL $URL/install.sh | sh -s -- $1" ;;
+  help|-h|--help) usage ;;
+  *) usage >&2; exit 1 ;;
+esac

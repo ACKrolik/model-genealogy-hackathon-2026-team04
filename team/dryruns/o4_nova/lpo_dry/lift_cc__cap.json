@@ -1,0 +1,129 @@
+{
+ "henryac/1332faafd21c4f19a6ed208fd74dd9dd": {},
+ "henryac/378bfb1c096146f58c5224584dffc505": {
+  "reasoning": {
+   "beam": 0.0517,
+   "large": 0.1115,
+   "muse": 0.6617
+  },
+  "math": {
+   "beam": 0.079,
+   "large": 0.9124
+  },
+  "IF": {
+   "ergo": 0.0906,
+   "inkling": 0.0312,
+   "large": 0.908,
+   "maverick": 0.7689
+  },
+  "agentic": {
+   "large": 0.9689
+  }
+ },
+ "henryac/397bf05a05d141c2a3460640ebe2f226": {
+  "reasoning": {
+   "beam": 0.1228,
+   "large": 0.4674,
+   "muse": 0.1744
+  },
+  "math": {
+   "beam": 0.0719,
+   "large": 0.8603
+  },
+  "IF": {
+   "inkling": 0.3515,
+   "large": 0.7532,
+   "maverick": 0.6526
+  },
+  "agentic": {
+   "inkling": 0.2689,
+   "large": 0.9017
+  }
+ },
+ "henryac/5ea7dcfd35dc4b9d82f3d8a801486928": {
+  "reasoning": {
+   "beam": 0.1324,
+   "large": 0.4675,
+   "muse": 0.3838
+  },
+  "math": {
+   "beam": 0.0867,
+   "large": 0.8602
+  },
+  "IF": {
+   "inkling": 0.3548,
+   "large": 0.7856,
+   "maverick": 0.5526
+  },
+  "agentic": {
+   "inkling": 0.3254,
+   "large": 0.8741
+  }
+ },
+ "henryac/d0f25bd646a345d3823c4b1b238c7103": {
+  "reasoning": {
+   "beam": 0.7411,
+   "large": 0.1222
+  },
+  "math": {
+   "beam": 0.8387,
+   "large": 0.1687
+  },
+  "IF": {
+   "ergo": 0.075,
+   "inkling": 0.8246,
+   "large": 0.1023,
+   "maverick": 0.8006
+  },
+  "agentic": {
+   "inkling": 0.5784,
+   "large": 0.383
+  }
+ },
+ "henryac/d3b3835d3dc148b9a89afae76e9b559a": {
+  "reasoning": {
+   "beam": 0.3247,
+   "large": 0.0054,
+   "muse": 0.0767
+  },
+  "math": {
+   "beam": 0.6151,
+   "large": 0.5048
+  },
+  "IF": {
+   "ergo": 0.3155,
+   "inkling": 0.5691,
+   "large": 0.2116,
+   "maverick": 0.2905
+  },
+  "agentic": {
+   "inkling": 0.394,
+   "large": 0.8911
+  }
+ },
+ "henryac/f1321ca9de0140ae86ae18a27c821e39": {},
+ "henryac/fc7a68f0c333419bad1899a077b74179": {
+  "reasoning": {
+   "beam": 0.1535,
+   "ergo": 0.0089,
+   "muse": 0.2111
+  },
+  "math": {
+   "beam": 0.6165,
+   "large": 0.3393
+  },
+  "IF": {
+   "ergo": 0.5702,
+   "inkling": 0.3459,
+   "large": 0.086,
+   "maverick": 0.5942
+  },
+  "agentic": {
+   "ergo": 0.0109,
+   "inkling": 0.1462,
+   "large": 0.2155,
+   "maverick": 0.0059
+  }
+ },
+ "henryac/fe289b95ac2a4133860f62031ced63dd": {}
+}

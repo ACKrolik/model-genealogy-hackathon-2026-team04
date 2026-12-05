@@ -1,0 +1,218 @@
+{
+  "snapshot_recorded_at": "2026-12-05T19:01:56.794219+00:00",
+  "method": "curl GET; public answer keys use main as requested; metadata API sha records current revision",
+  "files": {
+    "data/answer_keys/1332faafd21c4f19a6ed208fd74dd9dd.json": {
+      "url": "https://huggingface.co/henryac/1332faafd21c4f19a6ed208fd74dd9dd/resolve/main/answer_key.json",
+      "sha256": "66eef55d2325a1f64f2df34d43f1608bd7253fda57464531fedafa7f1fa889be"
+    },
+    "data/answer_keys/378bfb1c096146f58c5224584dffc505.json": {
+      "url": "https://huggingface.co/henryac/378bfb1c096146f58c5224584dffc505/resolve/main/answer_key.json",
+      "sha256": "89aedf34e9e8d7ec8e8d3d5413471ce9cddb90935a424c1ce8143f43cfc662d6"
+    },
+    "data/answer_keys/397bf05a05d141c2a3460640ebe2f226.json": {
+      "url": "https://huggingface.co/henryac/397bf05a05d141c2a3460640ebe2f226/resolve/main/answer_key.json",
+      "sha256": "628e278577b4f290b5f82b04ff16c758fa511bb6dbf777c55ce90afea60619b2"
+    },
+    "data/answer_keys/5ea7dcfd35dc4b9d82f3d8a801486928.json": {
+      "url": "https://huggingface.co/henryac/5ea7dcfd35dc4b9d82f3d8a801486928/resolve/main/answer_key.json",
+      "sha256": "628e278577b4f290b5f82b04ff16c758fa511bb6dbf777c55ce90afea60619b2"
+    },
+    "data/answer_keys/d0f25bd646a345d3823c4b1b238c7103.json": {
+      "url": "https://huggingface.co/henryac/d0f25bd646a345d3823c4b1b238c7103/resolve/main/answer_key.json",
+      "sha256": "d0786d7effa93ce3405d8d23ee9887f3e0212f80123b65a950f50e4a42f2c9ff"
+    },
+    "data/answer_keys/d3b3835d3dc148b9a89afae76e9b559a.json": {
+      "url": "https://huggingface.co/henryac/d3b3835d3dc148b9a89afae76e9b559a/resolve/main/answer_key.json",
+      "sha256": "def02368b93ef298c9b550bbf3f26ac27af62cfedbd9074d8fa526bfae63b36a"
+    },
+    "data/answer_keys/f1321ca9de0140ae86ae18a27c821e39.json": {
+      "url": "https://huggingface.co/henryac/f1321ca9de0140ae86ae18a27c821e39/resolve/main/answer_key.json",
+      "sha256": "66eef55d2325a1f64f2df34d43f1608bd7253fda57464531fedafa7f1fa889be"
+    },
+    "data/answer_keys/fc7a68f0c333419bad1899a077b74179.json": {
+      "url": "https://huggingface.co/henryac/fc7a68f0c333419bad1899a077b74179/resolve/main/answer_key.json",
+      "sha256": "fbb1d15279a7da79d070c18af4aeb6017b00b9f241d9b9ac1d4a0285fb798b9a"
+    },
+    "data/answer_keys/fe289b95ac2a4133860f62031ced63dd.json": {
+      "url": "https://huggingface.co/henryac/fe289b95ac2a4133860f62031ced63dd/resolve/main/answer_key.json",
+      "sha256": "d19b9c1230a03785b1723d5c7e2d14ec1fcf2878e7962f8d976a807de99f1bc9"
+    },
+    "data/challenge.json": {
+      "url": "https://llmgenealogy.com/v1/challenge",
+      "sha256": "9657f5b89e8f79f2327e4f9d3eba7a828743a7e5f9ad91dfc747d0313c6296ab"
+    },
+    "data/models/038c3edbd43d4ae884748f31131f0254.json": {
+      "url": "https://huggingface.co/api/models/henryac/038c3edbd43d4ae884748f31131f0254",
+      "sha256": "898a0a7ef6b7c7cc4d2a7da0c0aab4e5e1ab0b590545b6bb04c03e29588f6100"
+    },
+    "data/models/1332faafd21c4f19a6ed208fd74dd9dd.json": {
+      "url": "https://huggingface.co/api/models/henryac/1332faafd21c4f19a6ed208fd74dd9dd",
+      "sha256": "874ae8f9024fefe5e7638ada7df4c02f85bcb188b576b1069129015a1b972ef0"
+    },
+    "data/models/13b7febb4f864556abf06fe96be0337b.json": {
+      "url": "https://huggingface.co/api/models/henryac/13b7febb4f864556abf06fe96be0337b",
+      "sha256": "3e8d44cb52a3cf405f3530d1f767cd446bb50de028e7c3dc0ce204fa965c4894"
+    },
+    "data/models/378bfb1c096146f58c5224584dffc505.json": {
+      "url": "https://huggingface.co/api/models/henryac/378bfb1c096146f58c5224584dffc505",
+      "sha256": "6a4fe8ffb11b164545a8f5c804fa43a5200a7849315b9054a4d076fa48b5cdd4"
+    },
+    "data/models/379dbc2a7ba14981b65ff07e023add7c.json": {
+      "url": "https://huggingface.co/api/models/henryac/379dbc2a7ba14981b65ff07e023add7c",
+      "sha256": "ec8b5c8d18e9a0bb8a7b736a3325f29e703b1cc89380d20c5186e2582afda848"
+    },
+    "data/models/397bf05a05d141c2a3460640ebe2f226.json": {
+      "url": "https://huggingface.co/api/models/henryac/397bf05a05d141c2a3460640ebe2f226",
+      "sha256": "3db1f6677c909587d3376bb580c41f0296b12d45d9d9924dac7e23c8a3552c22"
+    },
+    "data/models/3ebcc2a7150642e59fc8de8fb4899c5a.json": {
+      "url": "https://huggingface.co/api/models/henryac/3ebcc2a7150642e59fc8de8fb4899c5a",
+      "sha256": "cf6ad108195de2d3dd1da1c7a6692e1df6a4b789b83720ca80d25eb83d21071e"
+    },
+    "data/models/4664657db8f34f91801b8bcd2387c8b6.json": {
+      "url": "https://huggingface.co/api/models/henryac/4664657db8f34f91801b8bcd2387c8b6",
+      "sha256": "8e0db431db24fb9552c3a1728caf22e4eed963cb75addf46f7d05120be775db6"
+    },
+    "data/models/536a635ea3a345529e6851fe09a54b20.json": {
+      "url": "https://huggingface.co/api/models/henryac/536a635ea3a345529e6851fe09a54b20",
+      "sha256": "8699af6f81a0379bead09045bc3162c331ed5dee9243bbf89e2f062e4822a3a7"
+    },
+    "data/models/5ba3ff6b56e74d92b45fc26ecee9eb7d.json": {
+      "url": "https://huggingface.co/api/models/henryac/5ba3ff6b56e74d92b45fc26ecee9eb7d",
+      "sha256": "02b0069ae145727adb58e97e9ef9136d1fbb5faa8037d34414112168da0103f4"
+    },
+    "data/models/5ca812ab51554e51bcfcc55f2cda84fd.json": {
+      "url": "https://huggingface.co/api/models/henryac/5ca812ab51554e51bcfcc55f2cda84fd",
+      "sha256": "71f1676d1d34994abed27c811d45b850afc87e3b4704b7b3cca633ed88d14510"
+    },
+    "data/models/5ea7dcfd35dc4b9d82f3d8a801486928.json": {
+      "url": "https://huggingface.co/api/models/henryac/5ea7dcfd35dc4b9d82f3d8a801486928",
+      "sha256": "51b45b361c9375c0e8a6036a4f447575ba92b60a5632296488a2a1c865f0dec9"
+    },
+    "data/models/62760775f5be47ff9b7260a2b416f64f.json": {
+      "url": "https://huggingface.co/api/models/henryac/62760775f5be47ff9b7260a2b416f64f",
+      "sha256": "6dfacfc8965635ca8e53aa8eb3e2e35f70e0a0a5f4d99dae9521e2bdd46d4376"
+    },
+    "data/models/7713b7e2e6234a7d82ce15a9bfdc0ebe.json": {
+      "url": "https://huggingface.co/api/models/henryac/7713b7e2e6234a7d82ce15a9bfdc0ebe",
+      "sha256": "f0470a4e8434a7407cee6411aa29051a710bb3e63a78496e93516b25ab2c8186"
+    },
+    "data/models/7bb2dbb1e1cf4ee3b650eb6e0ea314db.json": {
+      "url": "https://huggingface.co/api/models/henryac/7bb2dbb1e1cf4ee3b650eb6e0ea314db",
+      "sha256": "3651fc23060195ceb32e61d4393e66f8dffd36d513704a2cd93835fdaf916942"
+    },
+    "data/models/7bfc4833f84e4fb8addb63953ddf5da2.json": {
+      "url": "https://huggingface.co/api/models/henryac/7bfc4833f84e4fb8addb63953ddf5da2",
+      "sha256": "2ce64ecdc7064f02bcc80e913e800cf80455a060a0be7a7c6b770c4fb47cd98a"
+    },
+    "data/models/7d6c3686b7204532bfb44a09662816af.json": {
+      "url": "https://huggingface.co/api/models/henryac/7d6c3686b7204532bfb44a09662816af",
+      "sha256": "3af248b0e81c1479d813723bb75f72f3d8fef1c6f7ac38bdcd1d8fe02b90c4dd"
+    },
+    "data/models/81ae97f236224317b40b0e07a82a144c.json": {
+      "url": "https://huggingface.co/api/models/henryac/81ae97f236224317b40b0e07a82a144c",
+      "sha256": "3a172278d118b63e0aacc9146c349d9d05074116b4f54aa394bc67568c3aa879"
+    },
+    "data/models/9870ba1ae19141fd9f5307925d661a02.json": {
+      "url": "https://huggingface.co/api/models/henryac/9870ba1ae19141fd9f5307925d661a02",
+      "sha256": "0261136091145e15b235dac68ea4cb07e7175d6df572d7e64d6116778b0d6574"
+    },
+    "data/models/9a2b75d6dcc04919a639de6852baf72b.json": {
+      "url": "https://huggingface.co/api/models/henryac/9a2b75d6dcc04919a639de6852baf72b",
+      "sha256": "55807da2b780f7cd2e836c99e788ee336b087341ea15e162fa76935c93c0810d"
+    },
+    "data/models/9bce30de9e4545eb98eab066ff815a1e.json": {
+      "url": "https://huggingface.co/api/models/henryac/9bce30de9e4545eb98eab066ff815a1e",
+      "sha256": "072c018729d7b246ca97d0c73d415ed752be2c30de3d4e740517805bf742c42b"
+    },
+    "data/models/9c7723b2e4a341e0b270f06d1644b1f0.json": {
+      "url": "https://huggingface.co/api/models/henryac/9c7723b2e4a341e0b270f06d1644b1f0",
+      "sha256": "925dddd3a7ad84ee30b875b1758ceb2384e7abc072d1981055325d31c6943182"
+    },
+    "data/models/9e85d3ecceea4a52a41c4309646a33c6.json": {
+      "url": "https://huggingface.co/api/models/henryac/9e85d3ecceea4a52a41c4309646a33c6",
+      "sha256": "1b265507972122cfec4e8523998a9ca54ef33424e6f49927cd8fc02dc4b0dd44"
+    },
+    "data/models/a39835e0e05b40f2bf01ce66fd574415.json": {
+      "url": "https://huggingface.co/api/models/henryac/a39835e0e05b40f2bf01ce66fd574415",
+      "sha256": "fe025810aa8de58c734c4f8f7f6e3f9551ce059d7150c3f31f6a7edb324515b7"
+    },
+    "data/models/b38a459a64f5404f8181c2aaf07b7ae3.json": {
+      "url": "https://huggingface.co/api/models/henryac/b38a459a64f5404f8181c2aaf07b7ae3",
+      "sha256": "b89dbb8a88035c956f061ab6aa9cf47bb1949e0a724d47cae2d242e371ae47e0"
+    },
+    "data/models/bf24beec054b450aace4c84258ff9c56.json": {
+      "url": "https://huggingface.co/api/models/henryac/bf24beec054b450aace4c84258ff9c56",
+      "sha256": "8f7b25b2ab338cb14f16165797b828c997fae446639f5e1e8f186b47d70fd5fb"
+    },
+    "data/models/c65c6abfa7034bc6a3cdd54063182d64.json": {
+      "url": "https://huggingface.co/api/models/henryac/c65c6abfa7034bc6a3cdd54063182d64",
+      "sha256": "a4e6b6efe5dbd34ca978d693147c54b281866ab3847bb8ea7aceca2cbd082875"
+    },
+    "data/models/c6777ca8f4c040c7bf97eff9eca00686.json": {
+      "url": "https://huggingface.co/api/models/henryac/c6777ca8f4c040c7bf97eff9eca00686",
+      "sha256": "95f04e2cb112893230e44f0d721a54070603976edbc08818a8df350d2c8a5ce7"
+    },
+    "data/models/c7d39256414045558c88b4d9f58b274b.json": {
+      "url": "https://huggingface.co/api/models/henryac/c7d39256414045558c88b4d9f58b274b",
+      "sha256": "25922c35522fe0a879c9bcdf04e1c632b1fa48f702a1f174eda3c087358f8edf"
+    },
+    "data/models/d0f25bd646a345d3823c4b1b238c7103.json": {
+      "url": "https://huggingface.co/api/models/henryac/d0f25bd646a345d3823c4b1b238c7103",
+      "sha256": "977ae6aa1e14c7bf72edd259de44aafc09874355d0ff6f1bea79c197594f9fbf"
+    },
+    "data/models/d137271224964f4cacc575ed82ba82e7.json": {
+      "url": "https://huggingface.co/api/models/henryac/d137271224964f4cacc575ed82ba82e7",
+      "sha256": "011b309992372ff61b3627901b932f121b3e0b1ff0f97200a752a9da6c59b379"
+    },
+    "data/models/d3b3835d3dc148b9a89afae76e9b559a.json": {
+      "url": "https://huggingface.co/api/models/henryac/d3b3835d3dc148b9a89afae76e9b559a",
+      "sha256": "e842472794e7e94f11d7dfdfc13363bf8feae093e267fe5faa37d58d8f4d7aab"
+    },
+    "data/models/db5bb7dbf9144034aa6372bb71245ca5.json": {
+      "url": "https://huggingface.co/api/models/henryac/db5bb7dbf9144034aa6372bb71245ca5",
+      "sha256": "8fc9d3c654bd92e35777134bf1aa00242d1a23c9d280ab4a4186912a688c0ee1"
+    },
+    "data/models/de732cc1b66d4e2388c9749966b3ca4f.json": {
+      "url": "https://huggingface.co/api/models/henryac/de732cc1b66d4e2388c9749966b3ca4f",
+      "sha256": "f59d8ac3aa66bb3e26b125986b1915e714570fce880dd327c921c5bd6a187519"
+    },
+    "data/models/e1242b3c7c2848a585d7f5947df601e5.json": {
+      "url": "https://huggingface.co/api/models/henryac/e1242b3c7c2848a585d7f5947df601e5",
+      "sha256": "ec17fe15dcb3d798700c7a9d3042414c0cb38fce3e80157c275dc31d190f6bf2"
+    },
+    "data/models/f1321ca9de0140ae86ae18a27c821e39.json": {
+      "url": "https://huggingface.co/api/models/henryac/f1321ca9de0140ae86ae18a27c821e39",
+      "sha256": "ae275952d2955e09692e88e544ea8db480a1b7005deac5c5f0e91b83185aa4c3"
+    },
+    "data/models/f1a05bbd24a94c7697cc9724f8d875de.json": {
+      "url": "https://huggingface.co/api/models/henryac/f1a05bbd24a94c7697cc9724f8d875de",
+      "sha256": "1ccac7a7e124d00ce87033774e9c81e1778927c6170e0a52c91c5b1f2fd27a75"
+    },
+    "data/models/f4d6b90b15c848ebab809073cc85eb4b.json": {
+      "url": "https://huggingface.co/api/models/henryac/f4d6b90b15c848ebab809073cc85eb4b",
+      "sha256": "371e36c1eb5a9f1807f1727639a9536ae51240574e5ec521dc82953ed3a74890"
+    },
+    "data/models/fa705e297d184c4aa4e08a8762085348.json": {
+      "url": "https://huggingface.co/api/models/henryac/fa705e297d184c4aa4e08a8762085348",
+      "sha256": "7d04f7259b79def3af25867b7eb84f8aea3199ce4f8ec4ceacf1c58f2e3b9af3"
+    },
+    "data/models/fb32c4371e56488fae7d798ec19ab2cd.json": {
+      "url": "https://huggingface.co/api/models/henryac/fb32c4371e56488fae7d798ec19ab2cd",
+      "sha256": "f427fc11cc66485c40503b0aaa88c24180cae9401d14672207bcf87e8c707fb5"
+    },
+    "data/models/fc7a68f0c333419bad1899a077b74179.json": {
+      "url": "https://huggingface.co/api/models/henryac/fc7a68f0c333419bad1899a077b74179",
+      "sha256": "09ed15a2352fe9998fc748ef0baaf94c3ff98aa26fca98e48c6755bfc5a2fb67"
+    },
+    "data/models/fcc75b6a7add4ce382ed35ae1467726b.json": {
+      "url": "https://huggingface.co/api/models/henryac/fcc75b6a7add4ce382ed35ae1467726b",
+      "sha256": "5c093d42da858fc5244a1d1d0d479080843701879cbc13f9a404395687d62599"
+    },
+    "data/models/fe289b95ac2a4133860f62031ced63dd.json": {
+      "url": "https://huggingface.co/api/models/henryac/fe289b95ac2a4133860f62031ced63dd",
+      "sha256": "5216bc902218fdef69f144556fe2e098b3e844bf51e30ad4358d4b9a24c70cd8"
+    }
+  }
+}

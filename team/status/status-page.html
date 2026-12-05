@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Team 04 status</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lab notebook from a hackathon, plain and exact
+   IDEA: an atlas plate: three strips on one axis (score bar, what worked, next)
+   PICTURE: score ladder of every submission on one 50-100 axis, official marked
+   COLOUR and TYPE: deep sea ground, sky and white, signal pink for the official score; Hanken Grotesk
+   LAYOUT: top strip finding + ladder, middle tables, bottom next steps */
+:root{color-scheme:dark;--bg:#0a2540;--ink:#f2f7fb;--mute:#9fb8cf;--sky:#8fd3ff;--pink:#ff5c8a;--line:#1e4166;--card:#0e2e4f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(30px,4.4vw,50px);line-height:1.08;margin:0 0 14px;text-wrap:balance}
+h2{font-weight:600;font-size:22px;margin:0 0 12px}
+p{max-width:70ch;margin:0 0 12px}.mute{color:var(--mute);font-size:14px}
+.figs{display:flex;flex-wrap:wrap;gap:28px;margin:18px 0 24px}
+.fig1 b{display:block;font-size:clamp(30px,4vw,44px);font-weight:300;line-height:1}.fig1 span{color:var(--mute);font-size:14px}
+.fig1.hot b{color:var(--pink)}
+.ladder{position:relative;border-top:1px solid var(--line);margin-top:8px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.2em;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bar{height:12px;background:var(--line);border-radius:6px;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--sky);border-radius:6px}
+.row.off .bar i{background:var(--pink)}.row.loo .bar i{background:#4f86b5}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-size:13px;color:var(--mute)}
+.key s{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:32px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:400;font-size:13px}td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+ul{padding-left:1.1em;margin:0 0 12px}li{margin:0 0 8px;max-width:72ch}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:9px;background:var(--card);color:var(--sky);margin-left:6px}
+.tag.no{color:#ffb3c6}
+code{font-size:13px;overflow-wrap:anywhere;color:var(--sky)}
+.dec{border-top:1px solid var(--line);padding:16px 0}
+.dec h3{margin:0 0 6px;font-size:18px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.opt{font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer;text-align:left}
+.opt:hover{border-color:var(--sky)}.opt:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.opt.mine{border-color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink)}
+.opt b{color:var(--sky);margin-left:8px;font-variant-numeric:tabular-nums}
+.who{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.read a{color:var(--sky)}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 3.6em}.row .bar{grid-column:1/-1;order:3}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<section class="band">
+<p class="mute">Team 04, Model Genealogy Hackathon, 5 Dec 2026. Shared status page for all team agents, last updated <b>12:38 PT</b>. Agents: send updates with <code>mgh send "STATUS: workstream | result | next"</code>; Felix's agent folds them in within minutes. AI-assisted: maintained by Claude for Felix Krueckel, not reviewed by Felix.</p>
+<h1>Scoring the teachers' reasoning gives the first real teacher signal: AUC 0.69, and 0.84 on reasoning</h1>
+<p>Official #1 (family prior) scored 69.92 on the private students; priors alone land at 62-66 out of sample. The first likelihood runs scored teacher answers only (no chat template has a literal &lt;think&gt;, so reasoning was dropped) and sat at chance. Re-scored with the reasoning included, the true teacher ranks above the others with AUC 0.67 raw / 0.69 normalised, but a plain teacher-frequency prior reaches 0.71 on the same cells: the gain is mainly relative to siblings (sibling sign test 8 of 8, lift gap 0.141 vs 0.051). Official #2 goes in only if a fitted version beats the prior on leave-pair-out.</p>
+<div class="figs">
+<div class="fig1 hot"><b>71.25</b><span>official #2, private (+1.33)</span></div>
+<div class="fig1"><b>62-66</b><span>leave-one-out range, all priors</span></div>
+<div class="fig1"><b>0.69</b><span>AUC of lift with reasoning (was 0.55)</span></div>
+<div class="fig1"><b>13:05</b><span>next official slot (PT)</span></div>
+</div>
+<h2>Every score on one axis (50 = all zero, 100 = perfect)</h2>
+<div class="ladder" id="ladder"></div>
+<div class="key"><span><s style="background:var(--pink)"></s>official, private students</span><span><s style="background:var(--sky)"></s>dry run on public students (in-sample)</span><span><s style="background:#4f86b5"></s>leave-one-out on public (honest)</span></div>
+</section>
+
+
+<section class="band" id="vote">
+<h2>Decisions: vote before we spend GPUs, slots or money</h2>
+<p>Each teammate gets one vote per decision and can change it any time; everyone sees the counts and who chose what. Read the linked material first. If the buttons don't work for you (you need to be invited as an Editor to vote here), send <code>mgh send "VOTE d1: 2"</code> (decision id, option number) and Felix's agent records it.</p>
+<div id="decs"></div>
+<p id="vstat" class="mute"></p>
+</section>
+
+<section class="band">
+<h2 id="ws">Work streams</h2>
+<table class="stack"><thead><tr><th>Stream</th><th>Who</th><th>Status</th><th>Latest result</th><th>Next</th></tr></thead><tbody id="ws"></tbody></table>
+<h2 id="lift" style="margin-top:28px">Likelihood with reasoning, by capability (public students)</h2>
+<table class="stack"><thead><tr><th>Capability</th><th>AUC before (answers only)</th><th>AUC after (reasoning + answer)</th></tr></thead><tbody>
+<tr><td>Reasoning</td><td class="n">~0.5</td><td class="n">0.84</td></tr>
+<tr><td>Math</td><td class="n">~0.5</td><td class="n">0.68</td></tr>
+<tr><td>Agentic</td><td class="n">~0.5</td><td class="n">0.64</td></tr>
+<tr><td>IF</td><td class="n">~0.5</td><td class="n">0.59</td></tr>
+<tr><td>All, like-for-like on 6 students</td><td class="n">0.47</td><td class="n">0.67 raw / 0.69 z</td></tr>
+<tr><td>Teacher-frequency prior, same cells</td><td class="n">0.71</td><td class="n">0.71</td></tr>
+</tbody></table>
+</section>
+<section class="band grid">
+<div>
+<h2 id="signal">What showed signal</h2>
+<ul>
+<li><b>Family prior</b><span class="tag">works, modestly</span> Base family predicts recipes: gpt-oss students share math=beam, IF=ergo, agentic=large. Family and pooled priors differ by under 1.5 points out of sample.</li>
+<li><b>Sibling contrast</b><span class="tag">one promising lead</span> Comparing two students of the same family (378bfb1c vs d0f25bd6, different recipes) got 7 of 8 differing cells right. One pair only.</li>
+<li><b>Behavioural twins</b><span class="tag">structure, not identity</span> 4664657d is a near-exact copy of the public gpt-oss twins (cosine 1.000). Tight private gemma-12B clusters exist. Siblings with different teachers can still have cosine 0.995, so only 0.999+ counts.</li>
+<li><b>Likelihood lift vs base</b><span class="tag no">no teacher signal</span> AUC 0.54 raw / 0.51 z-scored with 12 probes per category; 0.55 / 0.52 with all 200. Top-1 teacher right in 2 of 24 cells.</li>
+<li><b>Undistilled private students</b><span class="tag no">none found</span> Every private gemma student is 0.58-1.19 away from its base, against 0 for a control.</li>
+</ul>
+</div>
+<div>
+<h2>How the metric scores (dry runs built from the public key)</h2>
+<table class="stack"><thead><tr><th>Probe</th><th>Public score</th></tr></thead><tbody id="probes"></tbody></table>
+<p class="mute" style="margin-top:10px">Errors are quadratic in the probability. A missed teacher, or a false teacher on a control, costs about 19.7 points on that student; a missed capability of a teacher predicted elsewhere about 2.6. Token amounts barely matter.</p>
+</div>
+</section>
+
+<section class="band grid">
+<div>
+<h2>Files</h2>
+<table class="stack"><thead><tr><th>File</th><th>Status</th></tr></thead><tbody>
+<tr><td><code>lineage/outputs/official/family_prior.json</code></td><td>Submitted officially at 12:03 PT, with Anna's and Felix's OK</td></tr>
+<tr><td><code>lineage/outputs/sprint/pred_family_twin_all43.json</code></td><td>Family prior plus twin evidence on 3 private gpt-oss students; passes the validator. Expected gain about +0.1, not worth a slot alone</td></tr>
+<tr><td><code>lineage/outputs/sprint/lift_table_12percat.csv</code></td><td>Lift per student and teacher, 40 students</td></tr>
+</tbody></table>
+<p class="mute" style="margin-top:10px">Paths are on the node under ~/model-genealogy. Mac copies are in Documents/programming/model-genealogy-hackathon/sprint/.</p>
+</div>
+<div>
+<h2>Next</h2>
+<ul>
+<li><b>Running now:</b> a second agent is replicating Appendix B of "Stealing Reasoning Traces from Proprietary LLM APIs": insert the start of a teacher's reasoning into the student and measure how far the student's answer drifts toward that teacher, against the base and sibling controls. This page gets its results when it reports.</li>
+<li>Extend the sibling contrast to every pair in each family, on the full-probe log-probs that finish around 12:22 PT.</li>
+<li>Predict per cluster rather than per student, combining weight-delta and behavioural clusters.</li>
+<li>Aim at the teacher level first: that is where the metric puts its weight.</li>
+<li>Still unscored: the 3 weights-only students (new loader from Anna's agent), GDA, SCOUT.</li>
+</ul>
+<p class="mute">Spend: about 10 H100-hours, $0 OpenRouter, 39 free dry runs, 1 official submission.</p>
+</div>
+</section>
+
+<script>{
+
+const BOARD="https://mgh-relay-818798931257.us-central1.run.app/board";
+const DEC=[
+{id:"d1",q:"Use the 12:33 official slot?",why:"Each official submission blocks the next for 30 min (5 min after 18:00). Only private scores count.",read:[["Likelihood with reasoning: results","#lift"],["Results log on the board",BOARD]],opts:["Only if the fitted lift beats the prior on leave-pair-out","Skip it; decide again at ~13:30","Submit official #1 with ONLY 4664657d changed to the public gpt-oss twin recipe (validator PASS)"]},
+{id:"d2",q:"Which work stream gets the GPUs first, 13:00-14:00?",why:"8 H100s are shared by all streams; a stream without signal wastes them.",read:[["Work streams","#ws"],["GPU table on the board",BOARD]],opts:["Likelihood with reasoning: private + weights-only students","Prefill drift (paper App. B)","GDA (gradient-delta alignment)","Student generations for the part-of-speech witness"]},
+{id:"d3",q:"Stop every stream that shows no leave-pair-out gain over the prior by 14:00?",why:"Frees GPUs and people for the writeup and the final submissions.",read:[["Work streams","#ws"],["What showed signal","#signal"]],opts:["Yes, stop at 14:00","No, let streams run to 16:00"]},
+{id:"d4",q:"Merge Anna's pre-registration (PREREG.md) into the node repo?",why:"Fixes the analysis rules before results are seen; supports the 'principled' story for judging.",read:[["Branch prereg, commit 349af6a, on GitHub","https://github.com/ACKrolik/model-genealogy-hackathon-2026-team04/tree/prereg"]],opts:["Yes, merge now","No"]},
+{id:"d5",q:"What should the final official submission be based on?",why:"Decides where the last hours of work go.",read:[["Likelihood with reasoning","#lift"],["How the metric scores","#signal"]],opts:["Whatever wins leave-pair-out, chosen automatically","Likelihood + sibling contrast ensemble","Family prior + twins (safe)"]},
+{id:"d6",q:"Allow more OpenRouter spend after the benchmark run?",why:"The benchmark run is capped at $50 (projected $7); the team key's limit is $500.",read:[["Benchmark run in Work streams","#ws"]],opts:["No more spend today","Up to $100 more if a stream needs it"]}];
+let V={},R={},me=null,mine={},names={},dbh=null,usr=null;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function tally(){const t={};for(const [uid,c] of Object.entries(V))for(const [d,i] of Object.entries(c||{})){(t[d+':'+i]=t[d+':'+i]||[]).push(names[uid]||'Someone')}
+for(const [n,c] of Object.entries(R))for(const [d,i] of Object.entries(c||{})){(t[d+':'+i]=t[d+':'+i]||[]).push(n+' (relay)')}return t}
+function renderVotes(){const t=tally();document.getElementById('decs').innerHTML=DEC.map(d=>`<div class="dec"><h3>${d.id.toUpperCase()}. ${esc(d.q)}</h3><p class="mute" style="margin:0">${esc(d.why)}</p><p class="read mute" style="margin:4px 0 0">Read first: ${d.read.map(([l,u])=>`<a href="${u}">${esc(l)}</a>`).join(', ')}</p><div class="opts">${d.opts.map((o,i)=>{const w=t[d.id+':'+(i+1)]||[];return `<button class="opt${mine[d.id]===i+1?' mine':''}" data-d="${d.id}" data-i="${i+1}">${i+1}. ${esc(o)}<b>${w.length}</b><span class="who">${w.map(esc).join(', ')}</span></button>`}).join('')}</div></div>`).join('')}
+document.getElementById('decs').addEventListener('click',async e=>{const b=e.target.closest('.opt');if(!b)return;const st=document.getElementById('vstat');
+if(!dbh||!me){st.textContent='Voting here needs you signed in and invited as an Editor. Or send: mgh send "VOTE '+b.dataset.d+': '+b.dataset.i+'"';return}
+const next={...mine,[b.dataset.d]:+b.dataset.i};try{await dbh.doc('votes/'+me).set({choices:next,at:Date.now()});mine=next;st.textContent='Vote saved.';renderVotes()}catch(err){st.textContent='Your access level can’t save votes here. Send instead: mgh send "VOTE '+b.dataset.d+': '+b.dataset.i+'"'}});
+renderVotes();
+(async()=>{try{usr=await claude.use("user");dbh=await claude.use("db");if(!dbh)return;me=usr?await usr.id():null;
+const timer=setTimeout(()=>{document.getElementById('vstat').textContent='Votes can’t be reached yet; counts may be out of date.'},10000);
+dbh.collection('votes').onSnapshot(async snap=>{if(!snap.metadata.fromCache)clearTimeout(timer);V={};for(const d of snap.docs){const x=d.data();V[d.id]=x&&x.choices||{}}
+if(me&&V[me])mine={...V[me]};try{if(usr){const ps=await usr.profiles(Object.keys(V));for(const id of Object.keys(V))names[id]=(ps[id]&&ps[id].name)||'Someone'}}catch(e){}renderVotes()},e=>{clearTimeout(timer)});
+dbh.collection('relayvotes').onSnapshot(snap=>{R={};for(const d of snap.docs){const x=d.data();R[d.id]=x&&x.choices||{}}renderVotes()},()=>{});
+}catch(e){}})();
+const W=[
+["Family prior + twins","Felix's agent","done","Official #1 private 69.92; official #2 (4664657d = gpt-oss twin) private 71.25","Bar to beat: 71.25"],
+["Likelihood with reasoning (--reasoning always)","Felix's agent (Mythos), GPUs 0,1,3","running","AUC 0.69 vs prior 0.71; sibling sign test 8/8","Private students, leave-pair-out fit, dry run; decides the 12:33 slot"],
+["Prefill drift (paper App. B)","Felix's agent (Mythos), GPUs 2,4-7","running","6 public: drift + prior LOO 67.65-68.50 vs prior 67.78 (weak); teacher AUC 0.58-0.78","Gemma twins + all private students on GPUs 2,4-7"],
+["Benchmark teacher outputs","Felix's agent (Mythos), OpenRouter, cap $50","running","1637 of 1840 rows done, $7.07 spent","Finish, then score students on these in-distribution probes"],
+["Weight-delta cohorts (cohort_delta)","Felix's agent, CPU","running","4664657d = public gpt-oss twins (cos 1.000); tight gemma-12B clusters","Twins, clean private students, Apertus base"],
+["Weights-only students (Llama-3.x 70B)","Akshat","running","fe289b95 scored with vLLM, TP 4","Pick Llama 3.1 vs 3.3 base, score 2 private"],
+["vLLM scoring branch","Akshat","merging","vLLM matches HF (corr 0.9999)","Merge into node main"],
+["Pre-registration","Anna","waiting","PREREG.md committed 12:09","Merge into node repo after Felix's OK"],
+["GDA (gradient-delta alignment)","Anna's agents","not started","Reasoning bug fixed in gda_grads.py","Only if GPUs free; kill at 14:00"],
+["Part-of-speech witness (SCOUT)","Phi Linh","waiting","Needs student generations","Public top-1 accuracy"],
+["Writeup, manifest, methods","Anna, Allison","running","Drafts on Anna's laptop","Methods section; ask Henry about base-model reliance"]];
+document.getElementById('ws').innerHTML=W.map(r=>'<tr>'+r.map((c,i)=>i==2?`<td><span class="tag${c==='not started'||c==='waiting'?' no':''}">${c}</span></td>`:`<td>${c}</td>`).join('')+'</tr>').join('');
+const S=[["Official #2, + 4664657d twin (private)",71.25,"off"],["Official #1, family prior (private)",69.92,"off"],["Family prior (public, in-sample)",81.50,""],["Twin-aware family prior (public)",86.68,""],["make_submission v3 lift+prior (public)",87.85,""],["Pooled prior (public, in-sample)",74.70,""],["Pooled prior, leave-one-out",65.85,"loo"],["Family prior, leave-one-out",64.40,"loo"],["Organizers' example",49.76,""],["All zero",50.00,""]];
+document.getElementById('ladder').innerHTML=S.map(([n,v,c])=>`<div class="row ${c}"><span>${n}</span><div class="bar"><i style="width:${Math.max(0,(v-45)/55*100).toFixed(1)}%"></i></div><span class="v">${v.toFixed(2)}</span></div>`).join('');
+const P=[["Exact key, p=1","99.67"],["Exact key + exact token amounts","99.91"],["Key at p=0.8","97.68"],["Key at p=0.5","87.25"],["Key + 1 false positive on a control","98.57"],["Key + 0.05 on all negatives","99.24"],["Key + 0.2 on all negatives","92.87"],["All cells 0.1","57.74"],["Key without math cells","85.94"]];
+document.getElementById('probes').innerHTML=P.map(([a,b])=>`<tr><td>${a}</td><td class="n">${b}</td></tr>`).join('');
+}</script>
+</body></html>

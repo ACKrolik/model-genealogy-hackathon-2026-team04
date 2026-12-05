@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>MGH team board</title>
+<style>
+:root{--bg:#EDF1F2;--surface:#F8FAFA;--raised:#FFF;--ink:#14232A;--muted:#54656D;--line:#D2DBDF;--accent:#2B4ACB;--ok:#146B46;--stop:#A3261D;--mono:ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1719;--surface:#131E22;--raised:#1A282D;--ink:#E3ECEE;--muted:#93A5AC;--line:#2A3B41;--accent:#8EA2FF;--ok:#6FD3A0;--stop:#FF8F84}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,"Helvetica Neue",Arial,sans-serif}
+header{position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;z-index:2}
+header h1{font-size:17px;margin:0}
+.muted{color:var(--muted);font-size:13px}
+#doc{max-width:900px;margin:0 auto;padding:6px 16px 60px}
+#doc h1{font-size:22px;margin:16px 0 6px}
+#doc h2{font-size:17px;margin:22px 0 6px;padding-top:8px;border-top:1px solid var(--line)}
+#doc h3{font-size:15px;margin:12px 0 4px}
+#doc p{margin:3px 0}
+.li{display:flex;gap:8px;align-items:flex-start;margin:3px 0;overflow-wrap:anywhere}
+.li input{margin-top:4px;width:17px;height:17px;flex:none}
+.li.checked span{color:var(--muted);text-decoration:line-through}
+.bullet::before{content:"\2022";color:var(--muted);margin-right:2px}
+table{border-collapse:collapse;margin:6px 0;font-size:14px;display:block;overflow-x:auto}
+td,th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+th{background:var(--surface)}
+code{font-family:var(--mono);font-size:13px;background:var(--surface);padding:0 3px;border-radius:3px}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--raised);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+textarea{width:100%;min-height:70vh;font:13px/1.45 var(--mono);padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--raised);color:var(--ink)}
+#editor{max-width:900px;margin:0 auto;padding:10px 16px}
+#err{color:var(--stop);font-size:13px}
+#signin{max-width:560px;margin:40px auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+input[type=password]{font:inherit;padding:5px;border:1px solid var(--line);border-radius:6px;width:100%;margin:6px 0}
+</style>
+</head>
+<body>
+<div id="signin" hidden>
+  <h1>MGH team board</h1>
+  <p>Sign in: run <code>mgh update</code> then <code>mgh board link</code> in your terminal and open the
+  link it prints. Or paste your device token (<code>cat ~/.config/mgh/token</code>):</p>
+  <form id="tokform"><input name="tok" type="password" autocomplete="off" placeholder="device token"><button class="primary">Sign in</button></form>
+</div>
+<div id="app" hidden>
+<header>
+  <h1>MGH team board</h1>
+  <button id="edit" class="primary">Edit</button>
+  <button id="reload">Reload</button>
+  <span class="muted" id="meta"></span>
+  <span id="err"></span>
+  <button id="signout" style="margin-left:auto">sign out</button>
+</header>
+<div id="doc"></div>
+<div id="editor" hidden>
+  <p class="muted">Markdown. One "## Section" per person plus Requests, GPUs, Results log. "- [ ]" = open, "- [x]" = done.
+  If someone else saved meanwhile, your save is refused: copy your change, reload, redo.</p>
+  <textarea id="ta" spellcheck="false"></textarea>
+  <p><button id="save" class="primary">Save</button> <button id="cancel">Cancel</button></p>
+</div>
+</div>
+<script nonce="__NONCE__">
+(function(){
+"use strict";
+var KEY="mgh_token";
+var m=location.hash.match(/[#&]t=([A-Za-z0-9._-]+)/);
+if(m)localStorage.setItem(KEY,m[1]);
+if(location.hash)history.replaceState(null,"",location.pathname);
+var tok=localStorage.getItem(KEY)||"", text="", version="0", editing=false, timer=null;
+function $(id){return document.getElementById(id);}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function err(t){$("err").textContent=t||"";}
+function req(method,path,params){
+  var o={method:method,headers:{"Authorization":"Bearer "+tok}};
+  if(params){o.headers["Content-Type"]="application/x-www-form-urlencoded";o.body=new URLSearchParams(params).toString();}
+  return fetch(path,o).then(function(r){
+    if(r.status===401){localStorage.removeItem(KEY);tok="";start();throw new Error("signed out");}
+    return r.text().then(function(t){if(!r.ok)throw new Error(t.replace(/^error: /,"").trim());return {r:r,t:t};});});
+}
+function load(){
+  return req("GET","/v1/doc").then(function(x){
+    text=x.t;version=x.r.headers.get("X-Doc-Version")||"0";
+    var by=x.r.headers.get("X-Doc-By")||"", up=+(x.r.headers.get("X-Doc-Updated")||0);
+    $("meta").textContent=up?("last saved "+new Date(up*1000).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+" by "+by):"";
+    if(!editing)render();err("");
+  }).catch(function(e){err(e.message);});
+}
+function inline(parent,s){
+  // `code` spans only; everything else plain text
+  s.split(/(`[^`]*`)/).forEach(function(p){
+    if(/^`[^`]*`$/.test(p))parent.appendChild(el("code",null,p.slice(1,-1)));else if(p)parent.appendChild(document.createTextNode(p));});
+  return parent;
+}
+function render(){
+  var d=$("doc");d.textContent="";
+  var lines=text.split("\n"), table=null;
+  lines.forEach(function(line,i){
+    if(/^\s*\|/.test(line)){
+      if(/^\s*\|[\s:|-]+\|?\s*$/.test(line))return;
+      var cells=line.trim().replace(/^\|/,"").replace(/\|$/,"").split("|");
+      var head=!table;
+      if(!table){table=el("table");d.appendChild(table);}
+      var tr=el("tr");cells.forEach(function(c){tr.appendChild(inline(el(head?"th":"td"),c.trim()));});
+      table.appendChild(tr);return;
+    }
+    table=null;
+    var mm;
+    if((mm=line.match(/^(#{1,3}) (.*)$/))){d.appendChild(inline(el("h"+mm[1].length),mm[2]));return;}
+    if((mm=line.match(/^(\s*)[-*] \[( |x|X)\] (.*)$/))){
+      var row=el("label","li"+(mm[2]===" "?"":" checked"));row.style.marginLeft=(mm[1].length*8)+"px";
+      var cb=el("input");cb.type="checkbox";cb.checked=mm[2]!==" ";
+      cb.addEventListener("change",function(){toggle(i,cb.checked);});
+      row.appendChild(cb);row.appendChild(inline(el("span"),mm[3]));d.appendChild(row);return;}
+    if((mm=line.match(/^(\s*)[-*] (.*)$/))){var b=el("div","li");b.style.marginLeft=(mm[1].length*8)+"px";
+      b.appendChild(inline(el("span","bullet"),mm[2]));d.appendChild(b);return;}
+    if(!line.trim()){d.appendChild(el("div",null," "));return;}
+    d.appendChild(inline(el("p"),line));
+  });
+}
+function save(newText){
+  return req("POST","/v1/doc",{text:newText,base:version}).then(function(x){
+    err("");text=newText;version=x.r.headers.get("X-Doc-Version")||version;if(!editing)render();});
+}
+function toggle(i,on){
+  var lines=text.split("\n");
+  lines[i]=lines[i].replace(/\[( |x|X)\]/,on?"[x]":"[ ]");
+  save(lines.join("\n")).catch(function(e){err(e.message);alert(e.message);});
+}
+$("edit").addEventListener("click",function(){editing=true;$("ta").value=text;$("doc").hidden=true;$("editor").hidden=false;$("edit").hidden=true;});
+$("cancel").addEventListener("click",function(){editing=false;$("doc").hidden=false;$("editor").hidden=true;$("edit").hidden=false;load();});
+$("save").addEventListener("click",function(){
+  save($("ta").value).then(function(){editing=false;$("doc").hidden=false;$("editor").hidden=true;$("edit").hidden=false;render();})
+    .catch(function(e){err(e.message);alert(e.message);});});
+$("reload").addEventListener("click",function(){if(!editing)load();});
+$("signout").addEventListener("click",function(){localStorage.removeItem(KEY);tok="";start();});
+$("tokform").addEventListener("submit",function(e){e.preventDefault();var t=this.tok.value.trim();if(t){localStorage.setItem(KEY,t);tok=t;this.tok.value="";start();}});
+function start(){
+  $("signin").hidden=!!tok;$("app").hidden=!tok;
+  if(timer){clearInterval(timer);timer=null;}
+  if(!tok)return;
+  load();timer=setInterval(function(){if(!document.hidden&&!editing)load();},30000);
+}
+start();
+})();
+</script>
+</body>
+</html>

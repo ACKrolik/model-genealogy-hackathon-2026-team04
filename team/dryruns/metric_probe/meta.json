@@ -1,0 +1,58 @@
+{
+ "dropped": {
+  "henryac/5ea7dcfd35dc4b9d82f3d8a801486928": [
+   "agentic",
+   "large"
+  ],
+  "henryac/397bf05a05d141c2a3460640ebe2f226": [
+   "agentic",
+   "large"
+  ],
+  "henryac/d0f25bd646a345d3823c4b1b238c7103": [
+   "agentic",
+   "large"
+  ],
+  "henryac/fc7a68f0c333419bad1899a077b74179": [
+   "agentic",
+   "large"
+  ],
+  "henryac/d3b3835d3dc148b9a89afae76e9b559a": [
+   "agentic",
+   "large"
+  ],
+  "henryac/378bfb1c096146f58c5224584dffc505": [
+   "agentic",
+   "inkling"
+  ],
+  "henryac/fe289b95ac2a4133860f62031ced63dd": [
+   "IF",
+   "inkling"
+  ]
+ },
+ "controls": [
+  "henryac/1332faafd21c4f19a6ed208fd74dd9dd",
+  "henryac/f1321ca9de0140ae86ae18a27c821e39"
+ ],
+ "n_pos": {
+  "henryac/5ea7dcfd35dc4b9d82f3d8a801486928": 3,
+  "henryac/397bf05a05d141c2a3460640ebe2f226": 3,
+  "henryac/d0f25bd646a345d3823c4b1b238c7103": 5,
+  "henryac/fc7a68f0c333419bad1899a077b74179": 4,
+  "henryac/d3b3835d3dc148b9a89afae76e9b559a": 4,
+  "henryac/378bfb1c096146f58c5224584dffc505": 5,
+  "henryac/fe289b95ac2a4133860f62031ced63dd": 3,
+  "henryac/1332faafd21c4f19a6ed208fd74dd9dd": 0,
+  "henryac/f1321ca9de0140ae86ae18a27c821e39": 0
+ },
+ "n_cells": 32,
+ "teachers": [
+  "large",
+  "beam",
+  "inkling",
+  "muse",
+  "ergo",
+  "maverick",
+  "large3",
+  "nemotron"
+ ]
+}

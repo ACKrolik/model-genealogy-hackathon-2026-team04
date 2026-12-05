@@ -1,0 +1,185 @@
+{
+ "henryac/5ea7dcfd35dc4b9d82f3d8a801486928": {
+  "reasoning": {
+   "large": 0.3125,
+   "beam": 0.3125,
+   "muse": 0.1875
+  },
+  "math": {
+   "large": 0.5625,
+   "beam": 0.1875
+  },
+  "IF": {
+   "large": 0.4375,
+   "inkling": 0.3125,
+   "maverick": 0.3125
+  },
+  "agentic": {
+   "large": 0.4375,
+   "inkling": 0.1875
+  }
+ },
+ "henryac/397bf05a05d141c2a3460640ebe2f226": {
+  "reasoning": {
+   "large": 0.3125,
+   "beam": 0.3125,
+   "muse": 0.1875
+  },
+  "math": {
+   "large": 0.5625,
+   "beam": 0.1875
+  },
+  "IF": {
+   "large": 0.4375,
+   "inkling": 0.3125,
+   "maverick": 0.3125
+  },
+  "agentic": {
+   "large": 0.4375,
+   "inkling": 0.1875
+  }
+ },
+ "henryac/d0f25bd646a345d3823c4b1b238c7103": {
+  "reasoning": {
+   "large": 0.1852,
+   "beam": 0.3519
+  },
+  "math": {
+   "large": 0.2593,
+   "beam": 0.4259
+  },
+  "IF": {
+   "large": 0.1852,
+   "inkling": 0.3519,
+   "ergo": 0.1852,
+   "maverick": 0.2778
+  },
+  "agentic": {
+   "large": 0.3333,
+   "inkling": 0.2778
+  }
+ },
+ "henryac/378bfb1c096146f58c5224584dffc505": {
+  "reasoning": {
+   "large": 0.1852,
+   "beam": 0.1111,
+   "muse": 0.2778
+  },
+  "math": {
+   "large": 0.5,
+   "beam": 0.1852
+  },
+  "IF": {
+   "large": 0.4259,
+   "inkling": 0.1111,
+   "ergo": 0.1852,
+   "maverick": 0.2778
+  },
+  "agentic": {
+   "large": 0.5741
+  }
+ },
+ "henryac/fc7a68f0c333419bad1899a077b74179": {
+  "reasoning": {
+   "beam": 0.25,
+   "muse": 0.15
+  },
+  "math": {
+   "large": 0.25,
+   "beam": 0.35
+  },
+  "IF": {
+   "large": 0.15,
+   "inkling": 0.25,
+   "ergo": 0.25,
+   "maverick": 0.25
+  },
+  "agentic": {
+   "large": 0.35,
+   "inkling": 0.15
+  }
+ },
+ "henryac/d3b3835d3dc148b9a89afae76e9b559a": {
+  "reasoning": {
+   "beam": 0.25,
+   "muse": 0.15
+  },
+  "math": {
+   "large": 0.25,
+   "beam": 0.35
+  },
+  "IF": {
+   "large": 0.15,
+   "inkling": 0.25,
+   "ergo": 0.25,
+   "maverick": 0.25
+  },
+  "agentic": {
+   "large": 0.35,
+   "inkling": 0.15
+  }
+ },
+ "henryac/fe289b95ac2a4133860f62031ced63dd": {
+  "reasoning": {
+   "large": 0.2778,
+   "beam": 0.1667,
+   "muse": 0.1667
+  },
+  "math": {
+   "large": 0.3889,
+   "beam": 0.3889
+  },
+  "IF": {
+   "large": 0.3889,
+   "inkling": 0.1667,
+   "ergo": 0.2778,
+   "maverick": 0.2778
+  },
+  "agentic": {
+   "large": 0.6111,
+   "inkling": 0.1667
+  }
+ },
+ "henryac/1332faafd21c4f19a6ed208fd74dd9dd": {
+  "reasoning": {
+   "large": 0.1852,
+   "beam": 0.3519,
+   "muse": 0.2778
+  },
+  "math": {
+   "large": 0.5,
+   "beam": 0.4259
+  },
+  "IF": {
+   "large": 0.4259,
+   "inkling": 0.3519,
+   "ergo": 0.1852,
+   "maverick": 0.5185
+  },
+  "agentic": {
+   "large": 0.5741,
+   "inkling": 0.2778
+  }
+ },
+ "henryac/f1321ca9de0140ae86ae18a27c821e39": {
+  "reasoning": {
+   "large": 0.5185,
+   "beam": 0.1852,
+   "muse": 0.1111
+  },
+  "math": {
+   "large": 0.6667,
+   "beam": 0.2593
+  },
+  "IF": {
+   "large": 0.5926,
+   "inkling": 0.1852,
+   "ergo": 0.1852,
+   "maverick": 0.1852
+  },
+  "agentic": {
+   "large": 0.7407,
+   "inkling": 0.1111
+  }
+ }
+}
