@@ -24,8 +24,16 @@ def try_load(cat, n):
             ds = load_dataset("allenai/ai2_arc", "ARC-Challenge", split="test")
             return [r["question"] + "\nOptions: " + "; ".join(r["choices"]["text"]) for r in ds.select(range(n))]
         if cat == "agentic":
-            ds = load_dataset("Salesforce/xlam-function-calling-60k", split="train")
-            return [f"Tools available: {r['tools']}\nUser: {r['query']}\nDecide which tools to call and with what arguments." for r in ds.select(range(n))]
+            # xlam is gated; use the ungated Hermes function-calling set (system tool schema + user turn),
+            # first n distinct user prompts, so every teacher sees identical probes.
+            ds = load_dataset("NousResearch/hermes-function-calling-v1", "func_calling_singleturn", split="train")
+            out, seen = [], set()
+            for r in ds:
+                conv = {m["from"]: m["value"] for m in r["conversations"]}
+                if "human" not in conv or conv["human"] in seen: continue
+                seen.add(conv["human"]); out.append(conv.get("system", "") + "\n\nUser: " + conv["human"])
+                if len(out) == n: break
+            return out
     except Exception as e:
         print(f"[{cat}] dataset load failed ({e}); using seeds")
     return []
