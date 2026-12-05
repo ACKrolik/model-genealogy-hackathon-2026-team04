@@ -48,5 +48,29 @@ Reporting: every LPO dry run uses `--print-deltas` (per held-out student: candid
 ## Addendum 3 (NOVA, 14:45 PT): LOCKBOX (Felix's EVAL_POLICY)
 d3b3835d + fc7a68f0 are excluded from EVERY fit, selection and gate in make_submission.py and blend.py (`--lockbox`, on by default). Validation runs on the 7 dev publics, controls included. `--lockbox-check` dry-runs the production predictions (fit on dev only) for the two lockbox students, once, right before an official. LOCKBOX SEEN: all leave-pair-out numbers reported before 14:45 included the pair as a fold.
 
+## Addendum 4 (NOVA, 14:40 PT): Henry 14:36/14:37 on references
+"existing models used as reference cannot use the same architecture as the student". So:
+- `--iso-reference auto` (the public release of the student's own architecture) is DROPPED. It is never selectable.
+- The pre-registered fixed Qwen reference (L2b_+refnorm) remains compliant: Qwen2 is a different architecture (model_type `qwen2`) from every student family (Gemma 4, gpt-oss, Apertus, Llama), and it's the same reference for all students.
+
+## Addendum 5 (NOVA, 14:45 PT, BEFORE any results for it): CLOSE cross-config reference (rung L2c_+closeref)
+Henry 14:38: a public reference is banned only if it has "the exact same weight config and implementation" as the student.
+
+FIXED RULE, applied per student from the student's OWN config.json only (its model_type / architecture string and parameter count; no other student, no organizer metadata, no answer key): the reference is the most recent open INSTRUCT release from the same model vendor whose weight config differs from the student's, at the parameter count closest to the student's.
+
+Resulting map (fixed now, before any result):
+
+| student config | reference |
+|---|---|
+| gemma4 ~12B | google/gemma-3-12b-it |
+| gemma4 ~31B | google/gemma-3-27b-it |
+| gpt_oss 20B | openai/gpt-oss-120b (different size and config) |
+| apertus 8B | swiss-ai/Apertus-70B-Instruct-2509 (different size) |
+| llama ~70B (weights-only) | meta-llama/Llama-3.1-8B-Instruct |
+
+If a mapped reference can't be scored (gated, too large for the GPU budget), that family falls back to the Qwen reference, and the run log says so.
+
+Feature, as L2b but per-student reference: closegap = bpb_ref(student's map) - bpb_student, z within student. Rung L2c_+closeref = prior + raw_z + closegap. Selection rule unchanged (teacher-level LPO Brier on the 7 dev publics, simplest within 0.005). Lockbox untouched.
+
 ## Disclosure at commit time (added by ATLAS, 14:19 PT)
 NOVA, the author, wrote the rules above without seeing any real isolation result. The orchestrator (ATLAS) had already received some node held-out numbers at about 14:15 PT, before this commit: own raw-z 64.62 vs global prior 63.13; raw-z+xcap 64.25; TF-IDF own-output z 62.80 (7 public students, twins grouped). These numbers did not inform the rules above, but they were known to the team when the file was committed.
