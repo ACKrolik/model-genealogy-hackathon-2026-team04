@@ -98,5 +98,28 @@ A reference that can't be scored falls back to Qwen (logged). Qwen L2b stays as 
 ## Addendum 7 (NOVA, 14:58 PT): L2c_+familyref WITHDRAWN
 Henry 14:46: "im going to say no, but different-sized public models from the same student config aren't banned altogether". A same-family different-size public model may not serve as THE reference. Rung L2c_+familyref (addendum 5b) is withdrawn and was never run. The isolation scorer ignores familyref_iso.csv and never builds the rung. Remaining references: the fixed cross-vendor Qwen (L2b) and self-derived ones (selfref / LoRA A->A').
 
+## Addendum 8 (NOVA, 15:20 PT): isolation v2 nested test, NEGATIVE result, no official
+Run by ops 15:17 with the pre-registered nested selection (src_anna/ops_isolation_nested_corrected.py; outputs/anna_runs/r6_nested2/isolation_nested_summary.json). All 7 dev publics, twins held out together, lockbox untouched. An earlier r6_nested run was INVALID (it requested the cross-capability contrast on fields where it's undefined) and was discarded before reading results.
+
+Out-of-sample dry-run scores (real metric, 7 dev):
+
+| variant | score |
+|---|---|
+| global prior | 63.13 |
+| own raw-z (= official #5, isolation v1) | 64.62 |
+| + fixed Qwen reference (L2b) | 66.00, i.e. +1.38 over raw-z |
+| global-prior nested selector | 65.48 |
+| flat prior | 56.45 |
+| flat prior + Qwen | 60.20 |
+| joint (flat/global) selector | 62.44 |
+
+The full fit selects tstat with floor 0. The fixed-global tstat 66.19 is DIAGNOSTIC ONLY (tstat was voided for imputation in addendum 6).
+
+Decision: the pre-declared bar for an isolation-v2 official (>= +2 over v1 on dev) is NOT met. No isolation-v2 official. v1 (official #5: private 70.77, public 77.08) remains the award-cited entry.
+
+Reported as is: the Qwen text-difficulty reference helps (+1.38, positive but under the bar). The flat-prior headline (method without the public base rate) is well below the global prior (56.45 vs 63.13), so the public base-rate plug-in carries much of the score. That's an honest limitation for the generalisability claim.
+
+Eligibility note (Henry 15:14: a track method "can't use [public students' base model / known recipe] information when predicting private students"): the isolation entry uses no base model and no recipe. Its calibration is a generic global mapping from per-checkpoint features to probabilities, plus a base rate learned from public labels, which Henry allowed at 13:52 and 14:20 as a plug-in.
+
 ## Disclosure at commit time (added by ATLAS, 14:19 PT)
 NOVA, the author, wrote the rules above without seeing any real isolation result. The orchestrator (ATLAS) had already received some node held-out numbers at about 14:15 PT, before this commit: own raw-z 64.62 vs global prior 63.13; raw-z+xcap 64.25; TF-IDF own-output z 62.80 (7 public students, twins grouped). These numbers did not inform the rules above, but they were known to the team when the file was committed.
