@@ -19,3 +19,5 @@ lineage/data/public_key.json
 lineage/outputs/sprint/*.json
 lineage/outputs/lift_v2/
 lineage/outputs/submission_*.json
+lineage/outputs/**/*.json
+lineage/data/
