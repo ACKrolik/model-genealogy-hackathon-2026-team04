@@ -29,6 +29,8 @@ def all_students(c):
     return out
 
 def model_path(c, m):
+    if m.get("local_path") and pathlib.Path(m["local_path"]).exists():  # e.g. weights-only students (weights_only.py)
+        return m["local_path"]
     p = m.get("path") or m.get("hf")
     local = pathlib.Path(c.get("models_root") or "/nonexistent") / p
     return str(local) if local.exists() else p
