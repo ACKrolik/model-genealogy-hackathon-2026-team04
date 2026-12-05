@@ -1,4 +1,5 @@
 data/probes.jsonl
+data/probes_bench.jsonl
 data/teacher_outputs*/
 data/student_outputs/
 outputs/
