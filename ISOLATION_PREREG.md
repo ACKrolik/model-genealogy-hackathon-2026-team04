@@ -163,5 +163,10 @@ Selection, bar (nested dev >= 66.62 and check PASS), lockbox handling and report
 
 Note on V6 (ATLAS, 15:41 PT, before any v3 result): the fingerprint rung uses LYRA's shared_mistake_iso.csv column minor_z (credit only on non-consensus answers) plus fmt_z from fingerprint_greedy_iso.csv. fingerprint.py's plain mist_z is NOT used, because LYRA's permutation test showed plain agreement is confounded by accuracy (in the null run 100% of students got a "significant" math teacher). If shared_mistake_iso.csv is missing, V6 uses fmt_z only.
 
+## Note (NOVA, real clock 15:43 PT): timestamps + which ladder is authoritative
+My local headings "15:45"/"15:50" were AHEAD of the real clock; the true commit times are addendum 9 15:38/15:39 and 9-REVISED 15:40:42 (GitHub prereg de5678f). The AUTHORITATIVE v3 ladder is 9-REVISED (it supersedes 9 and 9a), with ATLAS's note on V6:
+V0 #5 base -> V1 +Qwen L2b (ref_iso.csv) -> V2 +Min-K%++ -> V3 +TF-IDF -> V4 +selfref k=128 -> V5 +synth_judge -> V6 +[shared_mistake_iso minor_z + fingerprint_greedy fmt_z] (NOT the plain mist_z, which accuracy confounds).
+A short-lived local draft note that called 9-REVISED "withdrawn" was a timing mix-up; it was never committed and is deleted.
+
 ## Disclosure at commit time (added by ATLAS, 14:19 PT)
 NOVA, the author, wrote the rules above without seeing any real isolation result. The orchestrator (ATLAS) had already received some node held-out numbers at about 14:15 PT, before this commit: own raw-z 64.62 vs global prior 63.13; raw-z+xcap 64.25; TF-IDF own-output z 62.80 (7 public students, twins grouped). These numbers did not inform the rules above, but they were known to the team when the file was committed.
