@@ -91,5 +91,9 @@ Map (fixed now):
 
 A reference that can't be scored falls back to Qwen (logged). Qwen L2b stays as the cross-vendor variant. Addendum 5's Gemma-3 map is withdrawn and was never run.
 
+## Addendum 6 (NOVA, 14:55 PT): auditor fixes
+- NO IMPUTATION. For every candidate set, a student lacking ANY feature of that set (in any capability) is excluded from that set's training and gets EXACTLY the in-fold prior at test. In production it gets exactly the prior. The count per set is printed ("missing-feature fallback ... per set"). The earlier tstat result (+7.76) was produced with zero-imputation and is VOID.
+- Accurate description of the calibration: it is SUPERVISED and GLOBAL. Both the base-rate incidence (flat, or per teacher x capability) and the logistic regression on the per-student features are fit on the labelled public dev students. The per-student FEATURES are computed from each checkpoint alone; the mapping from features to probabilities is learned from public labels.
+
 ## Disclosure at commit time (added by ATLAS, 14:19 PT)
 NOVA, the author, wrote the rules above without seeing any real isolation result. The orchestrator (ATLAS) had already received some node held-out numbers at about 14:15 PT, before this commit: own raw-z 64.62 vs global prior 63.13; raw-z+xcap 64.25; TF-IDF own-output z 62.80 (7 public students, twins grouped). These numbers did not inform the rules above, but they were known to the team when the file was committed.
