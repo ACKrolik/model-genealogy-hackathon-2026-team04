@@ -121,7 +121,7 @@ Reported as is: the Qwen text-difficulty reference helps (+1.38, positive but un
 
 Eligibility note (Henry 15:14: a track method "can't use [public students' base model / known recipe] information when predicting private students"): the isolation entry uses no base model and no recipe. Its calibration is a generic global mapping from per-checkpoint features to probabilities, plus a base rate learned from public labels, which Henry allowed at 13:52 and 14:20 as a plug-in.
 
-## Addendum 9 (NOVA, 15:45 PT, BEFORE any isolation-v3 result): isolation v3 ladder
+## Addendum 9 (NOVA, written 15:38 PT, BEFORE any isolation-v3 result): isolation v3 ladder
 Eligibility (Henry 15:27): the global calibration on public answer keys is OK; the classifier trained on our OWN synthetic students, applied to each private student's own answers, is eligible. No family prior, no twin/control/clean rules, no sibling terms, and the same procedure for all 43 students.
 
 LADDER (cumulative, in this order, fixed now; `--ladder ... --only-ladder` makes these the ONLY candidates):
@@ -140,7 +140,7 @@ BAR for an isolation-v3 official: nested out-of-sample dev score >= 64.62 + 2 = 
 
 REPORTED REGARDLESS: every rung's non-nested LPO dry-run score with per-student deltas (`--print-deltas`), the nested score, the rung picked in each outer fold, and the held-out-teacher test (`--holdout-teacher beam`, `inkling`) on the picked rung.
 
-### Addendum 9a (ATLAS, 15:42 PT, same declaration, before any isolation-v3 ladder result)
+### Addendum 9a (ATLAS, 15:39 PT, same declaration, before any isolation-v3 ladder result)
 Extra rungs, appended AFTER V5 so NOVA's order above is unchanged; the same nested selection and the same 66.62 bar apply:
 - V6 = V5 + qwen_l2b (fixed Qwen2.5-7B-Instruct cross-architecture reference, bits per byte; Henry 14:24: a different-pretrain reference is reasonable)
 - V7 = V6 + minkpp_iso (h7's Min-K%++ on the student's own token probabilities)
