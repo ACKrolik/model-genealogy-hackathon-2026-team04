@@ -15,3 +15,8 @@ models/
 *.parquet
 .env
 *.env
+
+# predictions, answer keys, data: never commit (repo goes public)
+lineage/data/
+lineage/outputs/**/*.json
+lineage/outputs/lift_v2/

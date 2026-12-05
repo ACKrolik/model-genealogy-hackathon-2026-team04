@@ -22,6 +22,15 @@ Models are read from caches, never downloaded into the repo:
 | `outputs/official/<tag>.{json,idempotency_key,result.json}` | submission payload, its idempotency key, server result `{public, private, key}` | `src/submit.py --official` |
 
 ## Running scoring
-- HF backend: `uv run --locked --with pyyaml,pandas,pyarrow python src/score_lift.py <name>` (starter env).
-- vLLM backend: `PATH=~/vllm-venv311/bin:$PATH ~/vllm-venv311/bin/python src/score_lift.py <name> --backend vllm [--tp 4]`.
-  Matches HF (corr 0.9999 on Gemma4). 70B weights-only need `--tp 4`. `~/vllm-venv` (py3.12) is broken: no Python.h.
+Main scorer: `src/score_likelihood.py` (`score_lift.py` is the legacy tarball version). From `lineage/src`:
+- HF backend (default, starter env): `uv run --locked --with pyyaml,pandas,pyarrow,scikit-learn python score_likelihood.py --reasoning always <name>`.
+  Set `USE_HUB_KERNELS=NO` (the hub-kernel download hits the read-only cache).
+- vLLM backend (optional speed-up for big runs; ~2 min startup, so HF is faster for small runs). vLLM is not in the
+  starter env: `PATH=~/vllm-venv311/bin:$PATH ~/vllm-venv311/bin/python score_likelihood.py --backend vllm [--tp 4] ...`.
+  vLLM matched HF on Gemma4 (corr 0.9999). `~/vllm-venv311` = vllm 0.34.0 on uv-managed Python 3.11 (+ninja);
+  rebuild: `uv venv ~/vllm-venv311 --python /opt/genealogy-hackathon/python/cpython-3.11.13-linux-x86_64-gnu/bin/python3.11
+  && VIRTUAL_ENV=~/vllm-venv311 uv pip install vllm pandas pyarrow pyyaml scikit-learn ninja`. Do not use the system
+  Python 3.12: it has no Python.h, so Triton's compile step fails.
+- Weights-only students (Llama-3.x 70B): build dirs once with `uv run --locked --with pyyaml python weights_only.py`
+  (-> `~/wo-models/<name>`), then `score_likelihood.py --local-dir NAME=$HOME/wo-models/NAME ... NAME`
+  (vLLM `--tp 4`, or HF over several GPUs: `run_wo_lift.sh`).

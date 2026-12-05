@@ -9,7 +9,8 @@ Usage (from lineage/src, one model per process frees GPU memory between models):
     python score_likelihood.py <model> [<model> ...]   # names (5ea7dcfd), HF ids, or base ids from config.yaml
     python score_likelihood.py --all                   # every scoreable student + every base, bases first
     python score_likelihood.py --table [--csv out.csv] # print the student x teacher x category lift table, no GPU
-    options: --backend hf|vllm  --batch-size N  --out PATH (default outputs/logprobs.parquet)
+    options: --backend hf|vllm [--tp N]  --batch-size N  --out PATH (default outputs/logprobs.parquet)
+    vllm is not in the starter env: run with ~/vllm-venv311/bin/python and that bin dir on PATH (see DATA.md).
 Output: outputs/logprobs.parquet [model, teacher, id, category, mean_lp, n_tok]; already-scored (model, teacher)
 pairs are skipped, so the script is safe to re-run after a crash.
 
@@ -19,7 +20,7 @@ Changes vs the 10:14 tarball's score_lift.py:
   - vllm backend: completion slice is clipped to the (truncated) sequence length.
   - teachers the evaluator no longer accepts (llama405) are skipped.
   - --all / --table modes; weights-only students and TODO bases are skipped with a message, unless
-    --local-dir NAME=DIR points at a loadable dir for them (built by make_local_dir.py)."""
+    --local-dir NAME=DIR points at a loadable dir for them (built by weights_only.py)."""
 import argparse, glob, inspect, pathlib, sys
 import pandas as pd
 from common import cfg, read_jsonl, all_students, model_path, teacher_names, control_paths, hf_load, apply_base_overrides, ROOT
@@ -236,6 +237,7 @@ def main():
     ap.add_argument("--table", action="store_true")
     ap.add_argument("--csv")
     ap.add_argument("--backend", choices=["hf", "vllm"])
+    ap.add_argument("--tp", type=int, help="vllm tensor_parallel_size (default config score.tensor_parallel_size; 70B weights-only students need 4)")
     ap.add_argument("--batch-size", type=int)
     ap.add_argument("--out", help="default outputs/logprobs.parquet (legacy) or outputs/logprobs_<mode>.parquet")
     ap.add_argument("--reasoning", choices=["legacy", "always", "never"], default="legacy",
@@ -248,7 +250,7 @@ def main():
                                                            "span) per model for the first teacher with reasoning, no GPU")
     ap.add_argument("--local-dir", action="append", metavar="NAME=DIR",
                     help="score a weights-only student from a local dir (family base's config+tokenizer + the student's "
-                         "safetensors; see make_local_dir.py), e.g. fe289b95=/data/local/fe289b95")
+                         "safetensors; see weights_only.py), e.g. fe289b95=/data/local/fe289b95")
     ap.add_argument("--base", action="append", metavar="FAMILY=REPO",
                     help="override a family's base, e.g. apertus1p5_text=swiss-ai/Apertus-v1.5-8B-base (or edit config.yaml)")
     a = ap.parse_args()
@@ -288,6 +290,8 @@ def main():
     if not names:
         ap.error("give model names or --all")
     backend = a.backend or c["score"].get("backend", "hf")
+    if a.tp:
+        c["score"]["tensor_parallel_size"] = a.tp
     bs = a.batch_size or c["score"].get("batch_size", 8)
     from transformers import AutoTokenizer
     for name in names:

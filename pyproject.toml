@@ -21,6 +21,11 @@ dev = [
 
 [tool.ruff]
 line-length = 88
+# lineage/ is hackathon research code; lint/type-check only the starter package
+extend-exclude = ["lineage"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]
+
+[tool.ty.src]
+exclude = ["lineage"]
