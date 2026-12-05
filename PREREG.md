@@ -109,3 +109,37 @@
 - List every student the rule fires on, with its cosine, before each official that uses it.
 - **Implication recorded in advance:** because a wrong teacher costs ~7.5× a missed capability, low-confidence teacher guesses are net-negative. That supports keeping the zero-below cut, and copying only at near-identity.
 
+### Deviation: repository incident (13:08 PT, 2026-12-05)
+- Our prediction JSONs for private students were committed on public branches (`hackathon-backup/main`, `prereg`, `akshat/ci-fix`; `main` was clean) and were publicly visible until **13:07 PT**.
+- The repo was set to private at 13:07 PT. The files were untracked and added to .gitignore.
+- No history rewrite for now. Whether to rewrite history is deferred until before the repo goes public again (after 18:30 PT).
+- **Evidence of pre-registration:** `prereg-evidence.txt` records the PREREG.md blob hashes and the GitHub push times. With no rewrite, this file's commit hashes (349af6a, 25739be, 6fb8791) and commit times (12:09, 12:39, 12:50; first GitHub pushes 12:09:41, 12:39:38, 12:50:49 PT) stay valid. The 6fb8791 blob (54e0b5a7...) matches the local copy as it was before this entry.
+
+### Addendum 3: base-free sibling mixture, declared 13:13 PT 2026-12-05, BEFORE the script exists or any of its output is seen
+**Method** (`work/LYRA/mixture/mixture.py`; reference-free, so no base model is used):
+- **Data:** `outputs/logprobs_always.parquet`, the student log-probs of teacher text in native reasoning format.
+- **Families:**
+  - Primary: gemma4_unified_text, all non-control students. The control 1332faaf is excluded.
+  - Also run: apertus1p5_text with de732cc1 excluded as its control. It has no labels, so it can't be validated.
+  - Secondary validation only: gemma4_text and gpt_oss (their publics give more labelled cells), with controls excluded.
+- **Twin collapse:** students with cohort cosine ≥ 0.999 are merged into one unit (mean of their scores) before fitting, so near-duplicates can't form a component alone.
+- **Score per (unit u, teacher T, capability c):**
+  - x = mean over prompts of mean_lp.
+  - **Sibling null:** double-centre within family and capability, r = x − (u's mean over teachers) − (T's mean over units) + grand mean. This removes the unit's generic fine-tune level and the teacher's generic likelihood.
+  - Then z-score r across units for each (T, c).
+- **Mixture, per (family, T, c):**
+  - 2 Gaussians with shared variance; mean of the "high" component ≥ the null mean.
+  - Mixing weight π gets a Beta(1, 3) prior (MAP EM); variance floor 0.05.
+  - p_mix = posterior of the high component.
+  - If n_units < 6 (Apertus), there is no EM: p_mix = sigmoid(2 · (z − 1.5)).
+- **The labels are never used by the method.** It is unsupervised, so public labels are hidden by construction.
+
+**Validation and gate (decided now):**
+- **Primary:** the public students of gemma4_unified_text (d0f25bd6, 378bfb1c), 2 × 8 teachers × 4 caps = 64 cells. Report:
+  - (i) AUC of p_mix;
+  - (ii) Brier of p_mix vs the family prior computed without the held-out student (leave-pair-out; these two are singletons), both with the zero-below 0.1 cut.
+- **Secondary (reported, not gating):** the same metrics pooled over all labelled public students across the 4 families.
+- **GO criterion:** p_mix Brier < prior Brier on the primary cells. Otherwise NO-GO: p_mix is reported, not submitted.
+- **Use if GO:** one pre-declared change for the 14:35 official, either p_mix replacing the prior for gemma4_unified_text privates, or p_mix entering NOVA's ensemble as a feature (chosen by LPO Brier, per the slot policy). Twin-copy (cos ≥ 0.999) still takes precedence.
+- Apertus p_mix is unvalidated. It can be submitted only if the Gemma-12B gate passes, and is flagged as unvalidated in the writeup.
+
