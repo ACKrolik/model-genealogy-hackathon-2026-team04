@@ -33,5 +33,17 @@ These are reported as fixed rows, whatever the selection picks:
 
 Run with `--lpo-dry-run L1_uniform L2_+likelihood L3_+capcontrast --lpo-modes cap`. Held-out students and their twins are never in the calibration (leave-pair-out). Students with no isolation features fall back to EXACTLY the prior; this is asserted in code and the count is printed.
 
+## Addendum 2 (NOVA, 14:35 PT, BEFORE any results for these rungs)
+Henry 14:20: a prior is fine as an optional PLUG-IN, but the method must not be predicated on it. So:
+- HEADLINE = `--iso-prior none` (flat prior: the method alone). `--iso-prior global` (per-(teacher, capability) public base rate) is reported as the plug-in gain on top. The award-cited official is whichever is better on the pre-declared rule; the writeup shows both.
+
+New ladder rungs (fixed now; selection rule unchanged):
+- **L2b_+refnorm**: text-difficulty normalisation with ONE fixed public reference LM, the same for every student, chosen a priori by a rule that never looks at the student: "a widely used open general-purpose LM from a lab with no model in the student or teacher rosters". That's Qwen (Qwen2.5-7B-Instruct, or Qwen3-8B if it's the one available). Feature: iso_ref = (student bits-per-byte on teacher T's text) - (reference bits-per-byte on the same text), z'd across teachers within the student (per capability + pooled). Justification (Henry 14:25: "reasonably chosen without privileged information about the training process of the student"): the reference is chosen from the roster alone, before seeing any student, and is unrelated to every student and teacher family.
+- **L4_presence**: the best of L1-L3 + pooled teacher presence (`--teacher-mode presence`: P(teacher used anywhere) from all probes, top capability cell = that probability, other cells scaled). It's pre-declared as ONE rung; the presence model is fit fold-wise.
+- Per-teacher normalisation (`tstat_iso.csv`: each teacher's deviation in units of its OWN standard error within the student) enters as the automatic `prior+tstat_iso` candidate. Twin pair large/large3 and maverick/muse confusion is REPORTED (diagnostic only; no pair-level model in this round).
+- NOT pre-declared here, so it can't be selected this round: `--iso-reference auto` (the student's own config -> the public release of its architecture). It's pending Henry's ruling on that exact rule (ORION asked).
+
+Reporting: every LPO dry run uses `--print-deltas` (per held-out student: candidate minus prior, same batch).
+
 ## Disclosure at commit time (added by ATLAS, 14:19 PT)
 NOVA, the author, wrote the rules above without seeing any real isolation result. The orchestrator (ATLAS) had already received some node held-out numbers at about 14:15 PT, before this commit: own raw-z 64.62 vs global prior 63.13; raw-z+xcap 64.25; TF-IDF own-output z 62.80 (7 public students, twins grouped). These numbers did not inform the rules above, but they were known to the team when the file was committed.
