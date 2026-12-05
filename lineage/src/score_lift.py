@@ -75,9 +75,11 @@ def main():
         if s.get("weights_only") and not s.get("local_path"):
             continue  # run weights_only.py first
         p = model_path(c, s)
-        models[s["name"]] = (p, None if p == s.get("local_path") else s.get("revision"))
+        models[s["name"]] = (p, None if pathlib.Path(p).exists() else s.get("revision"))
     for s in all_students(c):
-        if s.get("base"): models.setdefault(s["base"], (s["base"], None))
+        if s.get("base"):
+            bp = model_path(c, {"path": s["base"]}) if "/" in str(s["base"]) else s["base"]
+            models.setdefault(s["base"], (bp, None))
     args = sys.argv[1:]
     for flag, key, typ in (("--backend", "backend", str), ("--tp", "tensor_parallel_size", int)):
         if flag in args:

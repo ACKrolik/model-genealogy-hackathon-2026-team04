@@ -28,9 +28,27 @@ def all_students(c):
         if s["base"] in name_of: s["base"] = name_of[s["base"]]
     return out
 
+def cached_snapshot(repo, revision=None):
+    """Local snapshot dir of `repo` in the (read-only) HF hub cache: the pinned revision if cached, else the only
+    cached snapshot (organizers cached some public students at other revisions than the starter pins)."""
+    hubs = [os.environ.get("HF_HUB_CACHE"), os.path.expanduser("~/hf-cache/hub"), os.path.expanduser("~/hf-cache")]
+    for hub in filter(None, hubs):
+        root = pathlib.Path(hub) / ("models--" + str(repo).replace("/", "--")) / "snapshots"
+        if revision and (root / revision).exists():
+            return str(root / revision)
+        snaps = sorted(root.glob("*")) if root.exists() else []
+        if len(snaps) == 1:
+            if revision:
+                print(f"note: {repo} pinned {revision[:8]} not cached, using snapshot {snaps[0].name[:8]}", flush=True)
+            return str(snaps[0])
+    return None
+
 def model_path(c, m):
     if m.get("local_path") and pathlib.Path(m["local_path"]).exists():  # e.g. weights-only students (weights_only.py)
         return m["local_path"]
     p = m.get("path") or m.get("hf")
+    snap = cached_snapshot(p, m.get("revision"))
+    if snap:
+        return snap
     local = pathlib.Path(c.get("models_root") or "/nonexistent") / p
     return str(local) if local.exists() else p
