@@ -1,0 +1,5 @@
+data/probes.jsonl
+data/teacher_outputs/
+data/student_outputs/
+outputs/
+*.env

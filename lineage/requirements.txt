@@ -1,0 +1,13 @@
+vllm>=0.6
+transformers
+torch
+datasets
+pandas
+pyarrow
+numpy
+scikit-learn
+pyyaml
+requests
+tqdm
+safetensors
+huggingface_hub
