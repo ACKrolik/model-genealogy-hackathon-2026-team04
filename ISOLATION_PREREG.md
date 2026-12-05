@@ -45,5 +45,8 @@ New ladder rungs (fixed now; selection rule unchanged):
 
 Reporting: every LPO dry run uses `--print-deltas` (per held-out student: candidate minus prior, same batch).
 
+## Addendum 3 (NOVA, 14:45 PT): LOCKBOX (Felix's EVAL_POLICY)
+d3b3835d + fc7a68f0 are excluded from EVERY fit, selection and gate in make_submission.py and blend.py (`--lockbox`, on by default). Validation runs on the 7 dev publics, controls included. `--lockbox-check` dry-runs the production predictions (fit on dev only) for the two lockbox students, once, right before an official. LOCKBOX SEEN: all leave-pair-out numbers reported before 14:45 included the pair as a fold.
+
 ## Disclosure at commit time (added by ATLAS, 14:19 PT)
 NOVA, the author, wrote the rules above without seeing any real isolation result. The orchestrator (ATLAS) had already received some node held-out numbers at about 14:15 PT, before this commit: own raw-z 64.62 vs global prior 63.13; raw-z+xcap 64.25; TF-IDF own-output z 62.80 (7 public students, twins grouped). These numbers did not inform the rules above, but they were known to the team when the file was committed.
