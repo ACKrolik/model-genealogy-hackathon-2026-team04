@@ -57,4 +57,39 @@
 | GDA gate | GO / KILL | | |
 
 ## Deviations
-- (none yet)
+- (none before Addendum 1)
+
+### Addendum 1: written 12:38 PT, 2026-12-05, BEFORE any cohort_delta.py or GDA output was read
+**What had been seen when this was written** (all of it is lift, prefill, or official-score information; no weight-delta or GDA result):
+- **Reasoning-format fix:**
+  - Lift is now scored with `--reasoning always`: each family's native thinking format (Gemma4 `<|channel>thought … <channel|>`, gpt-oss harmony analysis → final, Apertus `<|inner_prefix|> … <|inner_suffix|>`), `--max-tokens 1024`.
+  - All earlier runs (legacy) had dropped teacher reasoning.
+- **Lift with reasoning, public AUC:**
+  - 0.67 raw / 0.69 z-scored. Per capability: reasoning 0.84, math 0.68, agentic 0.64, IF 0.59.
+  - Teacher-frequency prior: 0.71.
+- **Sibling sign test:** 8/8.
+- **Prefill drift, LOO score:** 67.65-68.50, vs the prior's 67.78.
+- **Official private scores:**
+  - #1 = 69.92 (family prior).
+  - #2 = 71.25. In #2, private 4664657d was copied from the gpt-oss public twins, at cosine 1.000 to them.
+- **Sprint observation:** "tight private Gemma-12B clusters". No labels or cluster-to-teacher assignments were read.
+
+**Pre-declared changes (these replace or extend the plan above):**
+1. **cohort_p is NOT used as a leave-pair-out-selected ensemble feature.** It propagates public labels, so it leaks the held-out pair's labels into LPO selection.
+2. **Near-twin copying is a separate decision rule.** It's outside the ensemble and outside LPO selection.
+   - If a private student has cosine > 0.9 (cohort similarity) to a public student in the same family, it receives a copy of that public student's answer-key labels.
+   - List every student the rule fires on, with its cosine.
+   - 4664657d (cos 1.000 to the gpt-oss twins) was copied under this rule in official #2, before this addendum. That is recorded here as the rule's first application.
+3. **The GDA gate covers Gemma-12B only.**
+   - Kill-gate condition (b) is evaluated on d0f25bd6 and 378bfb1c only, with the same ≤ 25% top-1 threshold.
+   - Condition (a) becomes: GDA gradients exist for gemma4_unified_text by 2:00 PM PT.
+   - Other families aren't gated, and GDA isn't used for them.
+4. **Lift GO/NO-GO at 1:15 PM PT,** on public AUC of lift with reasoning (z-scored):
+   - **GO** if AUC ≥ 0.70.
+   - **PARTIAL** if 0.60 ≤ AUC < 0.70: lift enters the ensemble only if its leave-pair-out mean Brier beats the prior-only set.
+   - **NO-GO** if AUC < 0.60: lift is reported, not submitted.
+   - Reference point: the 0.69 above was seen before this rule was written, so the rule is declared with that number known.
+5. **Official-slot policy:**
+   - Each official submission makes one pre-declared, method-level change from the previous one.
+   - Never probe per student or per cell with official slots.
+   - Every official submission, with its time, change and public/private scores, is reported in the writeup.
