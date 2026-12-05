@@ -30,7 +30,7 @@ def load_items(tok, teacher_files, c, done, name):
 
 def score_hf(name, path, revision, items, c):
     from transformers import AutoModelForCausalLM
-    model = AutoModelForCausalLM.from_pretrained(path, revision=revision, torch_dtype=torch.bfloat16, device_map="auto", trust_remote_code=True).eval()
+    model = AutoModelForCausalLM.from_pretrained(path, revision=revision, torch_dtype=torch.bfloat16, device_map="auto", trust_remote_code=True, use_kernels=False).eval()
     rows, bs = [], c["score"].get("batch_size", 8)
     items = sorted(items, key=lambda x: len(x[2]) + len(x[3]))
     for i in range(0, len(items), bs):
