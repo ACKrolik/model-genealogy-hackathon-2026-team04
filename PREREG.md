@@ -151,3 +151,15 @@
 - Addendum 3's twin collapse in mixture.py uses the corrected `sim_<family>.csv`.
 - <fill: corrected cosine for 4664657d when it lands>
 
+### Addendum 4: late-window PARTIAL-TWIN rule (leaderboard only), declared 15:32 PT 2026-12-05, BEFORE its outcome
+Approved by Anna 15:32 PT (via MIRA). The rule is fixed now and applied unchanged.
+- **When:** only in the final window, 18:00-18:20 PT, after the lockbox (d3b3835d, fc7a68f0) has been used for its last pre-official check. Until 18:00 nobody reads d3b3835d's labels for this rule.
+- **Rule A (private ← public partial twin):** a private student that shares ≥ 30% bit-identical weight tensors (sha256 per tensor) with a PUBLIC student inherits that public student's answer-key recipe.
+  - Pre-identified: 379dbc2a ← d3b3835d (inherits d3b3835d's recipe as it stands in the public key).
+  - Any further pair meeting the 30% threshold in the same tensor-hash sweep is listed here before submission: <list or "none">.
+- **Rule B (private partial-twin pairs):** two PRIVATE students sharing ≥ 30% bit-identical tensors get their predictions averaged cell-wise, so they agree.
+  - Pre-identified: 7713b7e2 / bf24beec (~35% identical).
+- **Base:** the best official entry as of 18:00. This is one change. It is logged as a leaderboard-only entry (student-vs-student comparison, so NOT isolation-eligible) and as spending the lockbox.
+- **Forecast:** logged by MIRA before submission. The outcome goes into the Results table, whatever it is.
+- **Condition (added 15:34 PT, same declaration, before any outcome; MIRA/ATLAS):** tensors that are bit-identical to the untouched 31B base control f1321ca9 do NOT count toward the 30%. The rule is DROPPED entirely if the overlap is explained by base-identical tensors, or if the same overlap level is shared by 31B students in general (node check of each pair vs f1321ca9 and vs other 31B students, requested 15:33). It is applied only if the overlap is specific to these pairs.
+
