@@ -5,7 +5,7 @@ Their tensors are Llama-3.x 70B (vocab 128256, hidden 8192, 80 layers, 8 KV head
 For each one we build a writable dir with: symlinks to the shards, model.safetensors.index.json,
 config.json + tokenizer files taken from a Llama-3.x 70B reference repo, after checking shapes match.
 
-Usage (on the node):  python weights_only.py [--ref meta-llama/Llama-3.3-70B-Instruct] [--out ~/wo-models]
+Usage (on the node):  python weights_only.py [--ref unsloth/Llama-3.3-70B-Instruct] [--out ~/wo-models]
 Then config.yaml gets `local_path:` for each weights-only student, which common.model_path prefers."""
 import argparse, glob, json, os, pathlib, struct, sys, yaml
 from huggingface_hub import hf_hub_download
@@ -53,6 +53,8 @@ def build(student, ref, out_root):
             p = hf_hub_download(ref, fn, cache_dir=os.path.expanduser("~/hf-cache/hub"))
             (dst / fn).write_bytes(pathlib.Path(p).read_bytes())
         except Exception as e:
+            if fn in ("config.json", "tokenizer.json", "tokenizer_config.json"):
+                sys.exit(f"cannot fetch required {fn} from {ref}: {str(e)[:160]}")
             print(f"  warn: could not fetch {fn} from {ref}: {str(e)[:120]}")
 
     conf = json.loads((dst / "config.json").read_text())
@@ -75,8 +77,8 @@ def build(student, ref, out_root):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ref", default="meta-llama/Llama-3.3-70B-Instruct",
-                    help="repo to take config/tokenizer from (architecture-identical Llama-3.x 70B)")
+    ap.add_argument("--ref", default="unsloth/Llama-3.3-70B-Instruct",
+                    help="repo to take config/tokenizer from (architecture-identical Llama-3.x 70B; meta-llama is gated)")
     ap.add_argument("--out", default="~/wo-models")
     a = ap.parse_args()
     out_root = pathlib.Path(os.path.expanduser(a.out))
