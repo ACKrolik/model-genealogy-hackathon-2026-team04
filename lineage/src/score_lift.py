@@ -4,7 +4,7 @@ given the prompt, formatted with the *scored model's* chat template.
 Backends: hf (transformers, default, runs in the starter's locked env) or vllm.
 Output: outputs/logprobs.parquet [model, teacher, id, category, mean_lp, n_tok]
 Run one model per process to free GPU memory:  python src/score_lift.py <name> [--backend hf|vllm] [--tp N]"""
-import sys, glob, pathlib, pandas as pd, torch
+import os, sys, glob, pathlib, pandas as pd, torch
 from common import cfg, read_jsonl, all_students, model_path, ROOT
 
 def build(tok, prompt, reasoning, response, maxtok, think):
@@ -66,7 +66,7 @@ def score_vllm(name, path, revision, items, c):
 
 def main():
     from transformers import AutoTokenizer
-    c = cfg(); out = ROOT / "outputs/logprobs.parquet"; out.parent.mkdir(exist_ok=True)
+    c = cfg(); out = pathlib.Path(os.environ.get("SCORE_OUT") or ROOT / "outputs/logprobs.parquet"); out.parent.mkdir(exist_ok=True)
     old = pd.read_parquet(out) if out.exists() else pd.DataFrame(columns=["model", "teacher"])
     done = set(zip(old.model, old.teacher))
     tfs = sorted(glob.glob(str(ROOT / "data/teacher_outputs/*.jsonl")))
