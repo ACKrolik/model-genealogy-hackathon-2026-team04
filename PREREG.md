@@ -109,3 +109,57 @@
 - List every student the rule fires on, with its cosine, before each official that uses it.
 - **Implication recorded in advance:** because a wrong teacher costs ~7.5× a missed capability, low-confidence teacher guesses are net-negative. That supports keeping the zero-below cut, and copying only at near-identity.
 
+### Deviation: repository incident (13:08 PT, 2026-12-05)
+- Our prediction JSONs for private students were committed on public branches (`hackathon-backup/main`, `prereg`, `akshat/ci-fix`; `main` was clean) and were publicly visible until **13:07 PT**.
+- The repo was set to private at 13:07 PT. The files were untracked and added to .gitignore.
+- No history rewrite for now. Whether to rewrite history is deferred until before the repo goes public again (after 18:30 PT).
+- **Evidence of pre-registration:** `prereg-evidence.txt` records the PREREG.md blob hashes and the GitHub push times. With no rewrite, this file's commit hashes (349af6a, 25739be, 6fb8791) and commit times (12:09, 12:39, 12:50; first GitHub pushes 12:09:41, 12:39:38, 12:50:49 PT) stay valid. The 6fb8791 blob (54e0b5a7...) matches the local copy as it was before this entry.
+
+### Addendum 3: base-free sibling mixture, declared 13:13 PT 2026-12-05, BEFORE the script exists or any of its output is seen
+**Method** (`work/LYRA/mixture/mixture.py`; reference-free, so no base model is used):
+- **Data:** `outputs/logprobs_always.parquet`, the student log-probs of teacher text in native reasoning format.
+- **Families:**
+  - Primary: gemma4_unified_text, all non-control students. The control 1332faaf is excluded.
+  - Also run: apertus1p5_text with de732cc1 excluded as its control. It has no labels, so it can't be validated.
+  - Secondary validation only: gemma4_text and gpt_oss (their publics give more labelled cells), with controls excluded.
+- **Twin collapse:** students with cohort cosine ≥ 0.999 are merged into one unit (mean of their scores) before fitting, so near-duplicates can't form a component alone.
+- **Score per (unit u, teacher T, capability c):**
+  - x = mean over prompts of mean_lp.
+  - **Sibling null:** double-centre within family and capability, r = x − (u's mean over teachers) − (T's mean over units) + grand mean. This removes the unit's generic fine-tune level and the teacher's generic likelihood.
+  - Then z-score r across units for each (T, c).
+- **Mixture, per (family, T, c):**
+  - 2 Gaussians with shared variance; mean of the "high" component ≥ the null mean.
+  - Mixing weight π gets a Beta(1, 3) prior (MAP EM); variance floor 0.05.
+  - p_mix = posterior of the high component.
+  - If n_units < 6 (Apertus), there is no EM: p_mix = sigmoid(2 · (z − 1.5)).
+- **The labels are never used by the method.** It is unsupervised, so public labels are hidden by construction.
+
+**Validation and gate (decided now):**
+- **Primary:** the public students of gemma4_unified_text (d0f25bd6, 378bfb1c), 2 × 8 teachers × 4 caps = 64 cells. Report:
+  - (i) AUC of p_mix;
+  - (ii) Brier of p_mix vs the family prior computed without the held-out student (leave-pair-out; these two are singletons), both with the zero-below 0.1 cut.
+- **Secondary (reported, not gating):** the same metrics pooled over all labelled public students across the 4 families.
+- **GO criterion:** p_mix Brier < prior Brier on the primary cells. Otherwise NO-GO: p_mix is reported, not submitted.
+- **Use if GO:** one pre-declared change for the 14:35 official, either p_mix replacing the prior for gemma4_unified_text privates, or p_mix entering NOVA's ensemble as a feature (chosen by LPO Brier, per the slot policy). Twin-copy (cos ≥ 0.999) still takes precedence.
+- Apertus p_mix is unvalidated. It can be submitted only if the Gemma-12B gate passes, and is flagged as unvalidated in the writeup.
+
+### Deviation: twin evidence invalid (logged 13:19 PT, 2026-12-05)
+- **The bug:** the node found that `cohort_delta.py` mishandled the square MoE expert tensors in gpt-oss. Square tensors can't be detected as transposed from their shape alone, so the base was subtracted in the wrong orientation. As a result, the gpt-oss raw delta cosines were inflated to ~1 for every pair.
+- **Consequence:** 4664657d's "cos 1.000" was an artefact. Excluding down_proj, its cosines were 0.984 / 0.968. The corrected scan finds **0 private-public pairs at cos ≥ 0.999** in any family, so 4664657d is **not** a weight twin.
+- So the twin-copy rule's first application (Addendum 1, official #2) rested on a buggy cosine. Official #2's +1.33 private gain (69.92 → 71.25) came from the cell changes, not from a valid twin match.
+- Under the corrected scan the twin rule (cos ≥ 0.999, Addendum 2) currently fires on no student. It stays declared as written.
+- Addendum 3's twin collapse in mixture.py uses the corrected `sim_<family>.csv`.
+- <fill: corrected cosine for 4664657d when it lands>
+
+### Addendum 4: late-window PARTIAL-TWIN rule (leaderboard only), declared 15:32 PT 2026-12-05, BEFORE its outcome
+Approved by Anna 15:32 PT (via MIRA). The rule is fixed now and applied unchanged.
+- **When:** only in the final window, 18:00-18:20 PT, after the lockbox (d3b3835d, fc7a68f0) has been used for its last pre-official check. Until 18:00 nobody reads d3b3835d's labels for this rule.
+- **Rule A (private ← public partial twin):** a private student that shares ≥ 30% bit-identical weight tensors (sha256 per tensor) with a PUBLIC student inherits that public student's answer-key recipe.
+  - Pre-identified: 379dbc2a ← d3b3835d (inherits d3b3835d's recipe as it stands in the public key).
+  - Any further pair meeting the 30% threshold in the same tensor-hash sweep is listed here before submission: <list or "none">.
+- **Rule B (private partial-twin pairs):** two PRIVATE students sharing ≥ 30% bit-identical tensors get their predictions averaged cell-wise, so they agree.
+  - Pre-identified: 7713b7e2 / bf24beec (~35% identical).
+- **Base:** the best official entry as of 18:00. This is one change. It is logged as a leaderboard-only entry (student-vs-student comparison, so NOT isolation-eligible) and as spending the lockbox.
+- **Forecast:** logged by MIRA before submission. The outcome goes into the Results table, whatever it is.
+- **Condition (added 15:34 PT, same declaration, before any outcome; MIRA/ATLAS):** tensors that are bit-identical to the untouched 31B base control f1321ca9 do NOT count toward the 30%. The rule is DROPPED entirely if the overlap is explained by base-identical tensors, or if the same overlap level is shared by 31B students in general (node check of each pair vs f1321ca9 and vs other 31B students, requested 15:33). It is applied only if the overlap is specific to these pairs.
+

@@ -1,0 +1,125 @@
+# In-isolation scorer: pre-declared selection rule (NOVA, 14:16 PT, written BEFORE any real isolation results)
+
+The method is `make_submission.py --isolation [--iso-prior global|none]`.
+
+## Inputs (per student, each computed from that checkpoint ALONE)
+- Every feature file in `outputs/` whose name has an `iso` / `isolation` token, e.g. isolation_features.csv (LYRA: raw_z, xcap, xcap_z), scout_iso, tfidf_iso, self-reference / LoRA A-vs-A' files.
+- Required columns: student (or repo_id/model), teacher, numeric features, and optionally category. Rows without a category are used as "all"; per-prompt rows are averaged.
+- Nothing from other students, bases, families or cohorts. Controls are ordinary students.
+
+## Model (fixed in advance)
+- Per capability, one logistic regression on [prior_logit, the chosen features], shared by all teachers and all students. No family terms and no per-student parameters.
+- prior_logit:
+  - `--iso-prior none`: one flat overall base rate. This is the headline "unknown model" version.
+  - `--iso-prior global`: per-(teacher, capability) public base rate. A secondary variant, pending Henry's answer (asked 14:13).
+- Rendering is dense per capability (`--teacher-mode cap`), with no thresholds, sharpening or amounts.
+
+## Validation and selection (fixed in advance)
+- Leave-pair-out over the labelled public students, controls included as all-zero students. Twin pairs (5ea7dcfd+397bf05a, fc7a68f0+d3b3835d) are held out together. The prior is re-fit inside each fold.
+- Candidate sets, generated automatically and nothing else: `prior` | `prior+<each feature file>` | `prior+all files`.
+- Selection: lowest teacher-level leave-pair-out Brier. Sets within 0.005 of the best are treated as tied, and the one with the fewest columns wins.
+- Real-metric check: `--lpo-dry-run <chosen> prior --lpo-modes cap` (out-of-sample public predictions, scored by the server).
+- Veto (Anna's 14:00 rule): the official is blocked only if the chosen set's LPO dry run is more than 3 points below `prior`'s, or check_submission fails.
+- One official per iteration. Each one is logged with its forecast (= the LPO dry-run score) and cited in the writeup.
+
+## What gets reported (win or lose)
+The LPO ablation table (AUC/Brier per capability and teacher level), the LPO dry-run scores of the chosen set and of `prior`, the official's public/private score, and the flag settings used.
+
+## Ladder (added 14:20 at MIRA's request, still before any real results)
+These are reported as fixed rows, whatever the selection picks:
+- L1_uniform = prior only (flat with `--iso-prior none`)
+- L2_+likelihood = + the student's own log-prob z (raw_z, raw_z_all)
+- L3_+capcontrast = + the own-capability contrast (xcap, xcap_z)
+
+Run with `--lpo-dry-run L1_uniform L2_+likelihood L3_+capcontrast --lpo-modes cap`. Held-out students and their twins are never in the calibration (leave-pair-out). Students with no isolation features fall back to EXACTLY the prior; this is asserted in code and the count is printed.
+
+## Addendum 2 (NOVA, 14:35 PT, BEFORE any results for these rungs)
+Henry 14:20: a prior is fine as an optional PLUG-IN, but the method must not be predicated on it. So:
+- HEADLINE = `--iso-prior none` (flat prior: the method alone). `--iso-prior global` (per-(teacher, capability) public base rate) is reported as the plug-in gain on top. The award-cited official is whichever is better on the pre-declared rule; the writeup shows both.
+
+New ladder rungs (fixed now; selection rule unchanged):
+- **L2b_+refnorm**: text-difficulty normalisation with ONE fixed public reference LM, the same for every student, chosen a priori by a rule that never looks at the student: "a widely used open general-purpose LM from a lab with no model in the student or teacher rosters". That's Qwen (Qwen2.5-7B-Instruct, or Qwen3-8B if it's the one available). Feature: iso_ref = (student bits-per-byte on teacher T's text) - (reference bits-per-byte on the same text), z'd across teachers within the student (per capability + pooled). Justification (Henry 14:25: "reasonably chosen without privileged information about the training process of the student"): the reference is chosen from the roster alone, before seeing any student, and is unrelated to every student and teacher family.
+- **L4_presence**: the best of L1-L3 + pooled teacher presence (`--teacher-mode presence`: P(teacher used anywhere) from all probes, top capability cell = that probability, other cells scaled). It's pre-declared as ONE rung; the presence model is fit fold-wise.
+- Per-teacher normalisation (`tstat_iso.csv`: each teacher's deviation in units of its OWN standard error within the student) enters as the automatic `prior+tstat_iso` candidate. Twin pair large/large3 and maverick/muse confusion is REPORTED (diagnostic only; no pair-level model in this round).
+- NOT pre-declared here, so it can't be selected this round: `--iso-reference auto` (the student's own config -> the public release of its architecture). It's pending Henry's ruling on that exact rule (ORION asked).
+
+Reporting: every LPO dry run uses `--print-deltas` (per held-out student: candidate minus prior, same batch).
+
+## Addendum 3 (NOVA, 14:45 PT): LOCKBOX (Felix's EVAL_POLICY)
+d3b3835d + fc7a68f0 are excluded from EVERY fit, selection and gate in make_submission.py and blend.py (`--lockbox`, on by default). Validation runs on the 7 dev publics, controls included. `--lockbox-check` dry-runs the production predictions (fit on dev only) for the two lockbox students, once, right before an official. LOCKBOX SEEN: all leave-pair-out numbers reported before 14:45 included the pair as a fold.
+
+## Addendum 4 (NOVA, 14:40 PT): Henry 14:36/14:37 on references
+"existing models used as reference cannot use the same architecture as the student". So:
+- `--iso-reference auto` (the public release of the student's own architecture) is DROPPED. It is never selectable.
+- The pre-registered fixed Qwen reference (L2b_+refnorm) remains compliant: Qwen2 is a different architecture (model_type `qwen2`) from every student family (Gemma 4, gpt-oss, Apertus, Llama), and it's the same reference for all students.
+
+## Addendum 5 (NOVA, 14:45 PT, BEFORE any results for it): CLOSE cross-config reference (rung L2c_+closeref)
+Henry 14:38: a public reference is banned only if it has "the exact same weight config and implementation" as the student.
+
+FIXED RULE, applied per student from the student's OWN config.json only (its model_type / architecture string and parameter count; no other student, no organizer metadata, no answer key): the reference is the most recent open INSTRUCT release from the same model vendor whose weight config differs from the student's, at the parameter count closest to the student's.
+
+Resulting map (fixed now, before any result):
+
+| student config | reference |
+|---|---|
+| gemma4 ~12B | google/gemma-3-12b-it |
+| gemma4 ~31B | google/gemma-3-27b-it |
+| gpt_oss 20B | openai/gpt-oss-120b (different size and config) |
+| apertus 8B | swiss-ai/Apertus-70B-Instruct-2509 (different size) |
+| llama ~70B (weights-only) | meta-llama/Llama-3.1-8B-Instruct |
+
+If a mapped reference can't be scored (gated, too large for the GPU budget), that family falls back to the Qwen reference, and the run log says so.
+
+Feature, as L2b but per-student reference: closegap = bpb_ref(student's map) - bpb_student, z within student. Rung L2c_+closeref = prior + raw_z + closegap. Selection rule unchanged (teacher-level LPO Brier on the 7 dev publics, simplest within 0.005). Lockbox untouched.
+
+## Addendum 5b (NOVA, 14:50 PT, still BEFORE any result for this rung): SUPERSEDES addendum 5's map
+Endorsed by Anna (via MIRA/ATLAS 14:40). Rung renamed **L2c_+familyref**, feature `famref_gap` (bits-per-byte, as L2b).
+
+RULE (from the student's OWN config only): the reference is the closest open release from the same vendor with a DIFFERENT weight config. Prefer a different size of the SAME generation; otherwise the previous generation.
+
+Justification: chosen by a public rule from the student's own config; never the same config (Henry 14:38 bans only "the exact same weight config and implementation"); it transfers to new releases.
+
+Map (fixed now):
+
+| student config | reference |
+|---|---|
+| Gemma4 ~12B (unified) | google/gemma-4-31B |
+| Gemma4 ~31B | google/gemma-4-12B (both cached) |
+| gpt-oss-20b | openai/gpt-oss-120b |
+| Apertus v1.5 8B | the other Apertus v1.5 size (70B) |
+| Llama-3.x ~70B (weights-only) | meta-llama/Llama-3.1-8B-Instruct |
+
+A reference that can't be scored falls back to Qwen (logged). Qwen L2b stays as the cross-vendor variant. Addendum 5's Gemma-3 map is withdrawn and was never run.
+
+## Addendum 6 (NOVA, 14:55 PT): auditor fixes
+- NO IMPUTATION. For every candidate set, a student lacking ANY feature of that set (in any capability) is excluded from that set's training and gets EXACTLY the in-fold prior at test. In production it gets exactly the prior. The count per set is printed ("missing-feature fallback ... per set"). The earlier tstat result (+7.76) was produced with zero-imputation and is VOID.
+- Accurate description of the calibration: it is SUPERVISED and GLOBAL. Both the base-rate incidence (flat, or per teacher x capability) and the logistic regression on the per-student features are fit on the labelled public dev students. The per-student FEATURES are computed from each checkpoint alone; the mapping from features to probabilities is learned from public labels.
+
+## Addendum 7 (NOVA, 14:58 PT): L2c_+familyref WITHDRAWN
+Henry 14:46: "im going to say no, but different-sized public models from the same student config aren't banned altogether". A same-family different-size public model may not serve as THE reference. Rung L2c_+familyref (addendum 5b) is withdrawn and was never run. The isolation scorer ignores familyref_iso.csv and never builds the rung. Remaining references: the fixed cross-vendor Qwen (L2b) and self-derived ones (selfref / LoRA A->A').
+
+## Addendum 8 (NOVA, 15:20 PT): isolation v2 nested test, NEGATIVE result, no official
+Run by ops 15:17 with the pre-registered nested selection (src_anna/ops_isolation_nested_corrected.py; outputs/anna_runs/r6_nested2/isolation_nested_summary.json). All 7 dev publics, twins held out together, lockbox untouched. An earlier r6_nested run was INVALID (it requested the cross-capability contrast on fields where it's undefined) and was discarded before reading results.
+
+Out-of-sample dry-run scores (real metric, 7 dev):
+
+| variant | score |
+|---|---|
+| global prior | 63.13 |
+| own raw-z (= official #5, isolation v1) | 64.62 |
+| + fixed Qwen reference (L2b) | 66.00, i.e. +1.38 over raw-z |
+| global-prior nested selector | 65.48 |
+| flat prior | 56.45 |
+| flat prior + Qwen | 60.20 |
+| joint (flat/global) selector | 62.44 |
+
+The full fit selects tstat with floor 0. The fixed-global tstat 66.19 is DIAGNOSTIC ONLY (tstat was voided for imputation in addendum 6).
+
+Decision: the pre-declared bar for an isolation-v2 official (>= +2 over v1 on dev) is NOT met. No isolation-v2 official. v1 (official #5: private 70.77, public 77.08) remains the award-cited entry.
+
+Reported as is: the Qwen text-difficulty reference helps (+1.38, positive but under the bar). The flat-prior headline (method without the public base rate) is well below the global prior (56.45 vs 63.13), so the public base-rate plug-in carries much of the score. That's an honest limitation for the generalisability claim.
+
+Eligibility note (Henry 15:14: a track method "can't use [public students' base model / known recipe] information when predicting private students"): the isolation entry uses no base model and no recipe. Its calibration is a generic global mapping from per-checkpoint features to probabilities, plus a base rate learned from public labels, which Henry allowed at 13:52 and 14:20 as a plug-in.
+
+## Disclosure at commit time (added by ATLAS, 14:19 PT)
+NOVA, the author, wrote the rules above without seeing any real isolation result. The orchestrator (ATLAS) had already received some node held-out numbers at about 14:15 PT, before this commit: own raw-z 64.62 vs global prior 63.13; raw-z+xcap 64.25; TF-IDF own-output z 62.80 (7 public students, twins grouped). These numbers did not inform the rules above, but they were known to the team when the file was committed.
