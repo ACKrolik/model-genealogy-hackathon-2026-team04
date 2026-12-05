@@ -5,7 +5,7 @@ from common import cfg, all_students, apply_base_overrides, ROOT
 from score_likelihood import lift_table
 from sklearn.metrics import roc_auc_score
 c = apply_base_overrides(cfg(), sys.argv[1:])
-T = lift_table(c, pd.read_parquet(ROOT / "outputs/logprobs.parquet"))
+T = lift_table(c, pd.read_parquet(__import__("os").environ.get("LP", str(ROOT / "outputs/logprobs.parquet"))))
 key = json.load(open(ROOT / c["answer_key"]))
 S = {s["name"]: s for s in all_students(c)}
 T = T[T.category != "all"].copy()
