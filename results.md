@@ -16,3 +16,4 @@ Machine-readable dry-run log: `lineage/outputs/sprint/dry_runs.jsonl` (ignored).
 | 12:45 | dry (in-sample) | `submission_liftv2_lift_cc_all.json` | 88.27 | | same, lift centred per teacher over the cohort, optimistic | Felix (lift v2) |
 | 12:45 | dry (in-sample) | `submission_liftv2_lift_resid_all.json` | 88.08 | | same, lift residual after family mean, optimistic | Felix (lift v2) |
 | 12:54 | dry | `submission_liftv2_cohort_hedge_all.json` | 81.50 | | official #2 file (`family_prior_twin4664_only.json`) plus hedges on 15 private students from lift twin/cohort leads; public unchanged by construction; NOT submitted; outside the PREREG twin rule (cos < 0.999) | Felix (lift v2) |
+| 12:57 | dry | `submission_liftv2_cohort_hedge_on_ctrl_de73_all.json` | 81.50 | | same 15 private hedges on top of `official/twin4664_ctrl_de73.json`; public unchanged by construction; NOT submitted | Felix (lift v2) |
