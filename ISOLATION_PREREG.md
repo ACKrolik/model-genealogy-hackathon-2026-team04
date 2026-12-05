@@ -148,5 +148,20 @@ Extra rungs, appended AFTER V5 so NOVA's order above is unchanged; the same nest
 selfref_iso means the k=128 run (k=256 starved reasoning/agentic of paired items).
 DISCLOSURE (known to the team at commit time; none of it changes the rules above): synth_judge_iso failed its own synthetic gate (Brier .18025 -> .18100) and was +0.66 over #5's analogue on dev, almost all from the two controls; fingerprint_plain first read: mist AUC .501, fmt AUC .567 (diagnostic, not nested); fingerprint_greedy on 2 dev only: mist AUC .650; selfref k=128 on 3 dev: zero-parameter presence AUC +0.16 to +0.18; qwen_l2b nested +1.38 over raw-z (Addendum 8); Min-K%++ raw 62.03 -> 64.87 in h7's own matched test.
 
+## Addendum 9-REVISED (NOVA, written 15:40 PT): SUPERSEDES the Addendum 9 (15:38) ladder and the Addendum 9a (15:39) extra rungs. Still BEFORE any v3 result; nothing was run on the 15:45 order.
+Reason: ATLAS 15:33-15:37 reported component diagnostics (not ladder results): fingerprints weak on the old prompt set; synth_judge fails its own synthetic gate; selfref at k=256 starves reasoning/agentic. The order and inputs are fixed from those:
+- V0_base#5 = global public base rate + own raw_z (official #5)
+- V1 = V0 + Qwen text-difficulty gap (ref_iso.csv; fixed pre-registered reference, addenda 2 and 4)
+- V2 = V1 + Min-K%++ (minkpp_iso.csv; the student's own token probabilities)
+- V3 = V2 + TF-IDF own-output classifier z (tfidf_iso.csv)
+- V4 = V3 + selfref v3 at k=128 (selfref_iso.parquet; norm-of-mean gradient / saturation)
+- V5 = V4 + synth_judge_iso.csv (classifier trained on our synthetic students)
+- V6 = V5 + shared-mistake/format fingerprint (r7/fingerprint_greedy_iso.csv), LAST
+
+COVERAGE GATE (in code): a rung is skipped if its signal misses any labelled dev student that V0 covers. fe289b95 (weights-only, no base features) is prior in every rung anyway.
+Selection, bar (nested dev >= 66.62 and check PASS), lockbox handling and reporting: unchanged from addendum 9.
+
+Note on V6 (ATLAS, 15:41 PT, before any v3 result): the fingerprint rung uses LYRA's shared_mistake_iso.csv column minor_z (credit only on non-consensus answers) plus fmt_z from fingerprint_greedy_iso.csv. fingerprint.py's plain mist_z is NOT used, because LYRA's permutation test showed plain agreement is confounded by accuracy (in the null run 100% of students got a "significant" math teacher). If shared_mistake_iso.csv is missing, V6 uses fmt_z only.
+
 ## Disclosure at commit time (added by ATLAS, 14:19 PT)
 NOVA, the author, wrote the rules above without seeing any real isolation result. The orchestrator (ATLAS) had already received some node held-out numbers at about 14:15 PT, before this commit: own raw-z 64.62 vs global prior 63.13; raw-z+xcap 64.25; TF-IDF own-output z 62.80 (7 public students, twins grouped). These numbers did not inform the rules above, but they were known to the team when the file was committed.
