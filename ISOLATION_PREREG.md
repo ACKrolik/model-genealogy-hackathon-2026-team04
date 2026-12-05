@@ -121,5 +121,32 @@ Reported as is: the Qwen text-difficulty reference helps (+1.38, positive but un
 
 Eligibility note (Henry 15:14: a track method "can't use [public students' base model / known recipe] information when predicting private students"): the isolation entry uses no base model and no recipe. Its calibration is a generic global mapping from per-checkpoint features to probabilities, plus a base rate learned from public labels, which Henry allowed at 13:52 and 14:20 as a plug-in.
 
+## Addendum 9 (NOVA, 15:45 PT, BEFORE any isolation-v3 result): isolation v3 ladder
+Eligibility (Henry 15:27): the global calibration on public answer keys is OK; the classifier trained on our OWN synthetic students, applied to each private student's own answers, is eligible. No family prior, no twin/control/clean rules, no sibling terms, and the same procedure for all 43 students.
+
+LADDER (cumulative, in this order, fixed now; `--ladder ... --only-ladder` makes these the ONLY candidates):
+- V0_base#5 = global per-(teacher, capability) public base rate + own raw_z (= official #5's method)
+- V1 = V0 + synth_judge_iso (`score`: classifier trained on the 24 synthetic known-teacher students over reference-free own-likelihood features)
+- V2 = V1 + fingerprint_plain_iso (mist_z, fmt_z)
+- V3 = V2 + fingerprint_greedy_iso (mist_z, fmt_z)
+- V4 = V3 + tfidf_iso (tfidf_z: TF-IDF teacher classifier on the student's own generations, within-student z)
+- V5 = V4 + selfref_iso (norm-of-mean gradient, v3)
+
+A rung whose input file is missing is SKIPPED, not zero-filled. Within each rung, a student lacking any of its features gets the EXACT prior and is excluded from training.
+
+SELECTION: NESTED leave-pair-out over the 7 dev publics only (twin pair 5ea7dcfd+397bf05a held out together; lockbox d3b3835d+fc7a68f0 never used). The inner loop picks the rung with the lowest teacher-level Brier, simplest within 0.005; the outer loop scores the picked rung on the held-out pair with the REAL metric (dry run).
+
+BAR for an isolation-v3 official: nested out-of-sample dev score >= 64.62 + 2 = **66.62** (v1 = #5 on the same folds), AND check_submission PASS. The lockbox is checked once, right before the official, and only reported. Otherwise no official; v1 (#5) stays the award-cited entry.
+
+REPORTED REGARDLESS: every rung's non-nested LPO dry-run score with per-student deltas (`--print-deltas`), the nested score, the rung picked in each outer fold, and the held-out-teacher test (`--holdout-teacher beam`, `inkling`) on the picked rung.
+
+### Addendum 9a (ATLAS, 15:42 PT, same declaration, before any isolation-v3 ladder result)
+Extra rungs, appended AFTER V5 so NOVA's order above is unchanged; the same nested selection and the same 66.62 bar apply:
+- V6 = V5 + qwen_l2b (fixed Qwen2.5-7B-Instruct cross-architecture reference, bits per byte; Henry 14:24: a different-pretrain reference is reasonable)
+- V7 = V6 + minkpp_iso (h7's Min-K%++ on the student's own token probabilities)
+- V8 = V7 + shared_mistake_iso (LYRA's exam-copying score; column minor_z ONLY, because plain agreement is confounded by accuracy)
+selfref_iso means the k=128 run (k=256 starved reasoning/agentic of paired items).
+DISCLOSURE (known to the team at commit time; none of it changes the rules above): synth_judge_iso failed its own synthetic gate (Brier .18025 -> .18100) and was +0.66 over #5's analogue on dev, almost all from the two controls; fingerprint_plain first read: mist AUC .501, fmt AUC .567 (diagnostic, not nested); fingerprint_greedy on 2 dev only: mist AUC .650; selfref k=128 on 3 dev: zero-parameter presence AUC +0.16 to +0.18; qwen_l2b nested +1.38 over raw-z (Addendum 8); Min-K%++ raw 62.03 -> 64.87 in h7's own matched test.
+
 ## Disclosure at commit time (added by ATLAS, 14:19 PT)
 NOVA, the author, wrote the rules above without seeing any real isolation result. The orchestrator (ATLAS) had already received some node held-out numbers at about 14:15 PT, before this commit: own raw-z 64.62 vs global prior 63.13; raw-z+xcap 64.25; TF-IDF own-output z 62.80 (7 public students, twins grouped). These numbers did not inform the rules above, but they were known to the team when the file was committed.
