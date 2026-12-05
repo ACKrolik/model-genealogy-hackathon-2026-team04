@@ -80,22 +80,56 @@ def prior_for(pri, family, cap, teacher):
 
 
 # ---------------------------------------------------------------- features
+def _zs(x):
+    return (x - x.mean()) / (x.std() + 1e-9)
+
+
 def lift_features(c, scores_path, caps):
-    """df [path, teacher, z_<cap>..., z_all] for every scored student (needs score_likelihood.py's lift_table)."""
+    """df [path, teacher, {z,cc,rk,res}_<cap|all>] for every scored student.
+    z   = lift (student - base) standardised across teachers within (student, category)            [original]
+    cc  = cohort-centred lift: lift minus the mean lift of the OTHER students in the same family (leave-self-out),
+          then z across teachers within (student, category); removes what every sibling learned
+    rk  = percentile rank of the teacher by cc within (student, category) (1 = top)
+    res = 'generic fine-tune' removal: OLS of the student's lift vector (over teacher x category) on the leave-self-out
+          family-mean lift vector; keep the residual, z within (student, category)
+    Families with a single scored student fall back to the plain lift for cc/res."""
     from score_likelihood import lift_table
     if not pathlib.Path(scores_path).exists():
         return pd.DataFrame(columns=["path", "teacher"])
     T = lift_table(c, pd.read_parquet(scores_path))
     if T.empty:
         return pd.DataFrame(columns=["path", "teacher"])
-    path_of = {s["name"]: s["path"] for s in all_students(c)}
-    T["z"] = T.groupby(["student", "category"]).lift.transform(lambda x: (x - x.mean()) / (x.std() + 1e-9))
-    W = T.pivot_table(index=["student", "teacher"], columns="category", values="z").reset_index()
-    W.columns = [f"z_{k}" if k in caps + ["all"] else k for k in W.columns]
-    for k in caps + ["all"]:
-        if f"z_{k}" not in W:
-            W[f"z_{k}"] = 0.0
+    studs = all_students(c)
+    path_of = {s["name"]: s["path"] for s in studs}; fam_of = {s["name"]: s.get("family") for s in studs}
+    T["family"] = T.student.map(fam_of).fillna("unknown")
+    g = T.groupby(["family", "teacher", "category"]).lift
+    n, tot = g.transform("count"), g.transform("sum")
+    T["others"] = np.where(n > 1, (tot - T.lift) / (n - 1).clip(lower=1), np.nan)
+    T["cc_raw"] = np.where(n > 1, T.lift - T.others, T.lift)
+    res = pd.Series(index=T.index, dtype=float)
+    for st, G in T.groupby("student"):
+        m, y = G.others.values, G.lift.values
+        if np.isnan(m).any() or np.std(m) < 1e-12:
+            res.loc[G.index] = y - y.mean(); continue
+        b, a0 = np.polyfit(m, y, 1)
+        res.loc[G.index] = y - (a0 + b * m)
+    T["res_raw"] = res
+    grp = T.groupby(["student", "category"])
+    T["z"] = grp.lift.transform(_zs)
+    T["cc"] = grp.cc_raw.transform(_zs)
+    T["rk"] = grp.cc_raw.rank(pct=True)
+    T["res"] = grp.res_raw.transform(_zs)
+    W = T.pivot_table(index=["student", "teacher"], columns="category", values=["z", "cc", "rk", "res"])
+    W.columns = [f"{v}_{k}" for v, k in W.columns]
+    W = W.reset_index()
+    for v in ("z", "cc", "rk", "res"):
+        for k in caps + ["all"]:
+            if f"{v}_{k}" not in W:
+                W[f"{v}_{k}"] = 0.0
     W["path"] = W.student.map(path_of)
+    sing = sorted(T.loc[T.others.isna(), "student"].unique())
+    if sing:
+        print(f"  note: no scored sibling for {' '.join(sing)} -> cc/res fall back to plain lift")
     return W.drop(columns="student").fillna(0.0)
 
 
@@ -144,7 +178,9 @@ def load_extra(files, c, teachers):
 def design(F, E, groups, lab, pri_fn, fam, cap):
     """Rows (path, teacher) = union of lift rows and extra-feature rows. Columns: z_cap, z_all, prior_logit and, per
     extra column v, v (this capability) and v_all (category 'all'); missing -> 0. Adds label/tokens if lab given."""
-    D = F[["path", "teacher", f"z_{cap}", "z_all"]].rename(columns={f"z_{cap}": "z_cap"}) if len(F) \
+    LV = [v for v in ("z", "cc", "rk", "res") if len(F) and f"{v}_{cap}" in F]
+    D = F[["path", "teacher"] + [f"{v}_{k}" for v in LV for k in (cap, "all")]].rename(
+        columns={f"{v}_{cap}": f"{v}_cap" for v in LV}) if len(F) \
         else pd.DataFrame(columns=["path", "teacher", "z_cap", "z_all"])
     if len(E):
         keep = ["path", "teacher"]
@@ -169,14 +205,22 @@ def feature_sets(has_lift, groups, D):
     base = (["z_cap", "z_all"] if has_lift else []) + ["prior_logit"]
     ext = {g: [k for v in vs for k in (v, f"{v}_all") if k in D.columns] for g, vs in groups.items()}
     sets = {"prior": ["prior_logit"]}
+    variants = []
     if has_lift:
         sets["lift"] = base
+        if "cc_cap" in D.columns:
+            sets["lift_cc"] = ["cc_cap", "cc_all", "rk_cap", "rk_all", "prior_logit"]
+            sets["lift_resid"] = ["res_cap", "res_all", "prior_logit"]
+            sets["lift_cc+resid"] = ["cc_cap", "cc_all", "rk_cap", "rk_all", "res_cap", "res_all", "prior_logit"]
+            variants = ["cc_cap", "cc_all", "rk_cap", "rk_all", "res_cap", "res_all"]
     pre = "lift+" if has_lift else "prior+"
     for g, cols in ext.items():
         if cols:
             sets[pre + g] = base + cols
     if len([g for g in ext if ext[g]]) > 1:
-        sets["all" if has_lift else "prior+all"] = base + [k for cols in ext.values() for k in cols]
+        sets["all" if has_lift else "prior+all"] = base + variants + [k for cols in ext.values() for k in cols]
+    elif has_lift and variants and any(ext.values()):
+        sets["all"] = base + variants + [k for cols in ext.values() for k in cols]
     return sets
 
 
@@ -413,10 +457,16 @@ def to_client(preds):
                       for t, v in d.items()} for cap, d in caps.items()} for s, caps in preds.items()}
 
 
+def now_pt():
+    from zoneinfo import ZoneInfo
+    return dt.datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%H:%M")
+
+
 def append_results(path, line):
+    """One row in the team's Results-log format (results.md)."""
     path = pathlib.Path(path)
     if not path.exists():
-        path.write_text("| time (PT) | type | tag | method | amounts | public score | file |\n|---|---|---|---|---|---|---|\n")
+        path.write_text("| Time (PT) | Kind | Prediction file | Public | Private | Method / notes | Who |\n|---|---|---|---|---|---|---|\n")
     with open(path, "a") as f:
         f.write(line + "\n")
     print("logged to", path)
@@ -428,7 +478,8 @@ def main():
     ap.add_argument("--amounts", choices=["none", "confident"], default="none")
     ap.add_argument("--amount-threshold", type=float, default=0.6)
     ap.add_argument("--prior", default=str(pathlib.Path.home() / "genealogy-hq/work/prior/prior_official.json"))
-    ap.add_argument("--scores", default=str(ROOT / "outputs/logprobs.parquet"))
+    ap.add_argument("--scores", default=str(ROOT / "outputs/logprobs.parquet"),
+                    help="lift scores; use outputs/logprobs_always.parquet for score_likelihood.py --reasoning always")
     ap.add_argument("--results", default=str((ROOT.parent / "results.md") if (ROOT.parent / ".git").exists() else (ROOT / "results.md")))
     ap.add_argument("--tag", default="")
     ap.add_argument("--no-submit", action="store_true")
@@ -473,7 +524,8 @@ def main():
         print(f"DRY RUN public score: {res.public_score:.2f}")
         for p, sc in sorted(res.public_student_scores.items(), key=lambda x: x[1]):
             print(f"  {p.split('/')[-1][:8]} {sc:7.2f}  ({source.get(p)})")
-        append_results(a.results, f"| {dt.datetime.now():%H:%M} | dry | {tag} | {chosen} | {a.amounts} | {res.public_score:.2f} | {f.name} |")
+        append_results(a.results, f"| {now_pt()} | dry (in-sample) | `{f.name}` | {res.public_score:.2f} | | {chosen}, amounts {a.amounts}, "
+                                   f"fitted on the same public students (optimistic) | make_submission {tag} |")
         return
 
     # official: every student must be present (empty object allowed)
@@ -500,8 +552,8 @@ def main():
             sys.exit(f"429 cooldown: retry after {e.headers.get('Retry-After')} s (no slot used)")
         sys.exit(f"HTTP {e.code}: {e.read()[:500]!r} -- if this was a network error, rerun with --retry")
     print(f"OFFICIAL public {res.public_score:.2f} private {res.private_score}")
-    append_results(a.results, f"| {dt.datetime.now():%H:%M} | OFFICIAL (ok: {a.approved_by}) | {tag} | {chosen} | {a.amounts} | "
-                               f"{res.public_score:.2f} / private {res.private_score} | {f.name} |")
+    append_results(a.results, f"| {now_pt()} | **official** | `{f.name}` | {res.public_score:.2f} | **{res.private_score}** | "
+                               f"{chosen}, amounts {a.amounts}, approved by {a.approved_by} | make_submission {tag} |")
 
 
 if __name__ == "__main__":

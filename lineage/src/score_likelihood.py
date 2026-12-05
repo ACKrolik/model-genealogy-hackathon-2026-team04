@@ -18,7 +18,8 @@ Changes vs the 10:14 tarball's score_lift.py:
     fp32 log-softmax one row at a time, so Gemma4 31B with its 262k vocab no longer OOMs.
   - vllm backend: completion slice is clipped to the (truncated) sequence length.
   - teachers the evaluator no longer accepts (llama405) are skipped.
-  - --all / --table modes; weights-only students and TODO bases are skipped with a message."""
+  - --all / --table modes; weights-only students and TODO bases are skipped with a message, unless
+    --local-dir NAME=DIR points at a loadable dir for them (built by make_local_dir.py)."""
 import argparse, glob, inspect, pathlib, sys
 import pandas as pd
 from common import cfg, read_jsonl, all_students, model_path, teacher_names, control_paths, hf_load, apply_base_overrides, ROOT
@@ -28,18 +29,68 @@ import os as _os
 PER_CAT = int(_os.environ.get('LIK_PER_CAT', '0'))  # 0 = all probes; N = first N probes per (teacher, category), for fast sprints
 
 
-def build(tok, prompt, reasoning, response, maxtok, think):
-    prefix = tok.apply_chat_template([{"role": "user", "content": prompt}], tokenize=False, add_generation_prompt=True)
-    comp = (f"<think>\n{reasoning}\n</think>\n\n" if (think and reasoning) else "") + response
-    if think and prefix.rstrip().endswith("<think>"):
-        comp = comp.replace("<think>\n", "", 1)
-    pids = tok(prefix, add_special_tokens=False)["input_ids"]
-    cids = tok(comp, add_special_tokens=False)["input_ids"][:maxtok]
-    return pids, cids
+def thinking_style(tok):
+    """Native reasoning format of the scored model, from its chat template (checked against the HF templates 12:10):
+    gemma4  : '<|turn>model\n<|channel>thought\n{R}\n<channel|>{A}'        (enable_thinking=True)
+    harmony : '<|start|>assistant<|channel|>analysis<|message|>{R}<|end|><|start|>assistant<|channel|>final<|message|>{A}'
+    apertus : '<|assistant_start|><|inner_prefix|>{R}<|inner_suffix|>{A}'  (enable_thinking=True)
+    think   : '<think>\n{R}\n</think>\n\n{A}'
+    none    : template has no known reasoning slot -> the reasoning is dropped."""
+    t = str(getattr(tok, "chat_template", "") or "")
+    if "<|channel>" in t and "<channel|>" in t:
+        return "gemma4"
+    if "<|channel|>" in t and "analysis" in t:
+        return "harmony"
+    if "<|inner_prefix|>" in t:
+        return "apertus"
+    if "<think>" in t:
+        return "think"
+    return "none"
 
 
-def load_items(tok, teacher_files, c, done, name, allowed):
-    think = "<think>" in str(getattr(tok, "chat_template", "") or "")
+def _prefix(tok, prompt, thinking):
+    msgs = [{"role": "user", "content": prompt}]
+    try:
+        return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=thinking)
+    except TypeError:
+        return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+
+
+def build(tok, prompt, reasoning, response, maxtok, mode, style):
+    """-> (prefix ids, completion ids). The format's fixed header tokens go in the PREFIX, so only the teacher's own
+    text (reasoning, then answer) and the separator between them are scored.
+    mode: legacy = the 10:14 behaviour (reasoning only for literal <think> templates; drops it on Gemma4/gpt-oss/Apertus)
+          always = the reasoning in the family's native format whenever the teacher has one
+          never  = answer only, in the family's native 'no thinking' format"""
+    use = bool(reasoning) and (mode == "always" or (mode == "legacy" and style == "think")) and style != "none"
+    if style == "gemma4":
+        pre = _prefix(tok, prompt, use)  # thinking off -> template already appends an empty '<|channel>thought\n<channel|>'
+        pre, comp = (pre + "<|channel>thought\n", (f"{reasoning}\n<channel|>", response)) if use else (pre, ("", response))
+    elif style == "harmony":
+        pre = _prefix(tok, prompt, use)
+        if use:
+            pre, comp = pre + "<|channel|>analysis<|message|>", (f"{reasoning}<|end|><|start|>assistant<|channel|>final<|message|>", response)
+        else:
+            pre, comp = (pre + "<|channel|>final<|message|>", ("", response)) if mode != "legacy" else (pre, ("", response))
+    elif style == "apertus":
+        pre = _prefix(tok, prompt, use)
+        pre, comp = (pre + "<|inner_prefix|>", (f"{reasoning}<|inner_suffix|>", response)) if use else (pre, ("", response))
+    else:  # think / none
+        pre = _prefix(tok, prompt, use)
+        rp = f"<think>\n{reasoning}\n</think>\n\n" if use else ""
+        if use and pre.rstrip().endswith("<think>"):
+            rp = rp.replace("<think>\n", "", 1)
+        comp = (rp, response)
+    pids = tok(pre, add_special_tokens=False)["input_ids"]
+    rids = tok(comp[0], add_special_tokens=False)["input_ids"] if comp[0] else []
+    aids = tok(comp[1], add_special_tokens=False)["input_ids"] if comp[1] else []
+    cids = (rids + aids)[:maxtok]
+    return pids, cids, min(len(rids), len(cids))  # n_r: leading completion tokens that are reasoning (+ its closing marker)
+
+
+def load_items(tok, teacher_files, c, done, name, allowed, mode="legacy", maxtok=None):
+    style = thinking_style(tok)
+    print(f"  {name}: reasoning style {style}, mode {mode}", flush=True)
     items = []
     for tf in teacher_files:
         teacher = pathlib.Path(tf).stem
@@ -47,15 +98,18 @@ def load_items(tok, teacher_files, c, done, name, allowed):
             continue
         seen = {}
         for r in read_jsonl(tf):
-            if str(r.get("response", "")).startswith("<<ERROR"):
+            # empty answers (the teacher ran out of tokens while reasoning) and API errors are skipped for every model
+            # alike, so base and student are always compared on the same rows
+            if str(r.get("response", "")).startswith("<<ERROR") or not str(r.get("response") or "").strip():
                 continue
             if PER_CAT:
                 if seen.get(r["category"], 0) >= PER_CAT:
                     continue
                 seen[r["category"]] = seen.get(r["category"], 0) + 1
-            p, q = build(tok, r["prompt"], r.get("reasoning"), r["response"], c["score"]["max_completion_tokens"], think)
+            p, q, nr = build(tok, r["prompt"], r.get("reasoning"), r["response"],
+                             maxtok or c["score"]["max_completion_tokens"], mode, style)
             if q:
-                items.append((teacher, r, p, q))
+                items.append((teacher, {**r, "_nr": nr}, p, q))
     return items
 
 
@@ -102,8 +156,13 @@ def score_hf(name, path, revision, items, c, bs):
                 k = ks[j]
                 lp = torch.log_softmax(logits[j, K - k:].float(), -1)  # one row at a time: [k, V] fp32
                 vals = lp.gather(-1, tgt[j, K - k:].unsqueeze(-1)).squeeze(-1)
+                nr = max(0, r.get("_nr", 0) - (len(q) - k))  # reasoning tokens left after left-truncation
+                v = vals.double().cpu()
                 rows.append(dict(model=name, teacher=teacher, id=r["id"], category=r["category"],
-                                 mean_lp=vals.mean().item(), n_tok=k))
+                                 mean_lp=v.mean().item(), n_tok=k,
+                                 lp_r=v[:nr].mean().item() if nr else float("nan"), n_r=nr,
+                                 lp_a=v[nr:].mean().item() if k > nr else float("nan"), n_a=k - nr,
+                                 lp_a16=v[nr:nr + 16].mean().item() if k > nr else float("nan")))
                 del lp
         del logits
     return rows
@@ -129,9 +188,10 @@ def score_vllm(name, path, revision, items, c, bs):
     return rows
 
 
-def models_to_score(c):
-    """name -> (path, revision). Bases first (every student needs its base), weights-only and TODO bases skipped."""
-    studs = all_students(c)
+def models_to_score(c, local_dirs=None):
+    """name -> (path, revision). Bases first (every student needs its base), weights-only and TODO bases skipped,
+    unless --local-dir NAME=DIR supplies a loadable dir for that student (then it is scored from DIR, revision None)."""
+    studs = all_students(c); local_dirs = local_dirs or {}
     out = {}
     for s in studs:
         b = s.get("base")
@@ -139,6 +199,9 @@ def models_to_score(c):
             bs = next((x for x in studs if x["name"] == b), None)
             out[b] = (model_path(c, bs), bs.get("revision")) if bs else (b, None)
     for s in studs:
+        d = local_dirs.get(s["name"]) or local_dirs.get(s["path"])
+        if d:
+            out[s["name"]] = (d, None); continue
         if s.get("weights_only"):
             continue
         out.setdefault(s["name"], (model_path(c, s), s.get("revision")))
@@ -174,12 +237,23 @@ def main():
     ap.add_argument("--csv")
     ap.add_argument("--backend", choices=["hf", "vllm"])
     ap.add_argument("--batch-size", type=int)
-    ap.add_argument("--out", default=str(ROOT / "outputs/logprobs.parquet"))
+    ap.add_argument("--out", help="default outputs/logprobs.parquet (legacy) or outputs/logprobs_<mode>.parquet")
+    ap.add_argument("--reasoning", choices=["legacy", "always", "never"], default="legacy",
+                    help="legacy (default, matches runs so far): reasoning scored only for literal-<think> templates, "
+                         "i.e. DROPPED on Gemma4/gpt-oss/Apertus. always: teacher reasoning in the family's native "
+                         "thinking format. never: answer only. Non-legacy modes write their own parquet.")
+    ap.add_argument("--max-tokens", type=int, help="completion tokens scored (default config score.max_completion_tokens; "
+                                                    "with --reasoning always, raise it so answers aren't cut off)")
+    ap.add_argument("--show", type=int, metavar="N", help="print N formatted examples (prefix tail | reasoning span | answer "
+                                                           "span) per model for the first teacher with reasoning, no GPU")
+    ap.add_argument("--local-dir", action="append", metavar="NAME=DIR",
+                    help="score a weights-only student from a local dir (family base's config+tokenizer + the student's "
+                         "safetensors; see make_local_dir.py), e.g. fe289b95=/data/local/fe289b95")
     ap.add_argument("--base", action="append", metavar="FAMILY=REPO",
                     help="override a family's base, e.g. apertus1p5_text=swiss-ai/Apertus-v1.5-8B-base (or edit config.yaml)")
     a = ap.parse_args()
     c = apply_base_overrides(cfg(), a.base)
-    out = pathlib.Path(a.out)
+    out = pathlib.Path(a.out or (ROOT / ("outputs/logprobs.parquet" if a.reasoning == "legacy" else f"outputs/logprobs_{a.reasoning}.parquet")))
 
     if a.table:
         if not out.exists():
@@ -199,10 +273,16 @@ def main():
     old = pd.read_parquet(out) if out.exists() else pd.DataFrame(columns=["model", "teacher"])
     done = set(zip(old.model, old.teacher))
     allowed = set(teacher_names(c))
-    tfs = sorted(glob.glob(str(ROOT / "data/teacher_outputs/*.jsonl")))
+    tfs = sorted(glob.glob(str(ROOT / _os.environ.get("TEACHER_OUTPUTS", "data/teacher_outputs") / "*.jsonl")))  # TEACHER_OUTPUTS: optional other teacher set, e.g. data/teacher_outputs_bench
     if not tfs:
         sys.exit(f"no teacher outputs in {ROOT / 'data/teacher_outputs'}")
-    todo = models_to_score(c)
+    local = {}
+    for o in a.local_dir or []:
+        n, _, d = o.partition("=")
+        if not d or not pathlib.Path(d).is_dir():
+            ap.error(f"--local-dir wants NAME=DIR with an existing DIR, got {o!r}")
+        local[n] = d
+    todo = models_to_score(c, local)
     by_path = {p: n for n, (p, _) in todo.items()}
     names = list(todo) if a.all else [by_path.get(m, m) for m in a.models]
     if not names:
@@ -217,7 +297,24 @@ def main():
         path, rev = todo[name]
         try:
             tok = hf_load(AutoTokenizer, path, rev, trust_remote_code=True)
-            items = load_items(tok, tfs, c, done, name, allowed)
+            items = load_items(tok, tfs, c, done if not a.show else set(), name, allowed, a.reasoning, a.max_tokens)
+            if a.show:
+                shown = 0
+                for teacher, r, p, q in items:
+                    if shown >= a.show:
+                        break
+                    if not r.get("reasoning"):
+                        continue
+                    nr = r["_nr"]; shown += 1
+                    print(f"--- {name} <- {teacher} {r['id']} prefix {len(p)} tok, reasoning span {nr} tok, answer span {len(q) - nr} tok")
+                    print("PREFIX TAIL :", repr(tok.decode(p[-14:])))
+                    print("SCORED HEAD :", repr(tok.decode(q[:12])))
+                    print("R/A BOUNDARY:", repr(tok.decode(q[max(0, nr - 8):nr])), "||", repr(tok.decode(q[nr:nr + 10])))
+                    print("SCORED TAIL :", repr(tok.decode(q[-8:])), flush=True)
+                nrs = [r["_nr"] for _, r, _, q in items]
+                print(f"  {name}: {len(items)} items, {sum(n > 0 for n in nrs)} with reasoning tokens in the scored span, "
+                      f"max completion {max(len(q) for *_, q in items)} tok, max prefix {max(len(p) for _, _, p, _ in items)} tok", flush=True)
+                continue
             if not items:
                 print(f"skip {name}: nothing new to score", flush=True)
                 continue
