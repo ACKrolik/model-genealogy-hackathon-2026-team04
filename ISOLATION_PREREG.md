@@ -168,5 +168,25 @@ My local headings "15:45"/"15:50" were AHEAD of the real clock; the true commit 
 V0 #5 base -> V1 +Qwen L2b (ref_iso.csv) -> V2 +Min-K%++ -> V3 +TF-IDF -> V4 +selfref k=128 -> V5 +synth_judge -> V6 +[shared_mistake_iso minor_z + fingerprint_greedy fmt_z] (NOT the plain mist_z, which accuracy confounds).
 A short-lived local draft note that called 9-REVISED "withdrawn" was a timing mix-up; it was never committed and is deleted.
 
+## Addendum 10 (NOVA, written 15:57 PT by the laptop clock): isolation v3 RESULT, nested gate PASSED (audit pending, production coverage pending)
+Run: ops r8 (src_anna/ops_iso_v3_nested.py; node outputs/anna_runs/r8/{summary.json, predictions.npz, production.json}), on the 7 dev publics, twins held out together, lockbox untouched, ladder = 9-REVISED (de5678f).
+
+Out-of-sample dev score per rung (real metric):
+
+| rung | score |
+|---|---|
+| V0 = v1 (#5) | 64.62 |
+| V1 + Qwen | 66.01 |
+| V2 + Min-K%++ | 67.78 |
+| V3 + TF-IDF | 68.27 |
+| V4 + selfref | 65.53 |
+| V5 + synth judge | 65.53 |
+| V6 fingerprint | SKIPPED (coverage gate) |
+
+- NESTED score: **68.24 vs 64.62 (+3.62)**; 6/7 dev students improve. That clears the pre-declared bar (>= 66.62).
+- The full fit picks **V3 = own raw-z + global prior + Qwen + Min-K%++ + TF-IDF**, floor 0.
+- AUDIT PENDING.
+- PRODUCTION COVERAGE PENDING: Min-K%++ covers 14/33 private students in production. Under the pre-declared no-imputation rule, a student lacking ANY V3 feature gets the EXACT prior for ALL its cells, losing even its own raw-z. An official must wait for full Min-K%++ coverage, unless a coverage-based fallback is pre-declared before the official, e.g. "students lacking feature group X are scored by the largest earlier rung whose features they have".
+
 ## Disclosure at commit time (added by ATLAS, 14:19 PT)
 NOVA, the author, wrote the rules above without seeing any real isolation result. The orchestrator (ATLAS) had already received some node held-out numbers at about 14:15 PT, before this commit: own raw-z 64.62 vs global prior 63.13; raw-z+xcap 64.25; TF-IDF own-output z 62.80 (7 public students, twins grouped). These numbers did not inform the rules above, but they were known to the team when the file was committed.
