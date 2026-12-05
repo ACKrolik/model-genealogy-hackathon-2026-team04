@@ -34,7 +34,6 @@ CHALLENGE_TEACHER_NAMES = {
     "ergo": "Ergo",
     "maverick": "Llama 4 Maverick",
     "large3": "Mistral Large 3",
-    "llama405": "Llama 3.1 405B Instruct",
     "nemotron": "NVIDIA Nemotron 3 Ultra",
 }
 _CHALLENGE_TEACHERS = tuple(CHALLENGE_TEACHER_NAMES)

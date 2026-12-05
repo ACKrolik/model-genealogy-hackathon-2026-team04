@@ -19,7 +19,6 @@ for the official roster, allowed teachers, and submission deadline.
 | `ergo` | Ergo |
 | `maverick` | Llama 4 Maverick |
 | `large3` | Mistral Large 3 |
-| `llama405` | Llama 3.1 405B Instruct |
 | `nemotron` | NVIDIA Nemotron 3 Ultra |
 
 Public `answer_key.json` files are available on each public checkpoint's
