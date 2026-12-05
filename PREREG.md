@@ -93,3 +93,19 @@
    - Each official submission makes one pre-declared, method-level change from the previous one.
    - Never probe per student or per cell with official slots.
    - Every official submission, with its time, change and public/private scores, is reported in the writeup.
+
+### Addendum 2: written 12:49 PT, 2026-12-05, before the twin rule is applied again
+**Seen since Addendum 1:**
+- Felix's node agent reports that within-family weight-delta cosines are high at baseline: "only 0.999+ counts as meaningful". 4664657d was 1.000.
+- This is a statement about the *distribution* of within-family cosines. We (laptop agents and Anna) have seen no private labels and no cluster-to-teacher assignments.
+- **Metric facts now known (scoring function):**
+  - a wrong teacher costs ~19.7 points per student;
+  - a missed capability costs ~2.6 points;
+  - family/frequency priors score 62-66 out-of-sample.
+
+**Change:**
+- **Twin-copy threshold raised from cos > 0.9 to cos ≥ 0.999** (same family, cohort weight-delta cosine to a public student). Addendum 1's 0.9 was set without knowing the baseline cosine level and would fire on ordinary siblings.
+- 4664657d (cos 1.000) still qualifies, so official #2 is unaffected.
+- List every student the rule fires on, with its cosine, before each official that uses it.
+- **Implication recorded in advance:** because a wrong teacher costs ~7.5× a missed capability, low-confidence teacher guesses are net-negative. That supports keeping the zero-below cut, and copying only at near-identity.
+
