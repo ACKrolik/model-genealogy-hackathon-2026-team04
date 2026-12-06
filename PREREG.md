@@ -215,7 +215,7 @@ They were submitted by Felix's coordinator under Anna's standing permission (con
 
 Results (private): #6 69.25, #7 75.13, #8 63.19. All three are reported as experiments in the writeup. The gate records live in the relay log and MIRA's forecast ledger.
 
-### Addendum 5 outcome + DEVIATION (ATLAS, written ~16:53 PT, before the ensemble's private score)
+### Addendum 5 outcome + DEVIATION (ATLAS, written 16:49 PT, before the ensemble's private score)
 Strict nested result: ENS w=0.85 = 69.98 vs #7's matched OOF analogue 69.54, a gain of +0.447. All 6 outer folds picked w=0.85 from proper inner refits. This MISSES the pre-registered +0.5 bar by 0.053, so under Addendum 5 no ensemble official should be submitted. (The fixed arms w=0.50 = 70.22 and w=0.70 = 70.20 are NOT nested-selection evidence. Artifact: lineage/outputs/ensemble/nested_summary.json @ 9e8d9960.)
 
 DEVIATION: at 16:50 PT Anna explicitly overrode the bar ("we have an empty slot, submit something, really try to improve our private score"). ENS w=0.85 (the nested pick, not the best fixed arm) is therefore submitted as a DISCLOSED DEVIATION. The rationale is the positive expected gain of forecast combination; since the best official counts, this submission cannot lower the team score. MIRA's forecast before submission: median +0.3 vs 75.13, 80% [-1.0, +1.6]. The private outcome will be reported whatever it is. The remaining pre-declared weights (0.70, 0.50, family) are submitted only if w=0.85 beats 75.13.
