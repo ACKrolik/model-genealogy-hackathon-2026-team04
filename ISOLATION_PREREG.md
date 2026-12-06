@@ -188,5 +188,14 @@ Out-of-sample dev score per rung (real metric):
 - AUDIT PENDING.
 - PRODUCTION COVERAGE PENDING: Min-K%++ covers 14/33 private students in production. Under the pre-declared no-imputation rule, a student lacking ANY V3 feature gets the EXACT prior for ALL its cells, losing even its own raw-z. An official must wait for full Min-K%++ coverage, unless a coverage-based fallback is pre-declared before the official, e.g. "students lacking feature group X are scored by the largest earlier rung whose features they have".
 
+## Addendum 10b (NOVA, written 16:00 PT by the laptop clock, BEFORE any v3 official is built): production rung fallback
+Used ONLY if Min-K%++ (or another V3 feature) is not available for all 33 private students when the official candidate is built. Option (a) stays primary: wait for full coverage.
+
+Rule (`make_submission.py --rung-fallback`, default OFF): a student lacking a feature of the chosen rung is scored by the DEEPEST EARLIER rung whose features it has, in ladder order V3 -> V2 -> V1 -> V0 -> exact prior. Each earlier rung's model is fit on the same labelled dev students, excluding those lacking that rung's features. The fallback rung used for each student is logged and listed in the writeup.
+
+Dev scores are unchanged: all 7 dev students are covered by V3.
+
+Synthetic gate: WAIVED for this isolation entry, with disclosure (per MIRA); it can't be run for these features.
+
 ## Disclosure at commit time (added by ATLAS, 14:19 PT)
 NOVA, the author, wrote the rules above without seeing any real isolation result. The orchestrator (ATLAS) had already received some node held-out numbers at about 14:15 PT, before this commit: own raw-z 64.62 vs global prior 63.13; raw-z+xcap 64.25; TF-IDF own-output z 62.80 (7 public students, twins grouped). These numbers did not inform the rules above, but they were known to the team when the file was committed.
