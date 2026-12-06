@@ -213,7 +213,7 @@ The extras are a duplicate (tfidf_c = tfidf_p in isolation mode), a per-student 
 
 The 68.24 nested score is an honest out-of-sample estimate FOR THE MODEL AS BUILT. It is not an estimate for a "tfidf_z only" model. We do NOT rebuild, because rebuilding after seeing results would be a new selection. The deviation is disclosed here, in the gate lines and in the writeup.
 
-## Addendum 12 (LYRA for ATLAS, written ~16:55 PT): DISCLOSURE on Addenda 9a and 9-REVISED. Adds facts only; no earlier text is edited.
+## Addendum 12 (LYRA for ATLAS, committed 16:52 PT): DISCLOSURE on Addenda 9a and 9-REVISED. Adds facts only; no earlier text is edited.
 - **What 9a said:** Addendum 9a (15:39) listed component diagnostics that were already known to the team: synth_judge failed its own synthetic gate; fingerprint_plain mist AUC .501 / fmt .567; selfref k=128 presence AUC +0.16 to +0.18; qwen_l2b nested +1.38; Min-K%++ 62.03 → 64.87. It stated these "change nothing" in the rules.
 - **What 9-REVISED did one minute later (15:40):** it **reordered and re-specified the ladder citing those same diagnostics**:
   - synth_judge was moved down to V5;
