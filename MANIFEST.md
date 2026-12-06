@@ -1,4 +1,4 @@
-> Root copy of `team/writeup/MANIFEST.md` (probes snapshot a2c262f). Paths such as `baseline/`, `nova_src/`, `officials/`, `writeup/` refer to folders under `team/`.
+> Root copy of `team/writeup/MANIFEST.md` (probes snapshot 500fe67). Paths such as `baseline/`, `nova_src/`, `officials/`, `writeup/` refer to folders under `team/`.
 
 # Submission manifest (Participant Agreement MGH-2026-11-30-v3, section 6). FACT-FILL for Anna
 Based on LYRA's MANIFEST_draft.md (12:14), final pass by ORION ~18:16 PT. 'not recorded' = we have no source for that item.

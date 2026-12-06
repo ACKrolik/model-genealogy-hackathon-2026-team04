@@ -1,4 +1,4 @@
-> Root copy of `team/writeup/FACTS.md` (probes snapshot a2c262f). Paths such as `baseline/`, `nova_src/`, `officials/`, `writeup/` refer to folders under `team/`.
+> Root copy of `team/writeup/FACTS.md` (probes snapshot 500fe67). Paths such as `baseline/`, `nova_src/`, `officials/`, `writeup/` refer to folders under `team/`.
 
 # FACTS: full sourced fact-fill behind WRITEUP.md (Team 04). Source material for Anna; not the submitted writeup
 Raw facts in the agreed structure. Anna writes the final prose.

@@ -7,7 +7,7 @@ As of18:13, this is **queued for18:20:12, not yet an official result**. The coor
 Offline byte-exact replay, no API calls or labels:
 
 ```sh
-python officials/reproduce_14.py /tmp/prompted.json
+python3 officials/reproduce_14.py /tmp/prompted.json
 ```
 
 The retained input contains36 cached already-shrunk probability dictionaries,7 fixed synthetic-prior fallbacks and the43 starter paths. It contains no student/teacher text, rationales, labels or credentials. The script asserts the exact archived SHA256. This is a cached-probability reconstruction; the original node producer is retained as `node_ops/b1_node_results.py`, not claimed as a newly recovered historical command.

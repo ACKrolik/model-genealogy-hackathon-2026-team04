@@ -1,0 +1,9 @@
+{
+  "asof_utc": "2026-12-06T02:14:40.400181+00:00",
+  "source": "GET https://openrouter.ai/api/v1/key",
+  "currency": "USD",
+  "usage_metered": 355.828891849,
+  "limit": 500,
+  "limit_remaining": 144.171108151,
+  "note": "OpenRouter key only; excludes OpenAI and node charges. No new inference call."
+}
