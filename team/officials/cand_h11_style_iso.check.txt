@@ -1,0 +1,93 @@
+outputs/official/cand_h11_style_iso.json: 43 students | roster from genealogy.models: 43 ids, teachers ['large', 'beam', 'inkling', 'muse', 'ergo', 'maverick', 'large3', 'nemotron']
+starter DistillationPrediction(...) constructed OK (local validation only)
+
+student    nz  reasoning         math              IF                agentic         
+f1321ca9    0  -                 -                 -                 -               
+fc7a68f0   14  beam:0.30         beam:0.84         inkling:0.35      large:0.43      
+d3b3835d   14  beam:0.43         beam:0.89         inkling:0.35      large:0.43      
+1332faaf    0  -                 -                 -                 -               
+d0f25bd6   14  muse:0.15         beam:0.13         maverick:0.56     large:0.43      
+378bfb1c   14  beam:0.20         beam:0.13         maverick:0.52     large:0.43      
+5ea7dcfd   14  beam:0.32         beam:0.61         large:0.35        large:0.43      
+397bf05a   14  beam:0.32         beam:0.59         large:0.37        large:0.43      
+fe289b95   14  beam:0.53         beam:0.92         inkling:0.39      large:0.43      
+fcc75b6a   14  beam:0.26         beam:0.69         ergo:0.59         large:0.43      
+de732cc1   14  beam:0.56         beam:0.58         inkling:0.33      large:0.43      
+9bce30de   14  beam:0.39         beam:0.86         inkling:0.37      large:0.43      
+7bfc4833   14  beam:0.42         beam:0.90         inkling:0.37      large:0.43      
+62760775   14  beam:0.55         beam:0.85         inkling:0.35      large:0.43      
+f4d6b90b   14  beam:0.38         beam:0.87         inkling:0.36      large:0.43      
+13b7febb   14  beam:0.37         beam:0.85         inkling:0.36      large:0.43      
+7713b7e2   14  beam:0.43         beam:0.78         inkling:0.36      large:0.43      
+bf24beec   14  beam:0.55         beam:0.83         inkling:0.36      large:0.43      
+f1a05bbd   14  beam:0.33         beam:0.86         inkling:0.36      large:0.43      
+379dbc2a   14  beam:0.37         beam:0.85         inkling:0.35      large:0.43      
+7bb2dbb1   14  beam:0.36         beam:0.89         inkling:0.35      large:0.43      
+e1242b3c   14  beam:0.25         beam:0.59         ergo:0.59         large:0.43      
+db5bb7db   14  beam:0.23         beam:0.61         ergo:0.59         large:0.43      
+fa705e29   14  beam:0.27         beam:0.64         ergo:0.58         large:0.43      
+3ebcc2a7   14  beam:0.22         beam:0.22         maverick:0.52     large:0.43      
+5ca812ab   14  beam:0.22         beam:0.24         maverick:0.55     large:0.43      
+b38a459a   14  muse:0.15         beam:0.14         maverick:0.50     large:0.43      
+c65c6abf   14  muse:0.17         beam:0.19         maverick:0.51     large:0.43      
+c6777ca8   14  beam:0.49         beam:0.93         inkling:0.44      large:0.43      
+5ba3ff6b   14  beam:0.30         beam:0.69         ergo:0.58         large:0.43      
+c7d39256   14  beam:0.25         beam:0.62         ergo:0.59         large:0.43      
+536a635e   14  beam:0.27         beam:0.69         ergo:0.59         large:0.43      
+81ae97f2   14  beam:0.24         beam:0.62         ergo:0.55         large:0.43      
+9c7723b2   14  beam:0.25         beam:0.61         ergo:0.59         large:0.43      
+7d6c3686   14  beam:0.26         beam:0.62         ergo:0.59         large:0.43      
+9870ba1a   14  beam:0.18         beam:0.23         maverick:0.53     large:0.43      
+a39835e0   14  muse:0.15         beam:0.22         maverick:0.52     large:0.43      
+038c3edb   14  muse:0.15         beam:0.26         maverick:0.52     large:0.43      
+9e85d3ec   14  beam:0.58         beam:0.94         inkling:0.39      large:0.43      
+d1372712   14  beam:0.24         beam:0.59         ergo:0.58         large:0.43      
+4664657d   14  beam:0.30         beam:0.62         large:0.37        large:0.43      
+9a2b75d6   14  beam:0.54         beam:0.87         inkling:0.42      large:0.43      
+fb32c437   14  beam:0.58         beam:0.91         inkling:0.39      large:0.43      
+
+DIFF vs outputs/official/o4_liftcc_reffree.json
+  038c3edb: reasoning: beam->muse; agentic: inkling->large
+  13b7febb: reasoning: large->beam; math: large->beam; IF: large->inkling
+  378bfb1c: agentic: inkling->large
+  379dbc2a: reasoning: large->beam; math: large->beam; IF: large->inkling
+  397bf05a: reasoning: large->beam; IF: ergo->large
+  3ebcc2a7: reasoning: muse->beam; math: large->beam
+  4664657d: reasoning: -->beam; IF: ergo->large
+  536a635e: math: large->beam; IF: maverick->ergo
+  5ba3ff6b: math: large->beam; IF: maverick->ergo; agentic: inkling->large
+  5ca812ab: reasoning: muse->beam; math: large->beam
+  5ea7dcfd: reasoning: large->beam; IF: ergo->large
+  62760775: math: large->beam; IF: large->inkling
+  7713b7e2: reasoning: large->beam; math: large->beam; IF: large->inkling
+  7bb2dbb1: reasoning: muse->beam; math: large->beam; IF: maverick->inkling
+  7bfc4833: math: large->beam; IF: large->inkling
+  7d6c3686: math: large->beam; IF: maverick->ergo
+  81ae97f2: math: large->beam; IF: maverick->ergo; agentic: inkling->large
+  9870ba1a: math: large->beam
+  9a2b75d6: reasoning: large->beam; math: large->beam; IF: large->inkling
+  9bce30de: reasoning: muse->beam; math: large->beam; IF: large->inkling
+  9c7723b2: math: large->beam; IF: maverick->ergo; agentic: inkling->large
+  9e85d3ec: IF: ergo->inkling
+  a39835e0: reasoning: beam->muse; agentic: inkling->large
+  b38a459a: math: large->beam
+  bf24beec: reasoning: large->beam; math: large->beam; IF: large->inkling
+  c65c6abf: math: large->beam
+  c6777ca8: math: large->beam; IF: maverick->inkling; agentic: inkling->large
+  c7d39256: math: large->beam; IF: maverick->ergo; agentic: inkling->large
+  d0f25bd6: math: large->beam
+  d1372712: reasoning: large->beam
+  d3b3835d: reasoning: large->beam; math: large->beam; IF: large->inkling
+  db5bb7db: reasoning: muse->beam; math: large->beam; IF: maverick->ergo
+  de732cc1: reasoning: -->beam; math: -->beam; IF: -->inkling; agentic: -->large
+  e1242b3c: reasoning: muse->beam; math: large->beam; IF: maverick->ergo
+  f1a05bbd: reasoning: large->beam; math: large->beam; IF: large->inkling
+  f4d6b90b: math: large->beam; IF: large->inkling
+  fa705e29: reasoning: muse->beam; math: large->beam; IF: maverick->ergo
+  fb32c437: reasoning: large->beam; math: large->beam; IF: large->inkling
+  fc7a68f0: reasoning: large->beam; math: large->beam; IF: large->inkling
+  fcc75b6a: reasoning: muse->beam; math: large->beam; IF: maverick->ergo
+  fe289b95: reasoning: large->beam; math: large->beam; IF: large->inkling
+  top-teacher changes: 98; largest |dp|: 0.96 (d3b3835d.reasoning.large 0.96->0.00)
+
+PASS: 0 errors, 0 warnings

@@ -4,7 +4,7 @@ All commands run from `lineage/src` on the team node, with `W="uv run --locked -
 Every official was validated first: `$W python ../tools/check_submission.py <file>` must print PASS, then it was submitted with the official client (`--official --approved-by Anna` in make_submission.py, or the starter's `DistillationPrediction(...).submit(dry_run=False)`).
 
 Times are PT on 2026-12-05. **Status:**
-- #7, #8 and #9 have their exact build commands.
+- #7–#11 have their exact build commands.
 - #2, #3, #5 and #6 have byte-exact offline reconstructions.
 - #1 and #4: the original flags were not recovered.
 
@@ -16,9 +16,13 @@ Times are PT on 2026-12-05. **Status:**
 | 4 | 13:35 | o4_liftcc_reffree.json (c31fc7ac) | 72.91 | **Original flags NOT recovered.** Equivalent with NOVA's code (NOT the verbatim producer): `make_submission.py --reference-free --feature-set lift_cc --zero-below 0 …`. result.json restored | ops (node) |
 | 5 | 14:46 | candidate_isolation_v1_rawz.json (a5a49cd7) | 70.77 | Byte-exact offline RECONSTRUCTION (not the verbatim historical command): `python reproduce_node_edits.py` asserts sha a5a49cd7. See [REPRODUCE_NODE_EDITS.md](REPRODUCE_NODE_EDITS.md). Method equivalent with NOVA's code: `make_submission.py --isolation --iso-prior global --feature-set lift` | ops (node) |
 | 6 | 15:17 | cand_h1_presence_twinprotect.json (67830a35) | 69.25 | #4 + pooled presence (h1) + exact-twin rule. Byte-exact offline RECONSTRUCTION (not the verbatim historical command): `python reproduce_node_edits.py` asserts sha 67830a35. See [REPRODUCE_NODE_EDITS.md](REPRODUCE_NODE_EDITS.md) | Felix |
-| 7 | 15:47 | cand_synth_quick_clean_o4.json (80608403) | **75.130215 (best)** | From node `lineage/`: `PYTHONPATH="$PWD/src_anna:$PWD/src" uv run --offline --locked --with pyyaml,pandas,pyarrow,scikit-learn python -u outputs/synth/build_candidate_clean.py --tag quick` (no `--fixed25`). Full build note: [REPRODUCE_07.md](REPRODUCE_07.md). Script sha256 61ecdd6f…10f1. Depends on `evaluate_transfer_clean.py` (sha256 578a43dc…497e), the quick roster with base-disabled features, #4 `o4_liftcc_reffree.json` and `exact_dev_only.json`. **These scripts must be committed for #7 to be reproducible** | Felix |
+| 7 | 15:47 | cand_synth_quick_clean_o4.json (80608403) | 75.130215 | From node `lineage/`: `PYTHONPATH="$PWD/src_anna:$PWD/src" uv run --offline --locked --with pyyaml,pandas,pyarrow,scikit-learn python -u outputs/synth/build_candidate_clean.py --tag quick` (no `--fixed25`). Full build note: [REPRODUCE_07.md](REPRODUCE_07.md). Script sha256 61ecdd6f…10f1. Depends on `evaluate_transfer_clean.py` (sha256 578a43dc…497e), the quick roster with base-disabled features, #4 `o4_liftcc_reffree.json` and `exact_dev_only.json`. **These scripts must be committed for #7 to be reproducible** | Felix |
 | 8 | 16:17 | cand_judge_gemma_raw.json (23cd35c3) | 63.19 | Byte-exact replay: `python reproduce_08.py <out.json>` (sha256 c199ceff…; checked with `cmp`), with core `tiny_judge.py` (sha256 7c1f74eb…). The original file was a copy of `outputs/j2/tiny/gemma_raw_n24_43.json`. Build note: [REPRODUCE_08.md](REPRODUCE_08.md) | Felix |
-| 9 | ~16:50 | cand_ens_w085.json (27971dea) | **76.11 (best)** | ENS_w = 0.85·#7 + 0.15·iso v3 per cell, with #7's overrides (PREREG Addendum 5). Verbatim build command + staging path: [REPRODUCE_09.md](REPRODUCE_09.md); producer `node_ops/ensemble.py` (sha256 f285b984…). **Disclosed deviation:** nested dev +0.447 < the +0.5 bar; Anna's override (prereg c9019e7) | node |
+| 9 | ~16:50 | cand_ens_w085.json (27971dea) | 76.11 | ENS_w = 0.85·#7 + 0.15·iso v3 per cell, with #7's overrides (PREREG Addendum 5). Verbatim build command + staging path: [REPRODUCE_09.md](REPRODUCE_09.md); producer `node_ops/ensemble.py` (sha256 f285b984…). **Disclosed deviation:** nested dev +0.447 < the +0.5 bar; Anna's override (prereg c9019e7) | node |
+
+| 10 | ~17:20 | cand_ens_w070.json (eb28781b) | **76.927897 (best through #10)** | Same exact pre-declared ladder build command as #9: [REPRODUCE_09.md](REPRODUCE_09.md); stage `outputs/ensemble/ens_w0.70.json` as `cand_ens_w070.json`. 0.70 × #7 + 0.30 × iso v3, same six protected #7 rows. No refit after #9. | coordinator (submission), ops (build) |
+
+| 11 | 17:55 | cand_ens_w050.json (888b40aa) | **77.598372 (best through #11)** | Same exact pre-declared ladder build command as #9: [REPRODUCE_09.md](REPRODUCE_09.md); stage `outputs/ensemble/ens_w0.50.json` as `cand_ens_w050.json`. 0.50 × #7 + 0.50 × iso v3, same six protected #7 rows; no refit after earlier officials. | coordinator (submission), ops (build) |
 
 The `.result.json` next to each file holds the server response: public, private and key.
 

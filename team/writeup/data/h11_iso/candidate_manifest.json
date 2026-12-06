@@ -1,0 +1,47 @@
+{
+  "method": "frozen h11 global K1 style branch, raw own evidence, no control-relative terms",
+  "candidate": "/home/team04/model-genealogy/lineage/outputs/official/cand_h11_style_iso.json",
+  "candidate_sha256": "5925b007a252faba09c206223ba6d93cf68fcda15a2906cf1e4cc0ae086f64b8",
+  "source_sha256": "e01360ced4dbdafe8f6a24d56b0dee35f3f941d1c2f449c29e4a74e0c2a92d58",
+  "frozen_source_sha256": "07c54cf1ad341f8b493a7ceb1a6cc3e1bc1740d10c478302df1a55f46bb1548f",
+  "cards_sha256": "3f244a5a85a97fca7df778bc0db8e09fe84c518b040755e5bf29500ace1620fb",
+  "judge_sha256": "61fe29867245d5c732873c329ef8b9463a9350eb6e242308e94e8452caf9ef77",
+  "o4_source_sha256": "952f1227fe79ee3f8d0fb6b8954d9aaba86bf75851f206022bf8dada007b209b",
+  "builder_sha256": "eddec77710aceb08c2383e659b539ca1c64d0519e92b71b6f13f07c11c2021f4",
+  "report_sha256": "aeab6158770b9d101572ed89d14efc953f38f2c79b68b359e241ee792018bce1",
+  "dev_feature_digest": "879e9afcb59f5a246b93aad5932564c429b925e641322fe499c50563aa5dcfe4",
+  "historical_heldout_dev_loo": 68.29694975679351,
+  "historical_baseline_dev_loo": 63.13066485755258,
+  "outer_payload_exact_replay": true,
+  "all43_40texts_each": true,
+  "fullfit_specs": {
+    "reasoning": [
+      0.0,
+      1.0
+    ],
+    "math": [
+      0.0,
+      2.0
+    ],
+    "IF": [
+      0.03,
+      0.5
+    ],
+    "agentic": [
+      0.0,
+      0.0
+    ]
+  },
+  "dev_controls_ordinary": true,
+  "production_control_overrides": [
+    "henryac/1332faafd21c4f19a6ed208fd74dd9dd",
+    "henryac/f1321ca9de0140ae86ae18a27c821e39"
+  ],
+  "new_eval_calls": 0,
+  "limitations": [
+    "Historical method-family exploration not independently validated by nesting",
+    "Cell Brier tuned; teacher-presence metric differs",
+    "Mandatory public-control overrides are not included in historical dev score",
+    "Synthetic style diagnostics are not a matched calibrated dev-score validation"
+  ]
+}

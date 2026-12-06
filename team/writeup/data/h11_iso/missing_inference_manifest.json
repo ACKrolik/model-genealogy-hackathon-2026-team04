@@ -1,0 +1,14 @@
+{
+  "method": "frozen h11 global K1; missing production inference only",
+  "names": [
+    "d3b3835d",
+    "de732cc1",
+    "fc7a68f0"
+  ],
+  "tasks": 120,
+  "judge_sha256": "61fe29867245d5c732873c329ef8b9463a9350eb6e242308e94e8452caf9ef77",
+  "cards_sha256": "3f244a5a85a97fca7df778bc0db8e09fe84c518b040755e5bf29500ace1620fb",
+  "model": "gpt-6.1-sol",
+  "labels_read": false,
+  "task_digest": "6f2a914433a524ea7a36ddcc5ce98894eb1773e0439dd89ad09dcebeb2465451"
+}
