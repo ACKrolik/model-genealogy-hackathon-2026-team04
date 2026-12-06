@@ -1,14 +1,12 @@
-> Root copy of `team/writeup/WRITEUP.md` (probes snapshot 500fe67). Paths such as `baseline/`, `nova_src/`, `officials/`, `writeup/` refer to folders under `team/`.
-
 # Team 04: Model Genealogy Hackathon (2026-12-05)
 Anna Krolik · Phi Linh Phan · Akshat Tandon · Allison Zhuang · Felix Krueckel
 
 ## Summary (human-written)
-*Copied verbatim at ~18:14 PT (paragraphs still unfinished at the cut-off are cut back to their last complete sentence; AI-written figure captions in that doc are excluded) from the team's working doc (sections written by Anna Krolik and Felix Krueckel; author in brackets). No AI rewording or additions. Sections that were still empty at the cut-off are omitted.*
+*Copied verbatim at ~18:15:30 PT (paragraphs still unfinished at the cut-off are cut back to their last complete sentence; AI-written figure captions in that doc are excluded) from the team's working doc (sections written by Anna Krolik and Felix Krueckel; author in brackets). No AI rewording or additions. Sections that were still empty at the cut-off are omitted.*
 
 ### Why vibe-coding failed, but probably still helped a bit (Anna with input from the other two)
 
-Our first instinct was to see how far vibe-coding could get us. This proved to be pretty counterproductive, and we seemingly grossly overestimated how much better models have gotten at ML research taste. Our models were very reward-hacky, and kept finding ways to make the 7 dev students look good instead of improving our methodology.
+Our first instinct was to see how far vibe-coding could get us. This proved to be pretty counterproductive, and we seemingly grossly overestimated how much better models have gotten at ML research taste. Our models were very reward-hacky, and kept finding ways to optimize the score on our 7 dev students  instead of improving our methodology in a meaningful way.
 
 Here’s some idea for this:
 
@@ -17,7 +15,7 @@ Here’s some idea for this:
 
 ### How we mitigated overfitting by restricting data leakage - at least to some extend (Felix)
 
-For the first #6 submissions we relied on what an agent had come up with in a pretty classic way.
+For the first #6 submissions we relied on what an agent had come up with in a pretty classic way. At some one team member intervened and decided to just use 2 GPUs on exploring an agenda with more control over the scientific direction and best practices the agents used, since some of our agents claimed to have used leave-one-out cross validation but also reused code that was previously optimized on all 7 students, which makes this evaluation method completely useless.
 
 ### Why is a writing judge that only looks at responses worth looking into, even though it’s a black box method from a theory of change perspective? (Anna)
 
@@ -56,7 +54,7 @@ Using a writing judge that only looks at responses was worth looking into for th
 - **What we built:** our own answer key: **24 LoRA students on Gemma-4-12B**, each fine-tuned on known teacher × capability mixtures from our teacher corpus: rank-64 LoRA plus a dense final MLP, ~3-7k target tokens per positive teacher (small doses). The final clean set is 24 = 22 teacher-trained + an untouched control + a non-teacher control, in 22 recipe groups, 71 active capability cells.
 - **How it's used:** methods are compared on held-out recipes, by composite Brier over 22 recipe groups. This is not the official score, and passing it was not a universal prerequisite for an official.
 
-![Synthetic benchmark](team/writeup/figs/f_synthetic_benchmark.png)
+![Synthetic benchmark](figs/f_synthetic_benchmark.png)
 
 | method on synthetic students | track | top-1 | AUC |
 |---|---|---|---|
@@ -120,9 +118,9 @@ Using a writing judge that only looks at responses was worth looking into for th
 
 *AI-assisted visuals below (clearly labelled):*
 
-![Learned-judge pipeline](team/writeup/figs/i_judge_pipeline.png)
+![Learned-judge pipeline](figs/i_judge_pipeline.png)
 
-![Synthetic-to-real transfer](team/writeup/figs/scale-transfer.png)
+![Synthetic-to-real transfer](figs/scale-transfer.png)
 
 Caption: **within-family transfer, not a general scaling law.** Teacher-ranking AUC of answers-only judges trained on synthetic cohorts of 135M / 360M / 1.7B / mixed sizes:
 - 0.587-0.647 across synthetic sizes;
@@ -155,7 +153,7 @@ Instead of adding another hand-built detector, choose teachers by skill and fine
 
 We trained one logistic judge on 24 synthetic Gemma-12B students and read 40 answers per target. Official #8 scored **63.19 private**, below isolation v1 at 70.77. Prompted Opus scored **62.37 on seven held-out real dev students** (pre-benchmark replay, `judge/PROGRESS_b1.log`, 15:58 PT). With 3 to 124 synthetic training students from outside the hackathon families, ranking AUC grew **0.452 to 0.688 on 33 recipe-held-out synthetic students**, versus **0.461 to 0.529 on seven held-out real dev students** (unaudited). The last step also changed student sizes, so this is not an isolated scaling law.
 
-Figure: [training-count transfer](team/writeup/figures/plot-fixed-transfer.png)
+Figure: [training-count transfer](figures/plot-fixed-transfer.png)
 
 *Claude addendum to F5 (final scaling-by-student-size v3, node doc/plots_in/j2/scaling_by_student_size.csv):* synthetic-to-real-dev rank correlation by student size was +0.77 (135M), +0.62 (360M), +0.66 (1.7B), −0.30 (3B) and +0.75 (8B), pooled 0.79 (n = 19). This is descriptive only, with no causal size trend.
 
@@ -170,7 +168,7 @@ Official #6 improved the **held-out real dev diagnostic from 56.5 to 68.1** but 
 ### 2. Official submissions: one change each, forecast before submitting
 *#1-#2 predate the relevant prereg entries; #6-#8 were not pre-registered and went in under standing-permission gate lines (PREREG deviation log). Anna approved officials #1, #2, #4 and #5 explicitly, and #3 under her standing sanity-veto OK. #6, #7 and #8 were submitted from Felix's node by his coordinator agent under Felix's standing permission for free slots (ops/README.md:42; PREREG deviation log); #6 went in before its gate lines were posted. The ENS officials (#9 w=.85, #10 w=.70, …) are disclosed deviations (PREREG c9019e7).*
 
-![Official submissions](team/writeup/figs/a_official_ladder.png)
+![Official submissions](figs/a_official_ladder.png)
 
 | # | time | change | public | private |
 |---|---|---|---|---|
@@ -193,7 +191,7 @@ Official #6 improved the **held-out real dev diagnostic from 56.5 to 68.1** but 
 
 \* in-sample (the public students were used to build the prediction). † mixed: the public aggregate mixes in-sample calibration with per-student features. ‡ not held-out: the official public number is not a held-out estimate (the held-out figure is the +6.05).
 
-![Forecast vs outcome](team/writeup/figs/h_forecast_vs_outcome.png)
+![Forecast vs outcome](figs/h_forecast_vs_outcome.png)
 
 *Misses, stated plainly: #4's forecast had the wrong sign (−1.0, 80% [−3.0, +1.0]; actual +0.71, still inside the interval). #6 fell below its interval (+0.3, 80% [−2.0, +2.0]; actual −3.66). #8 fell below its interval (69.5, 80% [64.0, 73.5]; actual 63.19). #5, #7 and #9 landed inside their 80% intervals. Forecasts for #2 onward were logged on the relay before submission; #1 had no forecast.*
 
@@ -208,7 +206,7 @@ Official #6 improved the **held-out real dev diagnostic from 56.5 to 68.1** but 
   - #8: forecast 69.5 (absolute), outcome 63.19, a miss below the 80% interval. The one-time lockbox look (59.96) was the better predictor than dev (68.73).
   - Rule: the figure shows the LAST pre-submit forecast for every official (ledger: work/MIRA/forecast-ledger.md).
 
-![Public vs private](team/writeup/figs/b_public_private_gap.png)
+![Public vs private](figs/b_public_private_gap.png)
 
 Public fits flatter: in-sample public overstates private by 9-19 points.
 - **Reference points** (public): exact key 99.67 is an ORACLE (the true answers); all-zero 50.00. Leave-pair-out numbers from before the 13:41 render fix are not used as evidence.
@@ -236,7 +234,7 @@ Public fits flatter: in-sample public overstates private by 9-19 points.
 | fixed reference | ONE public LM for every student, chosen from the roster alone: Qwen/Qwen2.5-7B-Instruct (qwen2 ≠ every student family); feature = bits-per-byte gap | later candidate |
 | gradient self-reference | norm of the student's mean-loss gradient on each teacher's text; gradient coherence R; optional LoRA A→A' | later candidate. First 3 dev students: presence AUC +0.16-0.18 (sat_loss 0.596 → 0.756; agentic logR 0.937). Not run on all 43 students. |
 
-![Isolation ladder](team/writeup/figs/c_isolation_ladder.png)
+![Isolation ladder](figs/c_isolation_ladder.png)
 
 - **#5 arm** (dev leave-out, 7 public, twins together): global prior 63.13 → + own raw-z 64.62 (+1.49; exact replay, 5 of 7 improve). [anna_runs/r3/exact_score_breakdowns.json @ deef5f18…beffa]
 - **Flat-prior arm** ("unknown model": no teacher-specific base rate; after the 14:46 no-imputation fix): flat prior 56.45 → + own raw-z **59.64** → + Qwen **60.20**. The per-student signal adds +3.19 to +3.75 with no prior at all; the public base-rate plug-in adds more on top (global-prior arm 63.13 → 64.62 → 66.00).
@@ -286,13 +284,13 @@ Public fits flatter: in-sample public overstates private by 9-19 points.
 **Why it is hard:**
 - **The base rate carries much of the score:** replacing the public base rate with a teacher-agnostic prior drops the prior-only baseline from 63.13 to 56.45 on dev.
 
-![Lift AUC by capability](team/writeup/figs/e_lift_auc_by_capability.png)
+![Lift AUC by capability](figs/e_lift_auc_by_capability.png)
 - Likelihood lift vs base (reference-based, NOT isolation-eligible; 6 public students) has AUC 0.67 raw / 0.69 z, and beats the teacher-frequency prior (0.71) only for reasoning. Shown here for context on why the signal is weak.
 - When one teacher's labels are hidden during calibration, the per-student method does not reliably recognise it: Beam AUC 0.26, Inkling 0.70.
 - Our teacher text may not match the organizers' generation settings (large: 51 of 200 v1 outputs were empty).
 
 ### 4. Bugs we found and fixed, and honest negatives
-![Bugs found and fixed](team/writeup/figs/d_bugs_timeline.png)
+![Bugs found and fixed](figs/d_bugs_timeline.png)
 
 **Bugs that changed conclusions:**
 - **Cohort transpose bug:** cohort_delta.py mis-transposed gpt-oss's square expert matrices, so every gpt-oss pair looked like a twin (cosine 1.000). The corrected scan found 0 private-public pairs ≥ 0.999; disclosed as a PREREG deviation at 13:14.
@@ -326,7 +324,7 @@ Public fits flatter: in-sample public overstates private by 9-19 points.
 **Compliance incident:** our own private-student prediction JSONs were on public backup branches from ~12:02 until 13:07 PT. Anna decided at 14:00 not to rewrite history, so the old commits become visible when the repo goes public (~18:25).
 
 ### 5. How much teacher text is enough (scaling)
-![Teacher identifiability](team/writeup/figs/g_teacher_identifiability.png)
+![Teacher identifiability](figs/g_teacher_identifiability.png)
 
 - **Teacher from text alone** (prompt-disjoint char TF-IDF + linear SVM, 8-way, 96 answers per teacher):
   - reasoning + response: 96 / 88 / 89 / 90% (reasoning / math / IF / agentic);
@@ -334,7 +332,7 @@ Public fits flatter: in-sample public overstates private by 9-19 points.
 - 80% accuracy needs 16 answers per teacher (64 for agentic).
 - Confusions: beam vs large; large3 vs maverick.
 - The teacher's reasoning is the fingerprint, which is why the reasoning-format bug mattered.
-![Identifiability curve](team/writeup/figs/j_identifiability_curve.png)
+![Identifiability curve](figs/j_identifiability_curve.png)
 
 - Full curve: `data/identifiability.csv` (168 rows: 4 capabilities × 2 text fields × 7 sizes × 3 prompt-disjoint replicates).
 - Reasoning reaches 90% at 32 answers per teacher.

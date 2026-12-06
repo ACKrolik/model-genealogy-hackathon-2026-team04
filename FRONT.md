@@ -1,14 +1,12 @@
-> Root copy of `team/writeup/FRONT.md` (probes snapshot 500fe67). Paths such as `baseline/`, `nova_src/`, `officials/`, `writeup/` refer to folders under `team/`.
-
 # Team 04: Model Genealogy Hackathon (2026-12-05)
 Anna Krolik · Phi Linh Phan · Akshat Tandon · Allison Zhuang · Felix Krueckel
 
 ## 0. Summary (human-written)
-*Copied verbatim at ~18:14 PT (paragraphs still unfinished at the cut-off are cut back to their last complete sentence; AI-written figure captions in that doc are excluded) from the team's working doc (sections written by Anna Krolik and Felix Krueckel; author in brackets). No AI rewording or additions. Sections that were still empty at the cut-off are omitted.*
+*Copied verbatim at ~18:15:30 PT (paragraphs still unfinished at the cut-off are cut back to their last complete sentence; AI-written figure captions in that doc are excluded) from the team's working doc (sections written by Anna Krolik and Felix Krueckel; author in brackets). No AI rewording or additions. Sections that were still empty at the cut-off are omitted.*
 
 ### Why vibe-coding failed, but probably still helped a bit (Anna with input from the other two)
 
-Our first instinct was to see how far vibe-coding could get us. This proved to be pretty counterproductive, and we seemingly grossly overestimated how much better models have gotten at ML research taste. Our models were very reward-hacky, and kept finding ways to make the 7 dev students look good instead of improving our methodology.
+Our first instinct was to see how far vibe-coding could get us. This proved to be pretty counterproductive, and we seemingly grossly overestimated how much better models have gotten at ML research taste. Our models were very reward-hacky, and kept finding ways to optimize the score on our 7 dev students  instead of improving our methodology in a meaningful way.
 
 Here’s some idea for this:
 
@@ -17,7 +15,7 @@ Here’s some idea for this:
 
 ### How we mitigated overfitting by restricting data leakage - at least to some extend (Felix)
 
-For the first #6 submissions we relied on what an agent had come up with in a pretty classic way.
+For the first #6 submissions we relied on what an agent had come up with in a pretty classic way. At some one team member intervened and decided to just use 2 GPUs on exploring an agenda with more control over the scientific direction and best practices the agents used, since some of our agents claimed to have used leave-one-out cross validation but also reused code that was previously optimized on all 7 students, which makes this evaluation method completely useless.
 
 ### Why is a writing judge that only looks at responses worth looking into, even though it’s a black box method from a theory of change perspective? (Anna)
 
@@ -31,7 +29,7 @@ Using a writing judge that only looks at responses was worth looking into for th
 *Everything below this line is AI-generated (Claude agents) and reviewed by the team. The full technical write-up is the appendix (`WRITEUP.md`).*
 
 ## 1. Results: every official submission
-![Official submissions](team/writeup/figs/a_official_ladder.png)
+![Official submissions](figs/a_official_ladder.png)
 
 | # | time PT | method (one change per official) | private |
 |---|---|---|---|
