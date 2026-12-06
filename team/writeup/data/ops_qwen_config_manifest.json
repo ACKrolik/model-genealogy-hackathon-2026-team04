@@ -1,0 +1,29 @@
+{
+  "reference": "Qwen/Qwen2.5-7B-Instruct",
+  "corpora": "config-search baseline/OFF/ON/vendor/large-system snapshots consumed across original+resume pass; exact row_hash/source_file in parquet",
+  "full_text": true,
+  "context": 4096,
+  "target_tokens": 512,
+  "style": "think fallback, Qwen2.5 user/chat prompt; teacher reasoning explicitly retained",
+  "truncation": "reasoning-only length-truncations kept without synthetic closing marker",
+  "n_bytes": "UTF-8 of decoded actually scored completion tokens, including formatting markers",
+  "n_bytes_text": "UTF-8 of original reasoning+answer, excluding markers",
+  "total_lp": "sum over all completion tokens, each scored exactly once",
+  "checkpoint": "qwen.parquet atomic every16 completed texts; resume row_hash",
+  "backend": "initial model.forward; resumed direct model.model plus chunked lm_head; exact forward parity max_abs=0.0",
+  "status": "COMPLETE",
+  "n_texts": 10835,
+  "configs": {
+    "baseline_existing": 1600,
+    "large_sys_l3default": 200,
+    "reason_off": 1412,
+    "reason_on_t07": 3791,
+    "vendor_default": 3832
+  },
+  "n_teachers": 8,
+  "all_score_complete": true,
+  "all_total_lp_finite": true,
+  "finished_utc": "2026-12-05T23:38:13Z",
+  "cached_snapshot_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "revision_observed_utc": "2026-12-06T01:56:00Z"
+}

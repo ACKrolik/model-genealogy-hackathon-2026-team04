@@ -35,8 +35,8 @@ Secrets (`TEAM_API_KEY`, `OPENROUTER_API_KEY`) live in `~/.genealogy.env` on the
 | 7 validate (before every official) | `$W python ../tools/check_submission.py <file.json>` | PASS/FAIL | seconds |
 | 8 figures | `cd team/writeup && uv run --locked --with matplotlib,numpy,pandas python make_writeup_figs.py` | `team/writeup/figs/*.png` | seconds |
 
-### Officials #1-#11 (exact commands and reconstructions: [team/officials/COMMANDS.md](team/officials/COMMANDS.md))
-**Best: #11, private 77.60** (leaderboard). **In-isolation award entry: #5, private 70.77.** Full table with scores: [results.md](results.md).
+### Officials #1-#12 (exact commands and reconstructions: [team/officials/COMMANDS.md](team/officials/COMMANDS.md))
+**Best: #11, private 77.60** (leaderboard). **In-isolation award entry: #12, private 75.69** (base-model-free; supersedes #5, 70.77). Full table with scores: [results.md](results.md).
 
 | # | file (team/officials/) | produced by |
 |---|---|---|
@@ -51,6 +51,7 @@ Secrets (`TEAM_API_KEY`, `OPENROUTER_API_KEY`) live in `~/.genealogy.env` on the
 | 9 | cand_ens_w085.json | 0.85·#7 + 0.15·isolation v3, `team/node_ops/ensemble.py` ([REPRODUCE_09](team/officials/REPRODUCE_09.md)) |
 | 10 | cand_ens_w070.json | 0.70·#7 + 0.30·isolation v3, same producer as #9 (`team/node_ops/ensemble.py`) |
 | 11 | cand_ens_w050.json | 0.50·#7 + 0.50·isolation v3 per cell (ensemble ladder, PREREG Addendum 5) (`team/node_ops/ensemble.py` family; see COMMANDS.md) |
+| 12 | cand_iso_v3_uniform.json | isolation v3 uniform: base-model-free, per-student signals only (ISOLATION_PREREG) (`team/node_ops/ensemble.py` family; see COMMANDS.md) |
 
 Method folders (each README has its command): `team/fingerprint/` (shared-mistake + format, isolation), `team/isolation/`, `team/scout/`, `team/tfidf/`, `team/gda/`, `team/cohort/`, `team/mixture/`, `team/winrate/`, `team/selfref/`, `team/layernorms/`.
 
