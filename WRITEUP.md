@@ -1,4 +1,4 @@
-> Root copy of `team/writeup/WRITEUP.md` (probes snapshot 570ef6f). Paths such as `baseline/`, `nova_src/`, `officials/`, `writeup/` refer to folders under `team/`.
+> Root copy of `team/writeup/WRITEUP.md` (probes snapshot 8a33b5b). Paths such as `baseline/`, `nova_src/`, `officials/`, `writeup/` refer to folders under `team/`.
 
 # Team 04: Model Genealogy Hackathon (2026-12-05)
 Anna Krolik · Phi Linh Phan · Akshat Tandon · Allison Zhuang · Felix Krueckel
