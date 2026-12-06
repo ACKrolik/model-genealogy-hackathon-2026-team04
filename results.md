@@ -1,7 +1,7 @@
 # Results log
 
 One row per scored run. Times PT. Dry runs score public students only (free); official runs give public + private.
-Machine-readable dry-run log: `lineage/outputs/sprint/dry_runs.jsonl` (ignored). Official payloads + results: `lineage/outputs/official/`.
+Machine-readable dry-run log: `lineage/outputs/sprint/dry_runs.jsonl` (ignored). Official payloads + results: `team/officials/`.
 
 | Time (PT) | Kind | Prediction file | Public | Private | Method / notes | Who |
 |---|---|---|---|---|---|---|
@@ -20,15 +20,18 @@ Machine-readable dry-run log: `lineage/outputs/sprint/dry_runs.jsonl` (ignored).
 
 ## Official submissions
 
-Source: `team/writeup/FACTS.md` (section 3 and item 16d) and `team/officials/`. The best official counts for ranking.
+Source: `team/writeup/FACTS.md`, `team/officials/` (*.result.json = server response) and `team/officials/COMMANDS.md`. The best official counts for ranking: **#9, private 76.11**. In-isolation award entry: **#5, private 70.77**.
 
 | # | Time (PT) | Prediction file | Public | Private | Change vs previous | Approved |
 |---|---|---|---|---|---|---|
 | 1 | 12:03 | `team/officials/family_prior.json` | 81.50 (in-sample) | 69.92 | family prior (per-family public-label rate shrunk to the pooled rate); public controls empty; llama405 dropped | Anna + Felix |
 | 2 | 12:35 | `team/officials/family_prior_twin4664_only.json` | 81.50 | 71.25 | #1 + 4664657d given its public gpt-oss twins' recipe (twin evidence later shown to be a cohort bug) | Anna + Felix |
 | 3 | 13:05 | `team/officials/twin4664_ctrl_de73.json` | 81.50 | 72.19 | #2 + de732cc1 set to empty (identical to Apertus-v1.5-8B instruct) | standing OK |
-| 4 | 13:35 | `team/officials/o4_liftcc_reffree.json` | 88.11 (in-sample) | **72.91 (best)** | #3 + sibling-contrast likelihood lift (lift_cc) | Anna |
-| 5 | 14:46 | `candidate_isolation_v1_rawz.json` (not yet in `team/officials/`) | 77.08 | 70.77 | isolation v1: own raw-z + global prior + one global calibration; standalone, not built on #4 | Anna + Felix |
-| 6 | 15:17 | sha 67830a35 (not yet in `team/officials/`) | 88.11 (in-sample) | 69.25 | #4 + pooled presence (h1) + exact-twin rule | |
+| 4 | 13:35 | `team/officials/o4_liftcc_reffree.json` | 88.11 (in-sample) | 72.91 | #3 + sibling-contrast likelihood lift (lift_cc) | Anna |
+| 5 | 14:46 | `team/officials/candidate_isolation_v1_rawz.json` | 77.08 | 70.77 (**in-isolation award entry**) | isolation v1: own raw-z + global prior + one global calibration; standalone, not built on #4 | Anna + Felix |
+| 6 | 15:17 | `team/officials/cand_h1_presence_twinprotect.json` | 88.11 (in-sample) | 69.25 | #4 + pooled presence (h1) + exact-twin rule | standing OK |
+| 7 | 15:47 | `team/officials/cand_synth_quick_clean_o4.json` | 73.73 | 75.13 | synthetic known-teacher benchmark, learned judge blended 0.8 with #4 | Felix's coordinator |
+| 8 | 16:17 | `team/officials/cand_judge_gemma_raw.json` | 69.00 | 63.19 | own-answer judge (Gemma), raw | Felix's coordinator |
+| 9 | ~16:50 | `team/officials/cand_ens_w085.json` | 75.76 | **76.11 (best)** | 0.85·#7 + 0.15·isolation v3 per cell (PREREG Addendum 5). **Deviation disclosed:** nested dev gain +0.447 was below the pre-registered +0.5 bar; submitted on Anna's override (16:50) | Anna (override) |
 
 Note: the 12:03 row in the log above says "family prior + gpt-oss twin evidence"; the twin copy was only added in #2.

@@ -65,6 +65,10 @@ def load_labels(c, include_controls=False):
     return pd.DataFrame(rows)
 
 
+WEIGHTS_ONLY = set()  # roster students flagged weights_only (or known weights-only names): exempt from the coverage gate
+DEV_PATHS = set()    # labelled dev students (set in build) for the ladder coverage gate
+LADDER = []          # --ladder g1,g2,...: cumulative pre-declared rungs on top of V0 (= #5)
+ONLY_LADDER = False  # --only-ladder: the ladder rungs are the ONLY candidates (pre-registered selection)
 ALLOW_FAMILYREF = False  # Henry 14:46: a same-family different-size public model may NOT be the reference
 HOLDOUT_TEACHER = None  # --holdout-teacher T: its labels are dropped; its prior = mean of the other teachers' rates
 FLAT_PRIOR = False  # --iso-prior none: one overall base rate for every (teacher, capability); no teacher identities
@@ -280,7 +284,7 @@ def verify_reference_free(c, scores_path, caps):
 # ---------------------------------------------------------------- extra feature files (task G)
 EXTRA_META = {"student", "repo_id", "split", "family", "teacher", "category", "nn_id", "n_public_ref", "n_ngrams", "path",
               "model", "student_id", "name", "id", "prompt_id", "idx", "seed", "n", "n_tok", "gpu", "n_items", "reference"}
-KNOWN_GROUPS = ("isolation", "familyref", "ref_iso", "tstat_iso", "scout", "tfidf", "selfref", "lora", "simil", "cohort", "gda", "prefill")
+KNOWN_GROUPS = ("isolation", "familyref", "ref_iso", "tstat_iso", "minkpp", "shared_mistake", "scout", "tfidf", "selfref", "lora", "simil", "cohort", "gda", "prefill")
 STUDENT_ALIASES = ("repo_id", "student", "model", "student_id", "name")
 
 
@@ -311,7 +315,8 @@ def load_extra(files, c, teachers):
         cols = [k for k in X.columns if k not in EXTRA_META and pd.api.types.is_numeric_dtype(X[k])]
         if not cols or X.empty:
             print(f"  warning: {f.name} has no usable numeric feature columns/rows -> skipped"); continue
-        g = next((k for k in KNOWN_GROUPS if k in f.stem), f.stem)
+        st_ = f.stem.lower()  # whole-prefix match only: 'selfref_iso' must not become 'ref_iso'
+        g = next((k for k in sorted(KNOWN_GROUPS, key=len, reverse=True) if st_ == k or st_.startswith(k + "_")), f.stem)
         while g in groups:
             g += "_"
         X = X.rename(columns={k: f"{g}:{k}" for k in cols})
@@ -456,6 +461,49 @@ def feature_sets(has_lift, groups, D):
         rn = ext.get("ref_iso") or []
         if rn:  # pre-registered rung (addendum 2): own likelihood + fixed-Qwen-reference text-difficulty gap
             sets["L2b_+refnorm"] = ["prior_logit"] + lik + rn
+    if LADDER and lik:
+        # PRE-DECLARED cumulative ladder (addendum 9): V0 = #5 base (prior + own raw_z), then add groups in the given order
+        cum = ["prior_logit"] + lik
+        ladder = {"V0_base#5": list(cum)}
+        ALIAS = {"qwen_l2b": "ref_iso", "qwen": "ref_iso"}
+        for i, raw_key in enumerate(LADDER, 1):
+            # a rung may combine parts with '+': 'shared_mistake:minor_z+fingerprint_greedy:fmt_z'
+            gs, ext_sel, missing_part = [], {}, None
+            for part in raw_key.split("+"):
+                key, _, only_col = part.partition(":")  # 'group:col' -> only that column (+ its _all variant)
+                key = ALIAS.get(key, key)
+                pg = [g for g in ext if key in g and ext[g]]
+                if only_col:
+                    pg = [g for g in pg if any(k.split(":", 1)[1] in (only_col, only_col + "_all") for k in ext[g])]
+                if not pg:
+                    missing_part = part; break
+                for g in pg:
+                    cols_g = [k for k in ext[g] if not only_col or k.split(":", 1)[1] in (only_col, only_col + "_all")]
+                    ext_sel[g] = ext_sel.get(g, []) + [k for k in cols_g if k not in ext_sel.get(g, [])]
+                    if g not in gs:
+                        gs.append(g)
+            if missing_part:
+                print(f"  ladder: part '{missing_part}' of rung V{i} not found -> rung skipped")
+                continue
+            if not gs:
+                print(f"  ladder: no feature group matching '{key}' -> rung V{i} skipped (prior fallback can't stand in for a signal)")
+                continue
+            if DEV_PATHS:  # pre-declared gate (addendum 9): a rung's signal must cover every labelled dev student that
+                # the BASE (V0) covers (students without even base features, e.g. weights-only fe289b95, are prior anyway)
+                base_cov = set(D.loc[D[lik].notna().all(axis=1), "path"]) - WEIGHTS_ONLY  # weights-only students
+                # (e.g. fe289b95, a 70B with no generations/gradients) are exempt: they fall back to the exact prior
+                gcols = [k for g in gs for k in ext_sel[g]]
+                have = set(D.loc[D[gcols].notna().all(axis=1), "path"]) if gcols else set()
+                lack = sorted(p_.split("/")[-1][:8] for p_ in (DEV_PATHS & base_cov) - have)
+                if lack:
+                    print(f"  ladder: '{key}' misses dev students {lack} -> rung V{i} skipped (coverage gate)")
+                    continue
+            for g in gs:
+                cum += [k for k in ext_sel[g] if k not in cum]
+            ladder[f"V{i}_+{raw_key.replace(':', '.').replace('+', '&')}"] = list(cum)
+        if ONLY_LADDER:
+            return ladder
+        sets.update(ladder)
     pre = "lift+" if has_lift else "prior+"
     for g, cols in ext.items():
         if cols:
@@ -750,6 +798,9 @@ def build(c, a):
         print(f"  HELD-OUT TEACHER: all '{a.holdout_teacher}' label rows dropped from calibration ({len(lab_full) - len(lab)} rows); "
               f"its text/features are kept")
     pri = family_prior(lab, fam, caps, teachers)
+    DEV_PATHS.clear(); DEV_PATHS.update(p_ for p_ in set(lab.path) if not p_.startswith("synth"))
+    WEIGHTS_ONLY.clear(); WEIGHTS_ONLY.update(s_["path"] for s_ in studs if s_.get("weights_only") or s_["name"] in
+                                              ("fe289b95", "9a2b75d6", "fb32c437"))
     ext = json.load(open(a.prior)) if a.prior and pathlib.Path(a.prior).exists() else {}
     print(f"teachers ({len(teachers)}): {' '.join(teachers)}")
 
@@ -857,7 +908,8 @@ def build(c, a):
     tok_pred = fit_tokens(F, lab, fam, caps, tok_units) if a.amounts != "none" or a.token_report else (lambda *x: None)
 
     clean = clean_students(a.clean_from, studs, a.clean_ratio) if a.clean_from else set()
-    nofeat = set()
+    nofeat, fb_used, fb_models = set(), {}, {}
+    sets_final = (runs[floor][1] if ("runs" in locals() and runs and floor in runs) else {})
     preds, source = {}, {}
     for s in studs:
         p = s["path"]
@@ -881,8 +933,25 @@ def build(c, a):
                     if k not in D:
                         D[k] = np.nan
                 if models[cap] is None or D[cols].isna().any().any():
-                    pr = D.prior_p.values  # missing ANY chosen feature -> EXACT prior, never imputed
-                    nofeat.add(p)
+                    pr, used = D.prior_p.values, None  # missing ANY chosen feature -> EXACT prior, never imputed
+                    if a.rung_fallback and chosen.startswith("V") and sets_final:
+                        # addendum 10b: deepest EARLIER ladder rung whose features this student has (V3 -> V2 -> V1 -> V0)
+                        order_ = [n_ for n_ in sets_final if n_.startswith("V")]
+                        for rn in reversed(order_[:order_.index(chosen)] if chosen in order_ else []):
+                            rc = sets_final[rn]
+                            if all(k in D.columns for k in rc) and not D[rc].isna().any().any():
+                                key_ = (rn, cap)
+                                if key_ not in fb_models:
+                                    Df = design(F, E, groups, lab, lambda p_: (lambda f, c_, t: prior_for(pri, f, c_, t)), fam, cap)
+                                    Df = Df[~Df[rc].isna().groupby(Df.path).transform("any").any(axis=1)]
+                                    fb_models[key_] = _lr().fit(Df[rc], Df.label) if Df.label.nunique() == 2 else None
+                                if fb_models[key_] is not None:
+                                    pr, used = fb_models[key_].predict_proba(D[rc])[:, 1], rn
+                                    break
+                    if used:
+                        fb_used[p] = used
+                    else:
+                        nofeat.add(p)
                 else:
                     pr = models[cap].predict_proba(D[cols])[:, 1]
                 xs = (D.ccr_cap if "ccr_cap" in D else D.z_cap).fillna(0.0)
@@ -918,6 +987,12 @@ def build(c, a):
         for p_ in u:
             lpo_prior_cells[p_] = {cap: [(t, prior_for(pri_u, fam.get(p_), cap, t), 0.0) for t in teachers] for cap in caps}
             lpo_prior_cells_f0[p_] = {cap: [(t, prior_for(pri_0, fam.get(p_), cap, t), 0.0) for t in teachers] for cap in caps}
+    if fb_used:
+        print(f"  RUNG FALLBACK (addendum 10b): {len(fb_used)} students lacked a feature of '{chosen}' and were scored by an "
+              f"earlier rung: " + ", ".join(f"{p_.split('/')[-1][:8]}->{r_}" for p_, r_ in sorted(fb_used.items())))
+        for p_, r_ in fb_used.items():
+            source[p_] = f"{chosen} -> fallback {r_}"
+        nofeat -= set(fb_used)
     if nofeat:
         print(f"  production: {len(nofeat)} students lack >=1 feature of '{chosen}' -> EXACT prior: "
               + " ".join(sorted(p_.split('/')[-1][:8] for p_ in nofeat)))
@@ -1125,6 +1200,12 @@ def main():
     ap.add_argument("--iso-prior", choices=["global", "none"], default="global",
                     help="with --isolation: 'global' = per-(teacher, cap) base rate from public labels (allowed, costs "
                          "generalizability); 'none' = one flat rate, all teacher evidence from the student's own signals")
+    ap.add_argument("--ladder", help="comma list of feature-group name substrings, added cumulatively on top of V0 = prior + own "
+                                     "raw_z (#5), e.g. synth_judge,fingerprint_plain,fingerprint_greedy,tfidf,selfref")
+    ap.add_argument("--rung-fallback", action="store_true",
+                    help="addendum 10b (production only, default OFF): a student lacking a feature of the chosen ladder rung "
+                         "is scored by the deepest EARLIER rung whose features it has (e.g. V3 -> V2 -> V1 -> V0 -> exact prior)")
+    ap.add_argument("--only-ladder", action="store_true", help="restrict candidates to the ladder rungs (pre-declared selection)")
     ap.add_argument("--extra-key", metavar="JSON",
                     help="answer key of SYNTHETIC known-teacher students (organizer key format, keyed by their id as used in "
                          "the feature/score files). Added to calibration + leave-pair-out validation as singletons; never "
@@ -1163,6 +1244,8 @@ def main():
     if a.official and not a.approved_by:
         sys.exit("refusing: --official uses a submission slot and needs Anna's explicit OK -> add --approved-by Anna")
     c = apply_base_overrides(cfg(), a.base)
+    global LADDER, ONLY_LADDER
+    LADDER = [x.strip() for x in (a.ladder or "").split(",") if x.strip()]; ONLY_LADDER = a.only_ladder
     if a.features is None:
         # cohort features are NOT auto-loaded: their public rows are leave-self-out, so a twin's cohort_p copies its
         # partner's labels and leave-pair-out validation would be leaky. Pass them explicitly to see them.

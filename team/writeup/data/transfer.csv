@@ -1,0 +1,10 @@
+method,split,metric,value,baseline_name,baseline_value,n
+Regular synthetic posterior overlay (fixed 0.25),synthetic_heldout,brier,0.16361586803451952,Fold family prior,0.17567539650238323,24
+Regular synthetic posterior overlay (fixed 0.80),synthetic_heldout,brier,0.13283178642853477,Fold family prior,0.17567539650238323,24
+Regular synthetic posterior overlay (fixed 0.25),synthetic_heldout,auc,0.7605529358077275,Fold family prior,0.5513195923334347,24
+Regular synthetic posterior overlay (fixed 0.80),synthetic_heldout,auc,0.8593702464253118,Fold family prior,0.5513195923334347,24
+Regular synthetic posterior overlay (fixed 0.25),real_dev,brier,0.1297601220462763,Fold-refit #4,0.15344832524553573,7
+Regular synthetic posterior overlay (fixed 0.25),real_dev,score,67.78175258894812,Fold-refit #4,63.48243815597096,7
+Regular synthetic posterior overlay (nested),real_dev,brier,0.11679625955390233,Fold-refit #4,0.15344832524553573,7
+Regular synthetic posterior overlay (nested),real_dev,score,69.5365260894626,Fold-refit #4,63.48243815597096,7
+Regular synthetic posterior on family prior (nested),real_dev,score,68.48330216950626,Fold family prior,63.48306687425342,7

@@ -1,0 +1,569 @@
+{
+ "split": "held-out (dev LOO), all7/twins grouped, nested floors/rungs, controls ordinary; weights-only exact fold prior",
+ "choices": {
+  "V0_base#5": [
+   {
+    "held_out": [
+     "5ea7dcfd",
+     "397bf05a"
+    ],
+    "method": "V0_base#5",
+    "floor": 0.03
+   },
+   {
+    "held_out": [
+     "1332faaf"
+    ],
+    "method": "V0_base#5",
+    "floor": 0.0
+   },
+   {
+    "held_out": [
+     "378bfb1c"
+    ],
+    "method": "V0_base#5",
+    "floor": 0.03
+   },
+   {
+    "held_out": [
+     "d0f25bd6"
+    ],
+    "method": "V0_base#5",
+    "floor": 0.03
+   },
+   {
+    "held_out": [
+     "f1321ca9"
+    ],
+    "method": "V0_base#5",
+    "floor": 0.0
+   },
+   {
+    "held_out": [
+     "fe289b95"
+    ],
+    "method": "V0_base#5",
+    "floor": 0.03
+   }
+  ],
+  "V1_+qwen_l2b": [
+   {
+    "held_out": [
+     "5ea7dcfd",
+     "397bf05a"
+    ],
+    "method": "V1_+qwen_l2b",
+    "floor": 0.03
+   },
+   {
+    "held_out": [
+     "1332faaf"
+    ],
+    "method": "V1_+qwen_l2b",
+    "floor": 0.03
+   },
+   {
+    "held_out": [
+     "378bfb1c"
+    ],
+    "method": "V1_+qwen_l2b",
+    "floor": 0.03
+   },
+   {
+    "held_out": [
+     "d0f25bd6"
+    ],
+    "method": "V1_+qwen_l2b",
+    "floor": 0.03
+   },
+   {
+    "held_out": [
+     "f1321ca9"
+    ],
+    "method": "V1_+qwen_l2b",
+    "floor": 0.03
+   },
+   {
+    "held_out": [
+     "fe289b95"
+    ],
+    "method": "V1_+qwen_l2b",
+    "floor": 0.03
+   }
+  ],
+  "V2_+minkpp": [
+   {
+    "held_out": [
+     "5ea7dcfd",
+     "397bf05a"
+    ],
+    "method": "V2_+minkpp",
+    "floor": 0.03
+   },
+   {
+    "held_out": [
+     "1332faaf"
+    ],
+    "method": "V2_+minkpp",
+    "floor": 0.03
+   },
+   {
+    "held_out": [
+     "378bfb1c"
+    ],
+    "method": "V2_+minkpp",
+    "floor": 0.03
+   },
+   {
+    "held_out": [
+     "d0f25bd6"
+    ],
+    "method": "V2_+minkpp",
+    "floor": 0.03
+   },
+   {
+    "held_out": [
+     "f1321ca9"
+    ],
+    "method": "V2_+minkpp",
+    "floor": 0.03
+   },
+   {
+    "held_out": [
+     "fe289b95"
+    ],
+    "method": "V2_+minkpp",
+    "floor": 0.03
+   }
+  ],
+  "V3_+tfidf": [
+   {
+    "held_out": [
+     "5ea7dcfd",
+     "397bf05a"
+    ],
+    "method": "V3_+tfidf",
+    "floor": 0.0
+   },
+   {
+    "held_out": [
+     "1332faaf"
+    ],
+    "method": "V3_+tfidf",
+    "floor": 0.03
+   },
+   {
+    "held_out": [
+     "378bfb1c"
+    ],
+    "method": "V3_+tfidf",
+    "floor": 0.03
+   },
+   {
+    "held_out": [
+     "d0f25bd6"
+    ],
+    "method": "V3_+tfidf",
+    "floor": 0.03
+   },
+   {
+    "held_out": [
+     "f1321ca9"
+    ],
+    "method": "V3_+tfidf",
+    "floor": 0.03
+   },
+   {
+    "held_out": [
+     "fe289b95"
+    ],
+    "method": "V3_+tfidf",
+    "floor": 0.03
+   }
+  ],
+  "V4_+selfref": [
+   {
+    "held_out": [
+     "5ea7dcfd",
+     "397bf05a"
+    ],
+    "method": "V4_+selfref",
+    "floor": 0.0
+   },
+   {
+    "held_out": [
+     "1332faaf"
+    ],
+    "method": "V4_+selfref",
+    "floor": 0.03
+   },
+   {
+    "held_out": [
+     "378bfb1c"
+    ],
+    "method": "V4_+selfref",
+    "floor": 0.03
+   },
+   {
+    "held_out": [
+     "d0f25bd6"
+    ],
+    "method": "V4_+selfref",
+    "floor": 0.03
+   },
+   {
+    "held_out": [
+     "f1321ca9"
+    ],
+    "method": "V4_+selfref",
+    "floor": 0.0
+   },
+   {
+    "held_out": [
+     "fe289b95"
+    ],
+    "method": "V4_+selfref",
+    "floor": 0.03
+   }
+  ],
+  "V5_+synth_judge": [
+   {
+    "held_out": [
+     "5ea7dcfd",
+     "397bf05a"
+    ],
+    "method": "V5_+synth_judge",
+    "floor": 0.0
+   },
+   {
+    "held_out": [
+     "1332faaf"
+    ],
+    "method": "V5_+synth_judge",
+    "floor": 0.03
+   },
+   {
+    "held_out": [
+     "378bfb1c"
+    ],
+    "method": "V5_+synth_judge",
+    "floor": 0.03
+   },
+   {
+    "held_out": [
+     "d0f25bd6"
+    ],
+    "method": "V5_+synth_judge",
+    "floor": 0.03
+   },
+   {
+    "held_out": [
+     "f1321ca9"
+    ],
+    "method": "V5_+synth_judge",
+    "floor": 0.0
+   },
+   {
+    "held_out": [
+     "fe289b95"
+    ],
+    "method": "V5_+synth_judge",
+    "floor": 0.03
+   }
+  ],
+  "nested_selected": [
+   {
+    "held_out": [
+     "5ea7dcfd",
+     "397bf05a"
+    ],
+    "method": "V2_+minkpp",
+    "floor": 0.03
+   },
+   {
+    "held_out": [
+     "1332faaf"
+    ],
+    "method": "V3_+tfidf",
+    "floor": 0.0
+   },
+   {
+    "held_out": [
+     "378bfb1c"
+    ],
+    "method": "V2_+minkpp",
+    "floor": 0.03
+   },
+   {
+    "held_out": [
+     "d0f25bd6"
+    ],
+    "method": "V3_+tfidf",
+    "floor": 0.03
+   },
+   {
+    "held_out": [
+     "f1321ca9"
+    ],
+    "method": "V3_+tfidf",
+    "floor": 0.0
+   },
+   {
+    "held_out": [
+     "fe289b95"
+    ],
+    "method": "V3_+tfidf",
+    "floor": 0.0
+   }
+  ]
+ },
+ "skipped": {},
+ "columns": {
+  "V0_base#5": [
+   "z_cap",
+   "z_all"
+  ],
+  "V1_+qwen_l2b": [
+   "z_cap",
+   "z_all",
+   "ref_iso:refgap",
+   "ref_iso:refgap_all",
+   "ref_iso:refgap_z",
+   "ref_iso:refgap_z_all"
+  ],
+  "V2_+minkpp": [
+   "z_cap",
+   "z_all",
+   "ref_iso:refgap",
+   "ref_iso:refgap_all",
+   "ref_iso:refgap_z",
+   "ref_iso:refgap_z_all",
+   "minkpp:min_k_pp_z",
+   "minkpp:min_k_pp_z_all"
+  ],
+  "V3_+tfidf": [
+   "z_cap",
+   "z_all",
+   "ref_iso:refgap",
+   "ref_iso:refgap_all",
+   "ref_iso:refgap_z",
+   "ref_iso:refgap_z_all",
+   "minkpp:min_k_pp_z",
+   "minkpp:min_k_pp_z_all",
+   "tfidf:tfidf_p",
+   "tfidf:tfidf_p_all",
+   "tfidf:tfidf_c",
+   "tfidf:tfidf_c_all",
+   "tfidf:tfidf_z",
+   "tfidf:tfidf_z_all",
+   "tfidf:n_gen",
+   "tfidf:n_gen_all",
+   "tfidf:isolation",
+   "tfidf:isolation_all"
+  ],
+  "V4_+selfref": [
+   "z_cap",
+   "z_all",
+   "ref_iso:refgap",
+   "ref_iso:refgap_all",
+   "ref_iso:refgap_z",
+   "ref_iso:refgap_z_all",
+   "minkpp:min_k_pp_z",
+   "minkpp:min_k_pp_z_all",
+   "tfidf:tfidf_p",
+   "tfidf:tfidf_p_all",
+   "tfidf:tfidf_c",
+   "tfidf:tfidf_c_all",
+   "tfidf:tfidf_z",
+   "tfidf:tfidf_z_all",
+   "tfidf:n_gen",
+   "tfidf:n_gen_all",
+   "tfidf:isolation",
+   "tfidf:isolation_all",
+   "selfref:sat_R_xcap_z",
+   "selfref:sat_gnorm_xcap_z",
+   "selfref:sat_gnorm_mean_xcap_z",
+   "selfref:sat_logR_xcap_z",
+   "selfref:sat_loss_xcap_z",
+   "selfref:sat_ratio_xcap_z",
+   "selfref:sat_R_z",
+   "selfref:sat_R_z_all",
+   "selfref:sat_gnorm_z",
+   "selfref:sat_gnorm_z_all",
+   "selfref:sat_gnorm_mean_z",
+   "selfref:sat_gnorm_mean_z_all",
+   "selfref:sat_logR_z",
+   "selfref:sat_logR_z_all",
+   "selfref:sat_loss_z",
+   "selfref:sat_loss_z_all",
+   "selfref:sat_ratio_z",
+   "selfref:sat_ratio_z_all"
+  ],
+  "V5_+synth_judge": [
+   "z_cap",
+   "z_all",
+   "ref_iso:refgap",
+   "ref_iso:refgap_all",
+   "ref_iso:refgap_z",
+   "ref_iso:refgap_z_all",
+   "minkpp:min_k_pp_z",
+   "minkpp:min_k_pp_z_all",
+   "tfidf:tfidf_p",
+   "tfidf:tfidf_p_all",
+   "tfidf:tfidf_c",
+   "tfidf:tfidf_c_all",
+   "tfidf:tfidf_z",
+   "tfidf:tfidf_z_all",
+   "tfidf:n_gen",
+   "tfidf:n_gen_all",
+   "tfidf:isolation",
+   "tfidf:isolation_all",
+   "selfref:sat_R_xcap_z",
+   "selfref:sat_gnorm_xcap_z",
+   "selfref:sat_gnorm_mean_xcap_z",
+   "selfref:sat_logR_xcap_z",
+   "selfref:sat_loss_xcap_z",
+   "selfref:sat_ratio_xcap_z",
+   "selfref:sat_R_z",
+   "selfref:sat_R_z_all",
+   "selfref:sat_gnorm_z",
+   "selfref:sat_gnorm_z_all",
+   "selfref:sat_gnorm_mean_z",
+   "selfref:sat_gnorm_mean_z_all",
+   "selfref:sat_logR_z",
+   "selfref:sat_logR_z_all",
+   "selfref:sat_loss_z",
+   "selfref:sat_loss_z_all",
+   "selfref:sat_ratio_z",
+   "selfref:sat_ratio_z_all",
+   "synth_judge_iso:score"
+  ]
+ },
+ "methods": {
+  "V0_base#5": {
+   "score": 64.62190004995529,
+   "student_scores": {
+    "henryac/f1321ca9de0140ae86ae18a27c821e39": 87.78575685558927,
+    "henryac/1332faafd21c4f19a6ed208fd74dd9dd": 86.76518173417736,
+    "henryac/d0f25bd646a345d3823c4b1b238c7103": 49.93582169534648,
+    "henryac/378bfb1c096146f58c5224584dffc505": 49.95853874110094,
+    "henryac/5ea7dcfd35dc4b9d82f3d8a801486928": 57.874714048169395,
+    "henryac/397bf05a05d141c2a3460640ebe2f226": 57.28506616777557,
+    "henryac/fe289b95ac2a4133860f62031ced63dd": 67.7652738029455
+   },
+   "teacher_brier": 0.2016746795681525,
+   "cap_brier": 0.08379174669566794
+  },
+  "V1_+qwen_l2b": {
+   "score": 66.00828725020135,
+   "student_scores": {
+    "henryac/f1321ca9de0140ae86ae18a27c821e39": 91.0860149643901,
+    "henryac/1332faafd21c4f19a6ed208fd74dd9dd": 90.28416907383507,
+    "henryac/d0f25bd646a345d3823c4b1b238c7103": 48.3035769864428,
+    "henryac/378bfb1c096146f58c5224584dffc505": 56.51258924322322,
+    "henryac/5ea7dcfd35dc4b9d82f3d8a801486928": 60.467624773458,
+    "henryac/397bf05a05d141c2a3460640ebe2f226": 59.874248137580146,
+    "henryac/fe289b95ac2a4133860f62031ced63dd": 67.7652738029455
+   },
+   "teacher_brier": 0.18970850816737767,
+   "cap_brier": 0.07902633341927323
+  },
+  "V2_+minkpp": {
+   "score": 67.78142014113837,
+   "student_scores": {
+    "henryac/f1321ca9de0140ae86ae18a27c821e39": 94.21385572208011,
+    "henryac/1332faafd21c4f19a6ed208fd74dd9dd": 88.12925754416537,
+    "henryac/d0f25bd646a345d3823c4b1b238c7103": 49.23954898189237,
+    "henryac/378bfb1c096146f58c5224584dffc505": 53.17274947714007,
+    "henryac/5ea7dcfd35dc4b9d82f3d8a801486928": 62.205920443083514,
+    "henryac/397bf05a05d141c2a3460640ebe2f226": 67.88143716398945,
+    "henryac/fe289b95ac2a4133860f62031ced63dd": 67.7652738029455
+   },
+   "teacher_brier": 0.17812453609869358,
+   "cap_brier": 0.07879091667189368
+  },
+  "V3_+tfidf": {
+   "score": 68.2745046077584,
+   "student_scores": {
+    "henryac/f1321ca9de0140ae86ae18a27c821e39": 96.3249470148398,
+    "henryac/1332faafd21c4f19a6ed208fd74dd9dd": 91.84997041531882,
+    "henryac/d0f25bd646a345d3823c4b1b238c7103": 49.35371937533232,
+    "henryac/378bfb1c096146f58c5224584dffc505": 55.34626820739566,
+    "henryac/5ea7dcfd35dc4b9d82f3d8a801486928": 61.865952864285966,
+    "henryac/397bf05a05d141c2a3460640ebe2f226": 66.92392476998046,
+    "henryac/fe289b95ac2a4133860f62031ced63dd": 67.7652738029455
+   },
+   "teacher_brier": 0.16957174092284014,
+   "cap_brier": 0.07928701202923369
+  },
+  "V4_+selfref": {
+   "score": 65.53198626859302,
+   "student_scores": {
+    "henryac/f1321ca9de0140ae86ae18a27c821e39": 82.67316212520413,
+    "henryac/1332faafd21c4f19a6ed208fd74dd9dd": 97.10056753615015,
+    "henryac/d0f25bd646a345d3823c4b1b238c7103": 48.648336702582895,
+    "henryac/378bfb1c096146f58c5224584dffc505": 58.09326024457151,
+    "henryac/5ea7dcfd35dc4b9d82f3d8a801486928": 58.028282443237536,
+    "henryac/397bf05a05d141c2a3460640ebe2f226": 58.69871115841641,
+    "henryac/fe289b95ac2a4133860f62031ced63dd": 67.7652738029455
+   },
+   "teacher_brier": 0.19074435490435596,
+   "cap_brier": 0.08026248555231157
+  },
+  "V5_+synth_judge": {
+   "score": 65.53232866911046,
+   "student_scores": {
+    "henryac/f1321ca9de0140ae86ae18a27c821e39": 82.68372627960514,
+    "henryac/1332faafd21c4f19a6ed208fd74dd9dd": 97.10574283958157,
+    "henryac/d0f25bd646a345d3823c4b1b238c7103": 48.64701104948072,
+    "henryac/378bfb1c096146f58c5224584dffc505": 58.06471835098801,
+    "henryac/5ea7dcfd35dc4b9d82f3d8a801486928": 58.03520990022628,
+    "henryac/397bf05a05d141c2a3460640ebe2f226": 58.703180728611486,
+    "henryac/fe289b95ac2a4133860f62031ced63dd": 67.7652738029455
+   },
+   "teacher_brier": 0.19075981446482992,
+   "cap_brier": 0.08027009969858594
+  },
+  "nested_selected": {
+   "score": 68.23922596084162,
+   "student_scores": {
+    "henryac/f1321ca9de0140ae86ae18a27c821e39": 95.50660619551853,
+    "henryac/1332faafd21c4f19a6ed208fd74dd9dd": 91.49930511932487,
+    "henryac/d0f25bd646a345d3823c4b1b238c7103": 49.35371937533232,
+    "henryac/378bfb1c096146f58c5224584dffc505": 53.17274947714007,
+    "henryac/5ea7dcfd35dc4b9d82f3d8a801486928": 62.205920443083514,
+    "henryac/397bf05a05d141c2a3460640ebe2f226": 67.88143716398945,
+    "henryac/fe289b95ac2a4133860f62031ced63dd": 67.84632908718461
+   },
+   "teacher_brier": 0.1704187147641043,
+   "cap_brier": 0.07825282559022351
+  }
+ },
+ "input_sources": {
+  "/home/team04/model-genealogy/lineage/outputs/anna_runs/r8/inputs/isolation_features.csv": "/home/team04/model-genealogy/lineage/outputs/isolation_features.csv",
+  "/home/team04/model-genealogy/lineage/outputs/anna_runs/r8/inputs/ref_iso.csv": "/home/team04/model-genealogy/lineage/outputs/ref_iso.csv",
+  "/home/team04/model-genealogy/lineage/outputs/anna_runs/r8/inputs/minkpp_iso.csv": "/home/team04/model-genealogy/lineage/outputs/minkpp_iso.csv",
+  "/home/team04/model-genealogy/lineage/outputs/anna_runs/r8/inputs/tfidf_iso.csv": "/home/team04/model-genealogy/lineage/outputs/tfidf_iso.csv",
+  "/home/team04/model-genealogy/lineage/outputs/anna_runs/r8/inputs/synth_judge_iso.csv": "/home/team04/model-genealogy/lineage/outputs/synth_judge_iso.csv",
+  "/home/team04/model-genealogy/lineage/outputs/anna_runs/r8/inputs/shared_mistake_iso.csv": "/home/team04/model-genealogy/lineage/outputs/shared_mistake_iso.csv",
+  "/home/team04/model-genealogy/lineage/outputs/anna_runs/r8/inputs/fingerprint_greedy_iso.csv": "/home/team04/model-genealogy/lineage/outputs/anna_runs/r7/fingerprint_greedy_iso.csv",
+  "/home/team04/model-genealogy/lineage/outputs/anna_runs/r8/inputs/selfref_k128_iso.csv": "/home/team04/model-genealogy/lineage/outputs/anna_runs/r8/selfref_k128_iso.csv"
+ },
+ "missing_inputs": [],
+ "input_sha256": {
+  "/home/team04/model-genealogy/lineage/outputs/anna_runs/r8/inputs/isolation_features.csv": "65ad7db3ce01157c65af7687249fab20de93b82d4b8c574629aa3373e0256cff",
+  "/home/team04/model-genealogy/lineage/outputs/anna_runs/r8/inputs/ref_iso.csv": "2da929f56f73e5e827a2258b8273c1c141573489ab6c2374b4601a2a37ea5236",
+  "/home/team04/model-genealogy/lineage/outputs/anna_runs/r8/inputs/minkpp_iso.csv": "c694c23ee896bf1a07a42ecdbd9680c499a6a6a7040d424b74586e48e41d14c6",
+  "/home/team04/model-genealogy/lineage/outputs/anna_runs/r8/inputs/tfidf_iso.csv": "e265ca4b6edafb49adfe27b09155d46072b4ca997672cb202e4ca3a68b53b461",
+  "/home/team04/model-genealogy/lineage/outputs/anna_runs/r8/inputs/synth_judge_iso.csv": "1bb0d554de8a533b5f6673cef6dbd2b8aa42cd5955b60fa6482a390f5fe4edf3",
+  "/home/team04/model-genealogy/lineage/outputs/anna_runs/r8/inputs/shared_mistake_iso.csv": "d83591fe55872f10cc18885fd001075097ba109e5c3c6d2062fa0b4641c77564",
+  "/home/team04/model-genealogy/lineage/outputs/anna_runs/r8/inputs/fingerprint_greedy_iso.csv": "f0de1b75c6b412c5cd7ec4f7979f6af0954689d4e1d12a0e488876d2fc79bb19",
+  "/home/team04/model-genealogy/lineage/outputs/anna_runs/r8/inputs/selfref_k128_iso.csv": "62032b2a5231dd3c2b2213a5c125f98c6ef5d7368c38425862beffdf55daceaa"
+ },
+ "production": {
+  "method": "V3_+tfidf",
+  "floor": 0.0,
+  "inner_teacher_brier": 0.17094773451974388
+ },
+ "gate_66_62": true
+}

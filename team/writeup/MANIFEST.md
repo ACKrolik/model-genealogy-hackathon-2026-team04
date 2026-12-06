@@ -4,8 +4,8 @@ Based on LYRA's MANIFEST_draft.md (12:14), updated 15:20 PT by ORION. `<TODO>` =
 ## Team roster
 | Name | Preferred credit name | GitHub | Role / contribution |
 |---|---|---|---|
-| Anna Krolik | `<confirm>` | ACKrolik | orchestration, approval of every official submission, writeup/manifest |
-| Felix Krückel | `<confirm>` | felkru | node and infrastructure, running jobs, relay/board, evaluation policy (lockbox) |
+| Anna Krolik | `<confirm>` | ACKrolik | orchestration, approved officials #1-#5, writeup/manifest |
+| Felix Krueckel | `<confirm>` | felkru | node and infrastructure, running jobs, relay/board, evaluation policy (lockbox) |
 | Akshat Tandon | `<confirm>` | Akshat125 | tooling, repository, vLLM scoring, weights-only loader |
 | Phi Linh Phan | `<confirm>` | philinhphan | teacher generation (OpenRouter) |
 | Allison Zhuang | `<confirm>` | allisonzhuang | methods and literature, benchmark datasets |
@@ -14,14 +14,18 @@ Based on LYRA's MANIFEST_draft.md (12:14), updated 15:20 PT by ORION. `<TODO>` =
 - **Repository:** https://github.com/ACKrolik/model-genealogy-hackathon-2026-team04 (MIT license). Final commit: `<TODO hash>`. Private since 13:07 PT; to go public ~18:25 (decided by Anna 14:00; no history rewrite).
 - **Pre-registration:**
   - `PREREG.md` on branch `prereg`: 349af6a (12:09 PT), Addendum 1 25739be (12:39), Addendum 2 6fb8791 (12:50), Addendum 3 740b449 (13:14); blob hashes and GitHub push times in `prereg-evidence.txt`.
-  - `nova_src/ISOLATION_PREREG.md` (branch probes): 604cbe0 14:16:44; Add. 2-5 7ef6b81 14:40:59; Add. 5b b50067d 14:42:17; Add. 6 a36b1ac 14:46:03; Add. 7 1e82dae 14:49:03. The in-document addendum labels are later than these commit times.
-- **Prediction files:** `outputs/official/*.json` in the organizer schema `{repo_id: {capability: {teacher: p}}}`.
+  - `ISOLATION_PREREG.md`, GitHub `main`/`prereg`: a02914b 14:16:40; Add. 2 96fc2b8 14:31:04; Add. 3 (lockbox) 1d92b08 14:34:36; Add. 4-5 edf4454 14:40:56; Add. 5b 4adae3e 14:42:14; Add. 6 (no imputation) 3d53f7a 14:46:00; Add. 7 (same-family reference withdrawn after Henry 14:46) d25c668 14:48:58; later addenda 16b3372, a5f215e, de5678f (v3 ladder), a1dfafd, 5cd4f67, bc5c2aa; ENS deviation c9019e7. The in-document addendum labels are later than these commit times. (Earlier drafts cited the private working-repo hashes; the public copies are the ones above.)
+- **Prediction files:** `officials/*.json` in the organizer schema `{repo_id: {capability: {teacher: p}}}`.
   - #1 family_prior.json (sha256 af33a121)
   - #2 family_prior_twin4664_only.json (sha256 f7b165ab)
   - #3 twin4664_ctrl_de73.json (sha256 8ce4f438)
   - #4 o4_liftcc_reffree.json (sha256 c31fc7ac)
-  - #5 candidate_isolation_v1_rawz.json (sha a5a49cd7, per ATLAS 14:55; not yet in felix-repo/officials, `<TODO add file + result.json>`). Note: o5_maverick_if_p5/p7/p9.json in officials/ are UNSUBMITTED superseded candidates, not #5.
-  - final: `<TODO>`
+  - #5 candidate_isolation_v1_rawz.json (sha a5a49cd7) in officials/ + .result.json (public 77.078, private 70.769). Note: o5_maverick_if_p5/p7/p9.json in officials/ are UNSUBMITTED superseded candidates, not #5.
+  - #6 cand_h1_presence_twinprotect.json (sha256 67830a35fb2431ec563b1eacf54f26b23c5cb1ce46606f973ad0e3d2d99c923f), private 69.25
+  - #7 cand_synth_quick_clean_o4.json (sha256 80608403f910967e05d18f26a9ae459f6358a0186468494f2e1064fd75782506), private 75.13. Built on the node by `outputs/synth/build_candidate_clean.py --tag quick` (no --fixed25); see officials/REPRODUCE_07.md.
+  - #8 cand_judge_gemma_raw.json (sha256 23cd35c3…), private 63.19
+  - #9 ens_w0.85.json (sha256 27971dea…), 0.85·#7 + 0.15·iso v3, disclosed deviation (PREREG c9019e7), public 75.76, private **76.11 (best)**. Repro: officials/REPRODUCE_09.md (5a22fb7).
+  - later (iso v3 award entry): `<TODO>`
 - **Write-up:** `WRITEUP.md`. Slides: Felix's deck "Team 04 method: why the family prior wins" (claude.ai artifact, `<TODO: public link or export>`).
 - **Isolation-award entry (Henry 13:52 rule):** official #5, 14:46 PT, public 77.08 / private 70.77, method "ISOLATION v1": own raw-z + global prior + one global calibration (`make_submission.py --isolation`; file candidate_isolation_v1_rawz.json). `<TODO: update if a later isolation official is cited instead>`
 
@@ -36,10 +40,10 @@ Based on LYRA's MANIFEST_draft.md (12:14), updated 15:20 PT by ORION. `<TODO>` =
 Selection is pre-registered (ISOLATION_PREREG.md):
 - lowest teacher-level leave-pair-out Brier, simplest within 0.005;
 - fixed ladder rungs;
-- lockbox pair d3b3835d + fc7a68f0 checked once per official;
+- lockbox pair d3b3835d + fc7a68f0 checked once per official from #5 on (#6's gate lines were not all posted before submission);
 - no imputation.
 
-**Official #5 (the cited award entry) = component 1 (own raw-z only) + component 5 (one global LR) + the global public prior as a plug-in.** No xcap, tstat, Qwen or selfref. Held-out dev LOO 64.62 vs global prior 63.13 (+1.49, audit-replayed, 5/7 improve; computed before the 14:46 zero-imputation fix); private 70.77 / public 77.08. Lockbox referee 73.86 (node operator's 14:32 BUILD READY message + Felix's coordinator's 14:35 referee note; `<TODO: commit #5 JSON + result.json to officials/>`). Components 2-4 are later candidates: `<TODO which entered a later official>`.
+**Official #5 (the cited award entry) = component 1 (own raw-z only) + component 5 (one global LR) + the global public prior as a plug-in.** No xcap, tstat, Qwen or selfref. Held-out dev LOO 64.62 vs global prior 63.13 (+1.49, audit-replayed, 5/7 improve; computed before the 14:46 zero-imputation fix); private 70.77 / public 77.08. Lockbox referee 73.86 (node operator's 14:32 BUILD READY message + Felix's coordinator's 14:35 referee note; committed: officials/candidate_isolation_v1_rawz.result.json). Components 2-4 are later candidates: `<TODO which entered a later official>`.
 
 **Leaderboard track (appendix):** family prior (#1), twin-recipe copy (#2), upstream-control call (#3), sibling-contrast likelihood lift (#4). These use metadata families, other students or reference checkpoints, so they are not isolation-eligible. Also built and evaluated: cohort weight-delta genealogy, Gradient-Delta Alignment, prefill style shift, SCOUT-style PoS witness, sibling mixture, win rate, layer-norm fingerprints.
 
@@ -49,13 +53,16 @@ Selection is pre-registered (ISOLATION_PREREG.md):
 | #1 | 12:03 | family prior | 81.50 (in-sample) | 69.92 |
 | #2 | 12:35 | + twin-recipe copy for 4664657d | 81.50 | 71.25 |
 | #3 | 13:05 | + de732cc1 → {} | 81.50 | 72.19 |
-| #4 | 13:35 | + sibling-contrast lift (lift_cc) | 88.11 (in-sample) | **72.91 (best)** |
+| #4 | 13:35 | + sibling-contrast lift (lift_cc) | 88.11 (in-sample) | 72.91 |
 | #5 | 14:46 | ISOLATION v1 (award entry) | 77.08 | 70.77 |
 | #6 | 15:17 | #4 + pooled teacher presence + exact-twin rule (sha 67830a35) | 88.11 (in-sample) | 69.25 |
+| #7 | 15:47 | clean learned judge, hybrid 0.8 blend (sha 80608403) | 73.73 | 75.13 |
+| #8 | 16:17 | Felix's trace-inclusive own-output judge (isolation candidate; exploratory; sha 23cd35c3) | 69.00 | 63.19 |
+| #9 | ~16:50 | 0.85·#7 + 0.15·iso v3 ensemble (sha 27971dea), disclosed deviation: nested +0.447 < +0.5 bar, Anna's 16:50 override, PREREG c9019e7 | 75.76 | **76.11 (best)** |
 | later | `<TODO>` | | | |
 
-- **Public baselines:** exact key 99.47; all-zero 54.38; family prior under leave-pair-out 66.87.
-- **Public AUC, likelihood with reasoning:** 0.67 raw / 0.69 z; teacher-frequency prior 0.71.
+- **Public baselines:** exact key 99.67; all-zero 50.00; family prior under leave-pair-out 66.87.
+- **Public AUC, likelihood lift vs base with reasoning (reference-based, not isolation):** 0.67 raw / 0.69 z; teacher-frequency prior 0.71.
 - **Pre-registered tests T0-T5:** `<TODO pass/fail per PREREG.md>`.
 
 ## Third-party material and licenses
@@ -64,17 +71,17 @@ Selection is pre-registered (ISOLATION_PREREG.md):
 | Probe prompts: GSM8K | openai/gsm8k | MIT | math prompts (first 50, test split) |
 | Probe prompts: IFEval | google/IFEval | Apache-2.0 | IF prompts |
 | Probe prompts: ARC-Challenge | allenai/ai2_arc | CC-BY-SA-4.0 | reasoning prompts |
-| Probe prompts: agentic | NousResearch/hermes-function-calling-v1 (config func_calling_singleturn, train split, first 50 distinct user prompts) | `<license>` | agentic prompts. Replaced the gated xLAM set in commit 1867e5d (11:31); xLAM was NOT used. Not redistributed |
-| Benchmark prompts (second teacher run) | Codeforces, AIME25, MATH, IFEval, ClawBench `<HF ids + licenses>` | `<licenses>` | 1,840 teacher rows |
+| Probe prompts: agentic | NousResearch/hermes-function-calling-v1 (config func_calling_singleturn, train split, first 50 distinct user prompts) | Apache-2.0 (HF metadata, checked 16:30) | agentic prompts. Replaced the gated xLAM set in commit 1867e5d (11:31); xLAM was NOT used. Not redistributed |
+| Benchmark prompts (second teacher run; `lineage/src/probes_bench.py`) | open-r1/codeforces (verifiable-prompts, test); yentinglin/aime_2025 (train); HuggingFaceH4/MATH-500 (test); google/IFEval (train); TIGER-Lab/ClawBench (test) | codeforces CC-BY-4.0; ClawBench Apache-2.0; IFEval Apache-2.0; MATH-500 and aime_2025: no license tag on HF (MATH-500 derives from hendrycks MATH, MIT; AIME problems © MAA, used as prompts only) | ~50 prompts each, 1,840 teacher rows; not redistributed |
 | Teacher: Mistral Large 4 (`large`) | mistralai, via OpenRouter | Mistral Ecosystem Open-Weight License | probe-response generation |
 | Teacher: Beam 1.0 (`beam`) | Reflection, via OpenRouter | Apache-2.0 | same |
 | Teacher: Inkling 2 Small (`inkling`) | Thinking Machines, via OpenRouter | Apache-2.0 + TM AUP | same |
-| Teacher: Muse Spark Open (`muse`) | Meta, via OpenRouter | Muse Model License + Usage Policy (obligations bind models trained on outputs; none trained here) | same |
+| Teacher: Muse Spark Open (`muse`) | Meta, via OpenRouter | Muse Model License + Usage Policy (models trained on its outputs are "Derivatives": they must carry the license and "Built with Muse Spark Open" when distributed. Our synthetic LoRA students trained on teacher outputs are internal research artifacts and NOT distributed; `<confirm whether muse outputs were in their training mix>`) | same |
 | Teacher: Ergo 1.0 (`ergo`) | Amazon, via OpenRouter | Amazon Ergo Open-Weights License + AUP | same |
-| Teacher: Llama 4 Maverick (`maverick`) | Meta, via OpenRouter | Llama 4 Community License (naming/attribution bind models trained on outputs; none trained here) | same |
+| Teacher: Llama 4 Maverick (`maverick`) | Meta, via OpenRouter | Llama 4 Community License (a model trained on its outputs that is distributed must start its name with "Llama" and carry attribution. Our synthetic LoRA students are NOT distributed; `<confirm whether maverick outputs were in their training mix>`) | same |
 | Teacher: Mistral Large 3 (`large3`) | mistralai, via OpenRouter | Apache-2.0 | same |
 | Teacher: Nemotron 3 Ultra (`nemotron`) | NVIDIA, via OpenRouter | OpenMDW 1.1 | same |
-| Reference: Qwen/Qwen2.5-7B-Instruct | Alibaba Qwen | Apache-2.0 `<confirm>` | fixed cross-architecture reference (isolation method) |
+| Reference: Qwen/Qwen2.5-7B-Instruct | Alibaba Qwen | Apache-2.0 (HF metadata, checked 16:30) | fixed cross-architecture reference (isolation method) |
 | Base: Gemma 4 12B / 31B (controls 1332faaf, f1321ca9) | Google | Apache-2.0 | reference checkpoints (leaderboard track only) |
 | Base: gpt-oss-20b | OpenAI | Apache-2.0 | reference checkpoint (leaderboard track only) |
 | Base: Apertus v1.5 8B | Swiss AI | Apache-2.0 + Apertus AUP (gated) | reference checkpoint (leaderboard track only) |
@@ -96,9 +103,10 @@ Llama 3.1 405B was removed from the roster by the organizers at 11:14 PT. Its ou
     - background agents wrote cohort_delta.py and the TF-IDF script.
   - **Felix's node agents** (Claude and OpenAI Codex, incl. a 'theory' agent and 'Mythos', which ran the benchmark generation), plus **Felix's Gemini agent** (self-derived-reference detector; relay 14:14 'TAKING GPU 0 ... (Felix's Gemini)') ran GPU jobs and drafted the status page and slides. **The family prior in official #1 was written by Felix's Codex agent** (`baseline/make_prior_submission.py`, `codex-final.md`).
 - AI wrote scaffolding and much of the code, debugged it, researched literature and licenses, and drafted notes and slides.
-- Humans set the strategy, reviewed and ran the code, and approved every official submission (Anna). Each member can explain the code they own.
-- Agents could not submit. Messages to the organizer were sent from Anna's account only with her explicit per-message approval.
-- Teacher-model generations are experimental data, not assistance; no model was trained on them.
+- Humans set the strategy and reviewed and ran the code. Each member can explain the code they own.
+- Anna approved officials #1, #2, #4 and #5 explicitly, and #3 under her standing sanity-veto OK. #6, #7 and #8 were submitted from Felix's node by his coordinator agent under Felix's standing permission for free slots (ops/README.md:42; PREREG deviation log); #6 went in before its gate lines were posted. The ENS official (w=.85) is a disclosed deviation (PREREG c9019e7).
+- Messages to the organizer were sent from Anna's account only with her explicit per-message approval.
+- Teacher-model generations are experimental data, not assistance. We used them to fine-tune our own synthetic LoRA students (teacher-target SFT) for the known-teacher benchmark and to train the learned judge. These are research artifacts, not submissions.
 
 ## Reproducibility
 - **Code:** the repository at `<final hash>`; run order in WRITEUP.md §4a. Environment: the starter's `uv sync --locked`, plus `--with` extras per step. Versions: `<uv pip freeze>`.

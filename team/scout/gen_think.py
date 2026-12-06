@@ -46,6 +46,15 @@ def split(raw, style):
     pat = {"gemma4": r"(?:<\|channel>thought\n?)?(.*?)<channel\|>(.*)",
            "harmony": r"(?:<\|channel\|>analysis<\|message\|>)?(.*?)<\|end\|>.*?<\|channel\|>final<\|message\|>(.*)",
            "apertus": r"(?:<\|inner_prefix\|>)?(.*?)<\|inner_suffix\|>(.*)"}.get(style, r"(?:<think>)?(.*?)</think>(.*)")
+    if style == "harmony" and "to=functions." in raw and "<|channel|>final" not in raw:
+        # Harmony tool call: analysis -> reasoning; the terminal tool action (commentary 'to=functions.NAME' + json) -> answer
+        i = raw.find("to=functions.")
+        j = raw.rfind("<|start|>", 0, i)
+        pre, act = raw[:j if j >= 0 else i], raw[j if j >= 0 else i:]
+        pre = re.sub(r"^\s*(?:<\|channel\|>analysis<\|message\|>)?", "", pre)
+        act = act.replace("<|start|>assistant", "").replace("<|channel|>commentary", "")
+        clean0 = lambda x: re.sub(r"<\|[^|>]*\|>", " ", x).strip()
+        return clean0(pre), clean0(act), bool(clean0(pre))
     m = re.search(pat, raw, re.S)
     clean = lambda x: re.sub(r"<\|[^|>]*\|>|<\|[a-z_]+>|<[a-z_]+\|>|</?s>|<eos>|<end_of_turn>", "", x).strip()
     if m: return clean(m.group(1)), clean(m.group(2)), bool(clean(m.group(1)))

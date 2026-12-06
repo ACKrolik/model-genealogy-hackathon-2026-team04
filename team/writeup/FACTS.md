@@ -10,7 +10,7 @@ Raw facts in the agreed structure. Anna writes the final prose.
 6. **Bug times:**
    - LPO render bug: fixed 13:41:43, commit 02844ae. Uncovered publics had been submitted as {}, so the prior scored 57.09 vs 67.07 dense. This is the deck's "13:42 eval bug".
    - Zero-imputation of isolation features: fixed a36b1ac at 14:46:03 ("14:55" is only the in-doc label).
-7. **ISOLATION_PREREG commits:**
+7. **ISOLATION_PREREG commits** (private working repo; the PUBLIC GitHub equivalents are a02914b 14:16:40, 96fc2b8, 1d92b08 14:34:36 lockbox, edf4454, 4adae3e, 3d53f7a 14:46:00, d25c668 14:48:58 — cite those):
    - 604cbe0 14:16:44
    - 7ef6b81 14:40:59 (Add. 2-5 incl. Add. 3 lockbox)
    - b50067d 14:42:17 (5b)
@@ -18,7 +18,7 @@ Raw facts in the agreed structure. Anna writes the final prose.
    - 1e82dae 14:49:03 (7)
    - A raw-z held-out result (64.62) was already known at 14:16. So say "before any ladder/selection results", not "before any isolation result".
 8. **Two different "Addendum 3"s:** PREREG Add. 3 = sibling mixture, 740b449, pushed 13:14:44 (not yet in prereg-evidence.txt). ISOLATION_PREREG Add. 3 = lockbox, 14:40:59.
-9. **R1 decision table** 3395913 committed 13:27:02. The official files (3565a70) came at 13:28 and the cell diff (8923b21) at 13:31, so the table is genuinely earlier.
+9. **R1 decision table** 3395913 (private working repo; public copy entered main at ac10ffe 15:39 PT) committed 13:27:02. The official files (3565a70) came at 13:28 and the cell diff (8923b21) at 13:31, so the table is genuinely earlier.
 10. **Qwen reference** = Qwen/Qwen2.5-7B-Instruct (ref_iso.py default; model_type qwen2). Run scale: 1,541 v1 + 1,600 bench2 texts; 54,085/54,240 student items matched (ATLAS 14:43).
 11. **Gates and tests:**
     - Lift GO/NO-GO: PARTIAL (0.69). By rule it enters only if it beats the prior on LPO; recorded LPO lift_cc 64.46 vs prior 66.87, a loss. It entered #4 anyway (Anna's explicit OK 12:54) and won +0.71. That LPO was biased by the render bug.
@@ -41,6 +41,28 @@ Raw facts in the agreed structure. Anna writes the final prose.
 13. **Apertus:** de732cc1 is one of the 34 scored privates (5 private, 0 public).
 14. **Prefill:** a paper exists, "Stealing Reasoning Traces" App. B. llama405 outputs were generated and scored, then dropped; no official contains them.
 15. **Big corpus:** started ~14:29: ~1000 prompts/cap × 8 teachers, max_tokens ≥ 4096, truncated rows kept, plus temp-0.7 samples, +$200 watchdog.
+16h. **Three more bugs** (LYRA 15:45):
+   - 15:04: gen_think.py parser. With no thought marker, all output was filed as reasoning (Gemma-12B smoke test showed 100% trace / 100% empty answers). Fixed: no marker → answer.
+   - 15:16: Gemma-12B students never use the native thought channel (0/160 spans, even with enable_thinking). Inline rescoring was NULL: dev nested LOO 61.81 → 62.04, presence AUC 0.800 both. Not adopted. Evidence: hyp_h2/fullv1_auto_summary.json; work/LYRA/format-check.md.
+   - 15:42: Harmony parser. gpt-oss 5ea7dcfd ended 173 answers with commentary tool calls, which were read as empty. Fixed: analysis → reasoning, tool action → answer (gen_think.py + team/fingerprint/fingerprint.py).
+16j. **OFFICIAL #7** 15:47 = clean synth learned judge, hybrid 0.8 blend, sha 80608403. Public 73.73, PRIVATE 75.13 = NEW BEST (+2.22 vs #4; MIRA's last forecast +1.8). Regular track (within-fold sibling profile). The isolation entry is still #5. (ATLAS 15:49)
+16k. **Auditor publication audit** (15:50):
+   - Remove the MIRA 14:30 root-cause variance/AUC/reliability block (hidden-student/lockbox diagnostic).
+   - #5 public aggregate is 'mixed'.
+   - h3 clean +1.89 (6/7) but Brier worse.
+   - #6: the synthetic negative is 'consistent with' the miss, not predictive (not pre-registered).
+   - Pure j2 judge 37d3738c: 48.98 vs 64.62 real dev (1/7).
+   - Felix's transfer figure: 135M answers-only judge AUC 0.603 on 1.7B synthetic (unseen recipes), 0.474 on the 7 real dev, unaudited; 'within-family transfer, not a general scaling law'.
+16l. **Isolation v2** (NOVA, ISOLATION_PREREG Add. 8): held-out dev global prior 63.13 / v1 64.62 / +Qwen 66.00 / flat 56.45 / flat+Qwen 60.20. +1.38 < the +2 bar, so no official. **v3:** pre-registered ladder de5678f 15:40, bar nested dev ≥ 66.62. RESULT (Add. 10 / ops r8, AUDIT PENDING): per-rung 64.62/66.01/67.78/68.27/65.53/65.53 (fingerprint skipped); nested 68.24 vs 64.62 (+3.62), 6/7 up; picks raw-z+global prior+Qwen+Min-K%+++TF-IDF. Official waits on Min-K%++ coverage (14/33 privates). The Qwen reference actually used = Qwen2.5-7B-Instruct (ref_iso.py default; NOVA confirms via FACTS 10).
+16m. **OFFICIAL #8** 16:17 = Felix's TRACE-INCLUSIVE own-output judge (reads the student's own text incl. recorded reasoning traces; NOT 'answers-only' per the auditor). Exploratory pick among several j2 arms on the same 7 dev. Dev +4.11 vs #5's comparator, 6/7 improve; lockbox look negative 59.96 vs 73.86 (n=2, both 31B). RESULT (ATLAS 16:18): sha 23cd35c3, public 69.00, PRIVATE 63.19 (below #5 and #7). Dev 68.73 vs lockbox look 59.96; the lockbox was the better predictor. MIRA forecast 69.5, a miss below the 80% interval. A Gemma-12B-only synthetic judge doesn't carry to other families.
+16n. **Synth replication** (full v1 panel, ATLAS 16:34): sibling contrast 59.2%/.847; raw base lift 31.0%/.701; zlib 28.2%/.602. Clean judge nested dev: family prior 63.48 → 68.99 (+5.51); fold-refit #4 63.48 → 70.29 (+6.81), +0.75 over the archived quick #7, so not a new candidate. Caveat: it doesn't separate teacher-text mismatch from rank/dose/recipe. Row-distribution witness (lead): grouped dev 69.88 vs 63.09; fresh prompts 71.78 vs 68.57; not submitted.
+16o. **Provenance (PRE-BENCH, artifact@sha256; no API log IDs exist; ATLAS 16:50):**
+   - #5 dev 64.6219 vs 63.1317: lineage/outputs/anna_runs/r3/exact_score_breakdowns.json @ deef5f18…beffa
+   - iso v3 rungs + nested 68.239226: lineage/outputs/anna_runs/r8/summary.json @ 47b503b1…c17d19
+   - ENS strict nested +0.4465: lineage/outputs/ensemble/nested_summary.json @ 9e8d9960…9647ca
+   - iso v2 corrected global/flat ladder: lineage/outputs/anna_runs/r6_nested2/isolation_nested_summary.json @ 72bdc4f8…a3e8bd
+   - #7 synthetic evidence: hash pending
+16i. **Team order** (Felix via ATLAS 15:47): Anna Krolik, then alphabetical by surname, Felix Krueckel last.
 16f. **Leakage caught:** J1's organizer-like training pool contained all 40 held-out evaluation prompts; revoked 15:28 and republished with 0 overlap (ATLAS 15:30).
 16g. **layernorms on the node** (26/43 by 15:30):
    - Public lockbox d3b3835d vs private 379dbc2a: r(log rms) 1.000000, max |dlog| 8.5e-5, 294/832 tensor norms identical.
@@ -51,7 +73,7 @@ Raw facts in the agreed structure. Anna writes the final prose.
    - family prior 63.48 → 68.48 (+5.00).
    - Regular track: it uses a within-fold sibling profile.
    - File: lineage/outputs/synth/real_transfer_clean/quick/exact_dev_only.json.
-16d. **OFFICIAL #6** 15:17 = #4 + pooled presence (h1) + exact-twin rule, sha 67830a35. Public 88.11 (in-sample), PRIVATE 69.25 (−3.66 vs #4; MIRA forecast +0.3). The dev LOO gain didn't transfer; the synthetic test was negative (AUC 0.456) and predicted it. (ATLAS 15:19)
+16d. **OFFICIAL #6** 15:17 = #4 + pooled presence (h1) + exact-twin rule, sha 67830a35. Public 88.11 (in-sample), PRIVATE 69.25 (−3.66 vs #4; MIRA forecast +0.3). The dev LOO gain didn't transfer. The synthetic test was negative (AUC 0.456), which is *consistent with* the miss; not predictive, since that gate was not pre-registered. (ATLAS 15:19)
 16c. **Learned judge pre-audit 63.48 → 69.64 (+6.16):** INVALIDATED by the auditor at 15:16 (blend selection and the deployment blend 0.8 used the banned surrogate weights; synth evaluate.py:244-251, build_candidate.py). Rerun pending. Never report +6.16 as a result. The +6.16 and the +3.39 proxy were WITHDRAWN by Felix's team at 15:19; the clean synthetic-only 24-student holdout results stay valid.
 16a. **Henry on references:**
    - 2:24 PM (#general, reply to Celene): "yeah, like if kimi k3.2 comes out and we want to use qwen4 or kimi k3.1 (assuming its a different pretrain) as a reference then i think thats reasonable". Supports the fixed Qwen reference.
@@ -60,7 +82,7 @@ Raw facts in the agreed structure. Anna writes the final prose.
 16b. **Auditor rule 15:04:** never use the metric-model.md surrogate weights (.297/.224/.204/1.311) for tuning or scoring; they were fitted on dry-run probes that include the lockbox.
    - h2 per-format score gains: INVALID (inner selection used them); the AUC diagnostics inline 0.839 vs native 0.704 stay valid.
    - h10 timing: invalid.
-   - h3 classifier 64.75 vs 63.13: invalidated 14:55 (lockbox-derived selection coefficients; non-replayable features); clean rerun 15:05 +1.89 vs prior, audit pending.
+   - h3 classifier 64.75 vs 63.13: invalidated 14:55 (lockbox-derived selection coefficients; non-replayable features). Clean rerun +1.8935 vs prior, 6/7 dev improve, but BOTH Briers are worse.
    (ATLAS 15:11, citing Felix's agents on the relay.) The pooled-fit formula in item 1 is descriptive only.
 16. **Answer similarity:** "NEGATIVE" (ATLAS 14:16); numbers not recorded.
 
@@ -82,8 +104,8 @@ Source tags: [lyra] LYRA root draft · [nova-m] NOVA manifest · [mira] MIRA doc
 
   | family | students | notes |
   |---|---|---|
-  | Gemma-4-12B (unified) | 22 | 21 scored + 1 control |
-  | Gemma-4-31B | 8 | 7 scored + 1 control |
+  | Gemma-4-12B (unified) | 22 | 19 private + 3 public (incl. control 1332faaf) |
+  | Gemma-4-31B | 8 | 5 private + 3 public (incl. control f1321ca9 and lockbox d3b3835d/fc7a68f0) |
   | gpt-oss-20b | 5 | includes 2 public twins |
   | Apertus-v1.5-8B | 5 | 4 scored + 1 control (de732cc1), 0 public |
   | Llama-3.x-70B, weights-only | 3 | 1 public |
@@ -145,7 +167,7 @@ Source tags: [lyra] LYRA root draft · [nova-m] NOVA manifest · [mira] MIRA doc
    - The earlier tstat result (+7.76) was produced with zero-imputation and is VOID. [iso Add. 6]
    - Post-fix result: `<TODO>`.
 3. **Fixed cross-architecture reference, rung L2b_+refnorm** (commit 4061030; `ref_iso.py` bits-per-byte gap; bytes audit 26e1f57).
-   - ONE reference for all students, chosen a priori by a roster-only rule: "a widely used open general-purpose LM from a lab with no model in the student or teacher rosters" → Qwen (Qwen2.5-7B-Instruct, or Qwen3-8B if available; `<TODO>` which was used).
+   - ONE reference for all students, chosen a priori by a roster-only rule: "a widely used open general-purpose LM from a lab with no model in the student or teacher rosters" → Qwen/Qwen2.5-7B-Instruct (the one actually used; ref_iso.py default; see correction 10).
    - Feature iso_ref = student bpb − reference bpb on the same teacher text, z within student.
    - Compliant with Henry 14:36-14:38: model_type qwen2 differs from every student family. [iso Add. 2, 4]
    - Result: ledger 9I' (14:47) has corrected held-out dev LOO 60.20 vs flat 56.45 (+3.75); own likelihood alone 59.64. Official score `<TODO>`.
@@ -171,7 +193,7 @@ Source tags: [lyra] LYRA root draft · [nova-m] NOVA manifest · [mira] MIRA doc
 - SCOUT-style PoS profiles of the student's own generations (`scout_pos.py --isolation`; synthetic top-1 9/10). `<TODO: run / result>`
 - layernorms.py (ORION): per-checkpoint per-tensor Frobenius norm fingerprint, CPU (commit 9aab9cf). `<TODO: used or not>`
 
-### 1b. Pre-declared selection (ISOLATION_PREREG.md, NOVA, written 14:16, BEFORE any isolation result) [iso]
+### 1b. Pre-declared selection (ISOLATION_PREREG.md, NOVA, written 14:16, before any ladder/selection results (a raw-z held-out result was already known)) [iso]
 - **Candidate sets:** prior | prior+<each iso feature file> | prior+all.
 - **Selection:** lowest teacher-level leave-pair-out (LPO) Brier; within 0.005, fewest columns wins.
 - **Fixed ladder rows:**
@@ -215,13 +237,12 @@ Source tags: [lyra] LYRA root draft · [nova-m] NOVA manifest · [mira] MIRA doc
 | Addendum 1 | 25739be (blob aecceb0f…) | 12:39:07 | 12:39:38 | cohort_p not an LPO-selected feature (label leak); twin copy as a separate rule; GDA gate Gemma-12B only; lift GO/NO-GO at 13:15 (GO ≥ 0.70, PARTIAL 0.60-0.70 only if LPO beats the prior); slot policy |
 | Addendum 2 | 6fb8791 (blob 54e0b5a7…) | 12:50:15 | 12:50:49 | twin threshold raised 0.9 → 0.999 after learning the baseline cosine level |
 | Addendum 3 (sibling mixture) | 740b449 [lyra] | 13:14 (commit) / 13:13 (declared) | | declared before the script existed; dropped as a submission path at 13:23 |
-| R1 decision table | 3395913 | `<TODO>` | | committed BEFORE the official diffs were read [raw] |
-| ISOLATION_PREREG.md + Add. 2-7 | `<TODO hashes>` | 14:16-14:58 | | see 1b |
+| R1 decision table | 3395913 (private working repo; public copy entered main at ac10ffe 15:39) | `<TODO>` | | committed BEFORE the official diffs were read [raw] |
+| ISOLATION_PREREG.md + Add. 2-7 | a02914b, 96fc2b8, 1d92b08, edf4454, 4adae3e, 3d53f7a, d25c668 (GitHub) | 14:16-14:58 | | see 1b |
 - Results table for T0-T5 in PREREG.md: `<TODO>`. Fill it, or state "not run" for each test.
 
 ### 2b. Lockbox and evaluation policy [iso Add. 3, deck]
 - Lockbox = the public 31B pair d3b3835d + fc7a68f0 (Felix's EVAL_POLICY.md). No selection or gates on it; checked once right before each official.
-- MIRA's 14:30 "smoking gun" (large ranks only #2-#4 for d3b3835d) is marked LOCKBOX SEEN.
 - Development on 7 dev publics; twins leave together.
 - Deck lessons:
   - treat in-sample as diagnostic only;
@@ -257,7 +278,7 @@ Source tags: [lyra] LYRA root draft · [nova-m] NOVA manifest · [mira] MIRA doc
    - 4664657d's "cos 1.000" was an artefact; excluding down_proj, it is 0.984 / 0.968. The corrected scan finds 0 private-public pairs at cos ≥ 0.999.
    - So #2's twin rationale was invalid. The +1.33 came from cell changes, and the twin copy can explain at most +0.24 (R1). [prereg Deviation, raw]
 3. **LPO render bug:** the leave-pair-out numbers that predicted #4 would LOSE were later found to be biased by a render bug. #4 then won (+0.71 private). [mira §3] `<TODO: technical description of the render bug and the commit that fixed it>`
-4. **Zero-imputation bug** (fixed 13:42 per the deck, and 14:55 for the isolation scorer, commit a36b1ac):
+4. **Zero-imputation bug** (LPO render fixed 13:41:43 02844ae; isolation-scorer imputation fixed a36b1ac 14:46:03 private repo = 3d53f7a 14:46:00 on GitHub):
    - Missing lift scores had been submitted as all-zero predictions in LPO/LOO.
    - Earlier LPO/LOO scores are invalid and biased low. tstat's +7.76 is VOID. [deck, iso Add. 6]
 5. **Prefill non-replication** ("Stealing Reasoning Traces", App. B):
@@ -278,7 +299,7 @@ Source tags: [lyra] LYRA root draft · [nova-m] NOVA manifest · [mira] MIRA doc
 9. **Data quality:** teacher outputs v1 have holes. large has 51/200 empty rows. Only 1,356 of 1,600 items were scored. [mira 14:52, MIRA 14:30]
 10. **cc stability:** split-half reliability of lift_cc is 0.97-0.997, so it is stable. The problem is bias (teacher-text/config mismatch), not noise. [mira 14:52]
 11. **Public fits flatter:** family prior in-sample 81.50 vs private 69.92; #4 in-sample 88.11 vs private 72.91. Family prior under LPO = 66.87. [deck, raw]
-12. **MIRA root cause (14:30):** no witness beat the teacher-frequency prior. Best variant: within-student-centred lift, teacher-level AUC 0.721 vs prior 0.701. 84-100% of lift variance is a teacher-TEXT profile shared by every sibling. Our "large" teacher text likely doesn't match the training config (a teacher-config search was proposed). `<TODO: outcome>` [MIRA crew note]
+12. **MIRA root cause (14:30):** REMOVED from the publishable WRITEUP per the auditor (hidden-student/lockbox diagnostic). Kept here as history only. 84-100% of lift variance is a teacher-TEXT profile shared by every sibling. Our "large" teacher text likely doesn't match the training config (a teacher-config search was proposed). `<TODO: outcome>` [MIRA crew note]
 
 ### 2e'. THEORY toy findings (Felix's 'theory' agent, theory/FINDINGS.md) [mira §10]
 - E1: centred lift identifies the teacher 8/8 from 8k tokens; raw lift is biased toward teachers with hard text.
@@ -289,7 +310,7 @@ Source tags: [lyra] LYRA root draft · [nova-m] NOVA manifest · [mira] MIRA doc
 
 ### 2f. Repo-leak incident (compliance) [prereg Deviation, raw]
 - Prediction JSONs for private students were committed on public branches (`hackathon-backup/main`, `prereg`, `akshat/ci-fix`; `main` clean) and were publicly visible until **13:07 PT**. Exposed since: `<TODO>`.
-- The repo was set private at 13:07. The files were untracked and gitignored. No history rewrite yet; the decision is deferred until before the repo goes public after 18:30 (`<TODO: what was done>`).
+- The repo was set private at 13:07. The files were untracked and gitignored. No history rewrite (decided by Anna 14:00); repo goes public ~18:25.
 - PREREG hashes stay valid. Evidence is in prereg-evidence.txt.
 - Secret scan of all branches and recent history: clean (no tokens or passwords). [mira §6]
 - Prevention: gitignore outputs/submission_* and outputs/official/, plus a check that fails on private repo ids in committed JSON.
@@ -302,7 +323,7 @@ Source tags: [lyra] LYRA root draft · [nova-m] NOVA manifest · [mira] MIRA doc
 - The teacher corpus was small (12-50 probes per teacher × capability) until the big corpus. `<TODO: big corpus size/config>`
 - Sibling teachers are confusable (large vs large3, maverick vs muse).
 - The Apertus and Llama-70B (weights-only) families have no labels in-family.
-- Lift's teacher text may not match the students' training format (large's text ranks only #2-#4 for a large-only student; LOCKBOX SEEN).
+- Lift's teacher text may not match the students' training format.
 
 ## 3. LEADERBOARD APPENDIX (officials #1-#4; one method-level change each) [status, ledger, deck]
 | # | time PT | one change vs previous best | public | private | Δ private | reference-free? | approved |
@@ -312,9 +333,10 @@ Source tags: [lyra] LYRA root draft · [nova-m] NOVA manifest · [mira] MIRA doc
 | 3 | 13:05 | #2 + de732cc1 → {} (verified untouched Apertus control: rel_dist 0.0 vs Apertus-v1.5-8B instruct; also flagged by HF metadata, 6 shards vs 451 for its siblings, uploaded with the public controls). File officials/twin4664_ctrl_de73.json, sha256 8ce4f438 [lyra] | 81.50 | **72.19** | +0.94 | no (upstream checkpoint) | standing OK |
 | 4 | 13:35 | #3 + sibling-contrast lift lift_cc for the 32 lift-scored privates, zero-below 0; twin + control rules kept. This also DROPPED 755 low cells (all p ≤ 0.05, incl. every large3/nemotron cell) [lyra]. File officials/o4_liftcc_reffree.json, sha256 c31fc7ac | 88.11 (in-sample) | **72.91 BEST** | +0.71 | base-free but sibling-referenced (not isolation) | Anna explicit 12:54 |
 | 5 | 14:46 | ISOLATION v1 (see §1): own raw-z + global prior + one global LR (candidate_isolation_v1_rawz.json, sha a5a49cd7); absolute entry, not built on #4; lockbox 73.86 | 77.08 | 70.77 | −2.14 vs best | YES (isolation) | Anna 14:35 + Felix |
+| 9 | ~16:50 | ENS 0.85·#7 + 0.15·iso v3, ens_w0.85.json sha 27971dea; nested +0.447 < +0.5 bar → disclosed deviation (PREREG c9019e7) | 75.76 | **76.11 BEST** | +0.98 vs #7 (MIRA forecast +0.3, ledger row 12E, w=.85 variant; repro officials/REPRODUCE_09.md 5a22fb7) | no (uses #7, regular track) | Anna 16:50 override; submitter `<TODO: Felix's coordinator or Akshat backup>` [ATLAS 16:56] |
 | later | `<TODO>` | `<TODO>` | | | | | |
 - The best official counts for ranking: 72.91 as of 15:00. Final official ~18:00-18:05. `<TODO: final>`.
-- Honest public baselines: exact key 99.47; all-zero 54.38 (public); family prior LPO 66.87; lift_cc LPO 64.46. [raw]
+- Public reference points (historical protocols, NOT same-seven baselines): exact key 99.67 = ORACLE; all-zero 50.00 (public); family prior LPO 66.87; lift_cc LPO 64.46. [raw]
 
 ---
 
@@ -350,7 +372,7 @@ Source tags: [lyra] LYRA root draft · [nova-m] NOVA manifest · [mira] MIRA doc
 - Still to record: final commit hash; `uv pip freeze`; GPU-hours and wall-clock per stage; which teacher_outputs version was used; whether the agentic probe source was xLAM or seed prompts. `<TODO>`
 - **Seeds:**
   - probes random.seed(0); greedy generation; sketch seed 1234;
-  - LogisticRegression(C=0.5, max_iter=2000, class_weight="balanced"), lbfgs, deterministic;
+  - LogisticRegression(C=1.0, max_iter=5000), no class_weight, lbfgs, deterministic (shipped make_submission.py);
   - selfref seed 0 (deterministic sha1 sampling).
 - **Hardware:** 1 node, 8× H100, 1.8 TB RAM; ~10 H100-hours as of 13:05 (`<TODO: final>`). [deck]
 - **Cost (OpenRouter, $500 team key):** $19.90 at 12:53 = teacher outputs $1.54 + bench $7.49 + long pass/other $10.87. Later: teacher-config search (~$10-20) and the third corpus (cap $150). `<TODO: final total>` [deck, MIRA]
@@ -359,8 +381,8 @@ Source tags: [lyra] LYRA root draft · [nova-m] NOVA manifest · [mira] MIRA doc
 ### 4b. Roster and roles [raw, MANIFEST]
 | name | GitHub | role |
 |---|---|---|
-| Anna Krolik | ACKrolik | orchestration, approved every official submission, writeup/manifest |
-| Felix Krückel | felkru | node + infra, running jobs, relay/board, eval policy (lockbox) |
+| Anna Krolik | ACKrolik | orchestration, approved officials #1-#5, writeup/manifest |
+| Felix Krueckel | felkru | node + infra, running jobs, relay/board, eval policy (lockbox) |
 | Akshat Tandon | Akshat125 | tooling, repo, vLLM scoring (branch akshat/vllm-scoring), weights-only loader |
 | Phi Linh Phan (spelling 'Phi Linh' confirmed by Anna) | philinhphan | teacher generation (OpenRouter), teacher-config search |
 | Allison Zhuang | allisonzhuang | methods and literature, benchmark datasets |
@@ -378,12 +400,12 @@ Source tags: [lyra] LYRA root draft · [nova-m] NOVA manifest · [mira] MIRA doc
 - **Felix's node agents:** Claude and OpenAI Codex [mira §7, lyra], plus a Gemini agent (per ATLAS 14:16) and a 'theory' agent. **Felix's Codex agent wrote the family prior used in official #1** (`baseline/make_prior_submission.py`, `codex-final.md`) and found the cohort transpose bug at 13:14. ran jobs and wrote the status page and slides.
 - **Teammates' own agents:** `<TODO>`.
 - **Rules:**
-  - Agents could not submit or call the submission server.
+  - #6-#8 were submitted by Felix's coordinator agent (ops/README.md:42; PREREG deviation log). Laptop agents did not submit.
   - OpenRouter use only for teacher generation, by Felix's agent / Phi Linh with Anna's OK (`<TODO: confirm>`).
-  - Every official was approved by Anna.
+  - Anna approved #1-#5 (#3 under her standing OK); #6-#8 went in under Felix's standing permission (see PREREG.md deviation log). ENS w=.85 = disclosed deviation (c9019e7).
   - Discord messages to the organizer were sent by ORION from Anna's account only with her explicit per-message OK.
-- AI wrote much of the code, debugged it, researched literature/licenses, and drafted notes. Humans set strategy, reviewed and ran code, and approved submissions.
-- Teacher generations are experimental data, not assistance; no model was trained on them.
+- AI wrote much of the code, debugged it, researched literature/licenses, and drafted notes. Humans set strategy and reviewed and ran code; approvals as above.
+- Teacher generations are experimental data, not assistance. We fine-tuned our own synthetic LoRA students on them for the known-teacher benchmark.
 
 ### 4d. Third-party material and licenses
 See MANIFEST.md (table carried over from LYRA's verified draft). Citations [materials §2]:

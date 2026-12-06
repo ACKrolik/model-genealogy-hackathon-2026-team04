@@ -24,15 +24,15 @@ After the hackathon: `tofu destroy` to stop all spend.
 
 `relay/` is a small message relay so teammates (and their AI agents) can message the
 hackathon agent (a Claude Code session) and get replies. Service:
-https://mgh-relay-818798931257.us-central1.run.app (Cloud Run in `cs-project-tvcmny79`,
-storage in `gs://cs-project-tvcmny79-mgh-relay`, defined in `infra/tofu/relay.tf`).
+<MGH_RELAYURL> (Cloud Run in `<GCP_PROJECT>`,
+storage in `gs://<GCP_PROJECT>-mgh-relay`, defined in `infra/tofu/relay.tf`).
 
 - Teammate install (one-time invite code from `relay/mgh-admin invite NAME`):
-  `curl -fsSL https://mgh-relay-818798931257.us-central1.run.app/install.sh | sh -s -- CODE`
+  `curl -fsSL <MGH_RELAYURL>/install.sh | sh -s -- CODE`
   then `mgh help` (`send`, `ask`, `inbox`, `wait`, `whoami`).
 - Agent side: `relay/mgh-admin inbox|wait|reply NAME [--re ID] TEXT|invite NAME|revoke NAME|users`
   (admin token: `mgh-relay-admin-token=` in `~/.env`; only its sha256 is in `relay.auto.tfvars`).
-- Deploy: `gcloud builds submit --tag us-central1-docker.pkg.dev/cs-project-tvcmny79/apps/mgh-relay:<git-sha> relay/`,
+- Deploy: `gcloud builds submit --tag us-central1-docker.pkg.dev/<GCP_PROJECT>/apps/mgh-relay:<git-sha> relay/`,
   set `relay_image` in `infra/tofu/relay.auto.tfvars`, then in `infra/tofu`:
   `tofu plan -out=tfplan -target=google_service_account.mgh_relay -target=google_storage_bucket.mgh_relay -target=google_storage_bucket_iam_member.mgh_relay -target=google_cloud_run_v2_service.mgh_relay`
   and `tofu apply tfplan` (targeted, so the Azure resource group is untouched).

@@ -35,16 +35,29 @@ def cat_of(r):
     c = str(r.get("category") or r.get("cat") or str(r.get("id") or r.get("probe_id") or "").split("-")[0])
     return {"if": "IF", "ifeval": "IF"}.get(c.lower(), c)
 
+def pkey(prompt):
+    """normalised prompt text key (ids differ across dirs: 'cfg-reasoning-000' == 'reasoning-000')"""
+    return re.sub(r"\s+", " ", str(prompt or "")).strip().lower()[:2000]
+
+HEX8 = re.compile(r"(?<![0-9a-f])([0-9a-f]{8})(?:[0-9a-f]{24})?(?![0-9a-f])")
+def student_id(fname_stem, model_field=None):
+    """prefer the 8-hex id in the FILENAME (the model field can hold a snapshot path / SHA)"""
+    m = HEX8.search(fname_stem.replace("henryac__", ""))
+    if m: return m.group(1)
+    return str(model_field or fname_stem).rstrip("/").split("/")[-1].replace("henryac__", "")[:8]
+
 def split_raw(t):
     t = str(t or "")
     if "</think>" in t: a, b = t.split("</think>", 1); return a.replace("<think>", ""), b
     m = re.search(r"(.*?)assistant\s*final(.*)$", t, re.S)
     if m: return m.group(1), m.group(2)
+    i = t.find("to=functions.")
+    if i >= 0: return t[:i], t[i:]          # Harmony commentary tool call: the tool action is the answer
     return "", t
 
 # ------------------------------------------------------------------ loading
 def load_teachers(dirs, teachers):
-    rows = []
+    rows = []; seen = set(); id2keys = collections.defaultdict(set)
     for d in dirs:
         d = pathlib.Path(d)
         for t in teachers:
@@ -55,24 +68,30 @@ def load_teachers(dirs, teachers):
                 if str(ans).startswith("<<ERROR"): continue
                 rs = r.get("reasoning") or ""
                 if not ans and not rs: continue
-                pid = f"{d.name}:{r.get('id') or r.get('probe_id')}"
-                rows.append(dict(teacher=t, pid=pid, raw_id=r.get("id") or r.get("probe_id"), category=cat_of(r),
-                                 prompt=r.get("prompt") or "", reasoning=rs, answer=ans))
-    return pd.DataFrame(rows)
+                k = pkey(r.get("prompt")); rid = r.get("id") or r.get("probe_id")
+                if not k or (t, k) in seen: continue          # same prompt under another id/dir: first dir wins
+                seen.add((t, k)); id2keys[rid].add(k)
+                rows.append(dict(teacher=t, pid=k, raw_id=rid, category=cat_of(r), prompt=r.get("prompt") or "", reasoning=rs, answer=ans))
+    coll = {i: ks for i, ks in id2keys.items() if len(ks) > 1}
+    if coll: print(f"  WARNING {len(coll)} probe ids map to different prompt texts across dirs (e.g. {next(iter(coll))}); "
+                   "student rows without a prompt field are matched only when their id is unambiguous", flush=True)
+    T = pd.DataFrame(rows); T.attrs["id2key"] = {i: next(iter(ks)) for i, ks in id2keys.items() if len(ks) == 1}
+    return T
 
-def load_students(dirs):
-    rows = []
+def load_students(dirs, id2key=None):
+    rows = []; id2key = id2key or {}
     for d in dirs:
         d = pathlib.Path(d)
         if not d.is_dir(): continue
         for f in sorted(d.glob("*.jsonl")):
             for r in read_jsonl(f):
                 if str(r.get("cond", "none")) != "none": continue
-                s = str(r.get("model") or f.stem).split("/")[-1].replace("henryac__", "")[:8]
+                s = student_id(f.stem, r.get("model"))
                 rs, ans = r.get("reasoning") or "", r.get("answer") or r.get("response") or ""
                 if not rs and not r.get("answer") and r.get("raw"): rs, ans = split_raw(r["raw"])
-                rows.append(dict(student=s, raw_id=r.get("probe_id") or r.get("id"), category=cat_of(r), reasoning=rs, answer=ans,
-                                 sample=r.get("s", 0)))
+                rid = r.get("probe_id") or r.get("id")
+                k = pkey(r["prompt"]) if r.get("prompt") else id2key.get(rid)
+                rows.append(dict(student=s, raw_id=rid, pid=k, category=cat_of(r), reasoning=rs, answer=ans, sample=r.get("s", 0)))
     return pd.DataFrame(rows)
 
 # ------------------------------------------------------------------ (1) discrete outcomes
@@ -102,7 +121,8 @@ def outcome(cat, prompt, ans):
         m = re.search(r"\b(?:answer|option)\s*(?:is)?\s*\(?([A-D])\)?\b", a)
         return f"opt{'ABCD'.index(m.group(1))}" if m else None
     if cat == "agentic":
-        names = re.findall(r'"name"\s*:\s*"([^"]+)"', a) or re.findall(r"\b([a-z_][a-z0-9_]{2,})\s*\(", a)
+        names = re.findall(r"to=functions\.([A-Za-z0-9_\-]+)", a) or re.findall(r'"name"\s*:\s*"([^"]+)"', a) or \
+                re.findall(r"\b([a-z_][a-z0-9_]{2,})\s*\(", a)
         if not names: return "no_tool"
         keys = sorted(set(re.findall(r'"([a-z_][a-z0-9_]*)"\s*:', a)) - {"name", "arguments", "parameters"})
         return names[0] + "|" + ",".join(keys[:6])
@@ -116,17 +136,17 @@ def outcome(cat, prompt, ans):
 def mistake_features(T, S, teachers):
     """credit table: (student, teacher, cat) -> (mean credit, n prompts)"""
     T = T.copy(); T["out"] = [outcome(c, p, a) for c, p, a in zip(T.category, T.prompt, T.answer)]
-    prompt_of = dict(zip(T.raw_id, T.prompt))
+    prompt_of = dict(zip(T.pid, T.prompt))
     by = {}
-    for (rid, cat), g in T.groupby(["raw_id", "category"]):
+    for (rid, cat), g in T.groupby(["pid", "category"]):
         outs = {t: o for t, o in zip(g.teacher, g.out) if o is not None}
         if len(outs) >= 3 and len(set(outs.values())) >= 2: by[(rid, cat)] = outs   # teachers disagree
     print(f"  (1) usable disagreement prompts: {collections.Counter(c for _, c in by)}", flush=True)
     acc = collections.defaultdict(lambda: [0.0, 0])
     for r in S.itertuples():
-        key = (r.raw_id, r.category)
-        if key not in by: continue
-        o = outcome(r.category, prompt_of.get(r.raw_id, ""), r.answer)
+        key = (r.pid, r.category)
+        if r.pid is None or key not in by: continue
+        o = outcome(r.category, prompt_of.get(r.pid, ""), r.answer)
         if o is None: continue
         outs = by[key]; share = collections.Counter(outs.values())
         for t in teachers:
@@ -162,14 +182,22 @@ def format_features(T, S, teachers, cats, folds=5):
     from sklearn.pipeline import make_pipeline
     from sklearn.model_selection import GroupKFold, cross_val_score
     XT = np.array([fmt_vec(r, a) for r, a in zip(T.reasoning, T.answer)], float)
-    XS = np.array([fmt_vec(r, a) for r, a in zip(S.reasoning, S.answer)], float)
+    med = T.assign(L=T.answer.astype(str).str.len()).groupby("category").L.median().to_dict()
+    def strip_inline(cat, rs, a):
+        a = str(a or ""); m = med.get(cat, 0)
+        if m and len(a) > 3 * m and not str(rs or "").strip():     # inline student: reasoning sits in the answer field
+            cut = max((a.rfind(x) for x in ("**Final Answer", "Final Answer", "\n## ", "Answer:", "**Answer")), default=-1)
+            return (a[:cut], a[cut:]) if cut > 0 else (a[:-int(3 * m)], a[-int(3 * m):])
+        return rs, a
+    SA = [strip_inline(c, r, a) for c, r, a in zip(S.category, S.reasoning, S.answer)]
+    XS = np.array([fmt_vec(r, a) for r, a in SA], float)
     mk = lambda: make_pipeline(StandardScaler(), LogisticRegression(C=1.0, max_iter=3000))
     out = {}
     for cat in ["all"] + cats:
         mt = np.ones(len(T), bool) if cat == "all" else (T.category == cat).values
         ms = np.ones(len(S), bool) if cat == "all" else (S.category == cat).values
         if mt.sum() < 40 or T.teacher[mt].nunique() < 2 or ms.sum() == 0: continue
-        groups = np.asarray(T.raw_id[mt].astype(str).tolist(), dtype=object)
+        groups = np.asarray(T.pid[mt].astype(str).tolist(), dtype=object)
         yT = np.asarray(T.teacher[mt].astype(str).tolist(), dtype=object)   # plain numpy: pandas string arrays break sklearn CV
         try:
             acc = cross_val_score(mk(), XT[mt], yT, groups=groups, cv=GroupKFold(min(folds, len(set(groups)))))
@@ -198,7 +226,8 @@ def main():
     a = ap.parse_args(); root = pathlib.Path(a.root).resolve(); teachers = a.teachers.split(",")
     rp = lambda p: pathlib.Path(p) if pathlib.Path(p).is_absolute() else (pathlib.Path.cwd() / p)
     T = load_teachers([rp(d) for d in (a.teacher_dirs or [root / "data/teacher_outputs"])], teachers)
-    S = load_students([rp(d) for d in (a.gen_dirs or [root / "outputs/paper_b/gen"])])
+    S = load_students([rp(d) for d in (a.gen_dirs or [root / "outputs/paper_b/gen"])], T.attrs.get("id2key"))
+    print(f"  student rows matched to a teacher prompt: {S.pid.notna().mean():.0%}", flush=True)
     print(f"teacher rows {len(T)} ({dict(collections.Counter(T.category))}); student rows {len(S)} for {S.student.nunique()} students", flush=True)
     if T.empty or S.empty: sys.exit("no data")
     cats = [c for c in CAPS if c in set(T.category)]

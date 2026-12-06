@@ -27,7 +27,7 @@ provider "azurerm" {
 # GCP: the mgh-relay (relay.tf) runs in the Corrigibility Labs prod project.
 # Auth: ADC (gcloud auth application-default login).
 provider "google" {
-  project               = "cs-project-tvcmny79"
+  project               = "<GCP_PROJECT>"
   region                = "us-central1"
   billing_project       = "cs-project-d9h5zta7"
   user_project_override = true

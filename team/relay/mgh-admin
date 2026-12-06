@@ -3,7 +3,7 @@
 # invite). Admin token: line `mgh-relay-admin-token=` in ~/.env (never printed).
 set -u -o pipefail
 
-URL="${MGH_RELAY_URL:-https://mgh-relay-818798931257.us-central1.run.app}"
+URL="${MGH_RELAY_URL:-<MGH_RELAYURL>}"
 STATE="${MGH_ADMIN_STATE:-$HOME/Library/Caches/mgh-relay}"
 LAST="$STATE/last"
 

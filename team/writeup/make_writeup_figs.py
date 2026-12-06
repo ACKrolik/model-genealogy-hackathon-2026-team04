@@ -5,6 +5,7 @@ import pathlib
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.patches
 
 OUT = pathlib.Path(__file__).with_name("figs"); OUT.mkdir(exist_ok=True)
 BLUE, ORANGE, GRAY, INK, INK2, SURF = "#2a78d6", "#eb6834", "#9a9890", "#0b0b0b", "#52514e", "#fcfcfb"
@@ -18,33 +19,34 @@ def save(fig, name):
     fig.tight_layout(); fig.savefig(OUT / name, dpi=160); plt.close(fig); print("wrote", OUT / name)
 
 # (a) official score ladder: private + public per official
-off = ["#1\nfamily prior\n12:03", "#2\n+ recipe copy\n12:35", "#3\n+ control {}\n13:05", "#4\n+ sibling lift\n13:35", "#5\nisolation v1\n14:46", "#6\n#4 + pooled\npresence 15:17"]
-priv = [69.92, 71.25, 72.19, 72.91, 70.77, 69.25]
-pub = [81.50, 81.50, 81.50, 88.11, 77.08, 88.11]
-fig, ax = plt.subplots(figsize=(9.4, 4.4))
+off = ["#1\nfamily prior\n12:03", "#2\n+ recipe copy\n12:35", "#3\n+ control {}\n13:05", "#4\n+ sibling lift\n13:35", "#5\nisolation v1\n14:46", "#6\n#4 + pooled\npresence 15:17", "#7\nlearned judge\n(hybrid) 15:47", "#8\ntrace-incl. own-\noutput judge 16:17", "#9\n.85·#7 + .15·iso v3\n(deviation) ~16:50"]
+priv = [69.92, 71.25, 72.19, 72.91, 70.77, 69.25, 75.13, 63.19, 76.11]
+pub = [81.50, 81.50, 81.50, 88.11, 77.08, 88.11, 73.73, 69.00, 75.76]
+fig, ax = plt.subplots(figsize=(12.8, 4.4))
 x = range(len(off)); w = 0.36
 b1 = ax.bar([i - w / 2 - 0.01 for i in x], priv, w, color=BLUE, label="private (34 hidden students, scored)")
-b2 = ax.bar([i + w / 2 + 0.01 for i in x], pub, w, color=ORANGE, label="public (9 students; in-sample except #5)")
+b2 = ax.bar([i + w / 2 + 0.01 for i in x], pub, w, color=ORANGE, label="public (9 students; in-sample for #1-#4, #6)")
 for bars in (b1, b2):
     for r in bars:
         ax.text(r.get_x() + r.get_width() / 2, r.get_height() + 0.4, f"{r.get_height():.2f}", ha="center", va="bottom", fontsize=8.5, color=INK)
 ax.set_xticks(list(x)); ax.set_xticklabels(off, fontsize=8.5)
 ax.set_ylim(50, 92); ax.set_ylabel("score (50 = all-zero, 100 = perfect)")
-ax.set_title("Official submissions: one pre-declared change each (best private 72.91)")
+ax.set_title("Official submissions: one change each (best private 76.11, #9)")
 ax.legend(frameon=False, loc="upper left", fontsize=8.5)
 ax.text(4, 84.5, "award entry:\nno reference model", ha="center", fontsize=8, color=INK2)
 save(fig, "a_official_ladder.png")
 
 # (b) public-vs-private gap per official
 gap = [p - q for p, q in zip(pub, priv)]
-fig, ax = plt.subplots(figsize=(8.4, 3.5))
+fig, ax = plt.subplots(figsize=(11.6, 3.6))
 bars = ax.bar(range(len(off)), gap, 0.55, color=BLUE)
 for r, g in zip(bars, gap):
-    ax.text(r.get_x() + r.get_width() / 2, g + 0.25, f"+{g:.1f}", ha="center", fontsize=9, color=INK)
+    ax.text(r.get_x() + r.get_width() / 2, (g + 0.25) if g >= 0 else (g - 1.3), f"{g:+.1f}", ha="center", fontsize=9, color=INK)
 ax.set_xticks(range(len(off))); ax.set_xticklabels(off, fontsize=8.5)
-ax.set_ylabel("public − private (points)"); ax.set_ylim(0, 22)
-ax.set_title("Public fits flatter: in-sample public overstates private by 9-19 points")
-ax.text(4, 10.2, "#5 public is\nnot in-sample", ha="center", fontsize=8, color=INK2)
+ax.set_ylabel("public − private (points)"); ax.set_ylim(-3, 22)
+ax.set_title("Public vs private gap per official (in-sample fits overstate by 9-19 points)")
+ax.text(4, 10.2, "#5 public:\nmixed", ha="center", fontsize=8, color=INK2)
+ax.text(6, 3.0, "#7 public:\nnot held-out", ha="center", fontsize=8, color=INK2)
 save(fig, "b_public_private_gap.png")
 
 # (c) isolation ladder (dev LOO, 7 public students)
@@ -68,8 +70,11 @@ save(fig, "c_isolation_ladder.png")
 bugs = [("12:10", "reasoning-format bug: teacher reasoning dropped", "lift AUC 0.47 → 0.67 (raw) / 0.69 (z)"),
         ("13:19", "cohort transpose bug (gpt-oss square expert matrices)", "'twin' cos 1.000 was an artefact (0.984 / 0.968); twin rule fires on 0 students"),
         ("13:41", "LPO render bug (uncovered publics submitted as {})", "prior held-out 57.09 → 67.07; earlier LPO biased low (it had predicted #4 would lose)"),
-        ("14:46", "zero-imputation of missing isolation features", "tstat's +7.76 → void; students lacking a feature now get exactly the prior")]
-fig, ax = plt.subplots(figsize=(8.6, 3.3))
+        ("14:46", "zero-imputation of missing isolation features", "tstat's +7.76 → void; students lacking a feature now get exactly the prior"),
+        ("15:04", "generation parser: no thought marker → all text filed as reasoning", "Gemma-12B smoke test showed 100% 'trace', 100% empty answers; fixed"),
+        ("15:16", "Gemma-12B never emits the native thought channel (0/160)", "inline rescoring: null result (61.81 → 62.04), not adopted"),
+        ("15:42", "Harmony parser: gpt-oss tool calls read as empty answers", "173 answers of 5ea7dcfd recovered (tool action → answer)")]
+fig, ax = plt.subplots(figsize=(8.8, 5.2))
 ax.set_xlim(0, 10); ax.set_ylim(-0.6, len(bugs) - 0.4); ax.axis("off")
 for i, (t, what, eff) in enumerate(bugs[::-1]):
     ax.plot([0.25], [i], marker="o", ms=8, color=ORANGE)
@@ -120,3 +125,59 @@ ax.set_xticks(list(xs)); ax.set_xticklabels(caps); ax.set_ylim(0, 110); ax.set_y
 ax.set_title("The teacher's reasoning text is a strong fingerprint")
 ax.legend(frameon=False, fontsize=8.5, loc="upper right", ncol=2)
 save(fig, "g_teacher_identifiability.png")
+
+# (h) forecast vs outcome per official (change vs the best entry at the time; #5 forecast was absolute, converted vs 72.91)
+rows = [("#2 recipe copy", 0.2, 0.1, 0.3, 1.33), ("#3 control {}", 1.5, 1.2, 1.8, 0.94),
+        ("#4 sibling lift", -1.0, -3.0, 1.0, 0.71), ("#5 isolation v1", 67.0 - 72.91, 63.0 - 72.91, 71.0 - 72.91, 70.77 - 72.91),
+        ("#6 pooled presence", 0.3, None, None, -3.66), ("#7 learned judge*", 1.8, -1.0, 4.5, 2.22), ("#8 own-output judge", 69.5 - 75.13, None, None, 63.19 - 75.13), ("#9 ENS .85 (deviation)", 0.3, None, None, 0.98)]
+fig, ax = plt.subplots(figsize=(7.8, 4.8))
+for i, (lab, med, lo, hi, out) in enumerate(rows[::-1]):
+    if lo is not None:
+        ax.plot([lo, hi], [i, i], color=BLUE, lw=6, alpha=0.35, solid_capstyle="round")
+    ax.plot([med], [i], marker="o", ms=8, color=BLUE)
+    ax.plot([out], [i], marker="D", ms=8, color=ORANGE)
+    ax.text(out, i + 0.28, f"{out:+.2f}", ha="center", fontsize=8.5, color=INK)
+ax.axvline(0, color=GRAY, lw=1)
+ax.set_yticks(range(len(rows))); ax.set_yticklabels([r[0] for r in rows[::-1]], fontsize=9)
+ax.set_xlabel("private score change vs the best entry at the time (points)")
+ax.set_xlim(-13, 5)
+ax.set_title("Last pre-submit forecast vs outcome")
+ax.plot([], [], marker="o", color=BLUE, ls="", label="forecast (median)"); ax.plot([], [], color=BLUE, lw=6, alpha=0.35, label="80% interval / range")
+ax.plot([], [], marker="D", color=ORANGE, ls="", label="outcome")
+ax.legend(frameon=False, fontsize=8, loc="upper left")
+save(fig, "h_forecast_vs_outcome.png")
+
+
+# (i) learned-judge pipeline (Felix's template): known recipes -> synthetic students -> own answers -> frozen judge -> held-out transfer
+steps = ["known teacher\nrecipes", "24 synthetic students\n(LoRA on Gemma-4-12B)", "one student's\nOWN outputs", "frozen judge\n(8 teacher probs)", "held-out transfer\n(synthetic → real dev)"]
+fig, ax = plt.subplots(figsize=(10.4, 2.5)); ax.axis("off"); ax.set_xlim(0, 10); ax.set_ylim(-0.2, 2)
+for i, t in enumerate(steps):
+    x = 0.1 + i * 2.0
+    ax.add_patch(matplotlib.patches.FancyBboxPatch((x, 0.55), 1.7, 0.9, boxstyle="round,pad=0.04", fc="#eaf2fc" if i != 3 else "#fde9e0", ec=BLUE if i != 3 else ORANGE, lw=1.2))
+    ax.text(x + 0.85, 1.0, t, ha="center", va="center", fontsize=8.5, color=INK)
+    if i < len(steps) - 1:
+        ax.annotate("", xy=(x + 2.0, 1.0), xytext=(x + 1.72, 1.0), arrowprops=dict(arrowstyle="->", color=INK2, lw=1.2))
+ax.text(0.1, 0.02, "AI-assisted visual. The own-output judge reads only the student's own text incl. reasoning traces (isolation-eligible, Henry 15:27).\nThe #7 hybrid instead adds likelihood features + a sibling profile (regular track).", fontsize=8, color=INK2)
+ax.set_title("Learned judge: learn the mapping where we know the answer, then transfer")
+save(fig, "i_judge_pipeline.png")
+
+# (j) identifiability curve from data/identifiability.csv (s3; char TF-IDF + linear SVM, 8-way, prompt-disjoint, 3 replicates)
+import csv, collections, math
+rows = list(csv.DictReader(open(pathlib.Path(__file__).with_name("data") / "identifiability.csv")))
+acc = collections.defaultdict(list)
+for r in rows:
+    acc[(r["category"], r["text_field"], int(r["train_prompts_per_teacher"]))].append(float(r["accuracy"]))
+cats = [("reasoning", BLUE), ("math", ORANGE), ("IF", "#1baf7a"), ("agentic", "#eda100")]
+fig, ax = plt.subplots(figsize=(7.6, 4.0))
+for c, col in cats:
+    for field, ls, mk in (("full", "-", "o"), ("response", "--", "s")):
+        xs = sorted({k[2] for k in acc if k[0] == c and k[1] == field})
+        ys = [100 * sum(acc[(c, field, x)]) / len(acc[(c, field, x)]) for x in xs]
+        ax.plot(xs, ys, ls=ls, color=col, lw=2, marker=mk, ms=4, label=f"{c} ({'reasoning+response' if field == 'full' else 'response only'})")
+ax.set_xscale("log", base=2); ax.set_xticks([2, 4, 8, 16, 32, 64, 96]); ax.set_xticklabels(["2", "4", "8", "16", "32", "64", "96"])
+ax.axhline(80, color=GRAY, lw=1, ls=":"); ax.text(2.1, 81.5, "80%", fontsize=8, color=INK2)
+ax.axhline(12.5, color=GRAY, lw=1, ls="--"); ax.text(2.1, 14, "chance 12.5%", fontsize=8, color=INK2)
+ax.set_ylim(0, 100); ax.set_xlabel("training answers per teacher (prompt-disjoint held-out test)"); ax.set_ylabel("8-way teacher accuracy (%)")
+ax.set_title("How much teacher text identifies the teacher")
+ax.legend(frameon=False, fontsize=7.2, ncol=2, loc="lower right")
+save(fig, "j_identifiability_curve.png")

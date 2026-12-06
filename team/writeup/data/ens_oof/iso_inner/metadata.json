@@ -1,0 +1,6 @@
+{
+  "rows": 1120,
+  "outer_replay_max_abs": 0,
+  "algorithm": "nested r8 rung/floor choice refitted inside every outer and inner training scope",
+  "sha256": "aa7f554bd7a625d15dd298d02eb2ac7b1fee1c010b26e8f67c43c5282edf1a31"
+}

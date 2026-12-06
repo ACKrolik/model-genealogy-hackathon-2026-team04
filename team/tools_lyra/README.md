@@ -21,6 +21,12 @@ $W python check_submission.py ../outputs/submission_<tag>_dry.json --dry        
 - Exits 1 on any ERROR, so `check_submission.py X && make_submission.py --official ...` works.
 - Tested: ATLAS's prior_official.json passes. A file with 7 kinds of deliberate errors fails with each one reported.
 
+### 16:58 fixes (ATLAS bugcheck #22/#28)
+- Raw values are validated BEFORE teacher-wide and per-capability keys are merged, so a later teacher-wide key can no longer hide an invalid value. Teachers given both ways get a WARN.
+- de732cc1 (the untouched Apertus control from official #3): re-predicting it is a WARN in the regular track.
+- `--isolation`: under ISOLATION_PREREG the controls are ordinary students, so the control-empty rule is skipped.
+- Re-run on every officials/*.json: all PASS. In the regular track, every file shows the de732cc1 warning, except the files that set de732cc1 → {}.
+
 ## make_figures.py: writeup figures -> outputs/figures/
 ```sh
 $W --with matplotlib,scipy python score_likelihood.py --table --csv ../outputs/lift_table.csv   # lift table for figs 2/4

@@ -1,0 +1,67 @@
+warning: `VIRTUAL_ENV=/home/team04/.cache/uv/builds-v0/.tmpQ0nrmM` does not match the project environment path `/home/team04/model-genealogy/.venv` and will be ignored; use `--active` to target the active environment instead
+/home/team04/model-genealogy/lineage/outputs/ensemble/ens_w0.85.json: 43 students | roster from genealogy.models: 43 ids, teachers ['large', 'beam', 'inkling', 'muse', 'ergo', 'maverick', 'large3', 'nemotron']
+starter DistillationPrediction(...) constructed OK (local validation only)
+
+student    nz  reasoning         math              IF                agentic         
+f1321ca9    0  -                 -                 -                 -               
+fc7a68f0   11  large:0.68        large:0.90        large:0.92        large:0.82      
+d3b3835d   11  large:0.96        large:0.95        large:0.96        large:0.98      
+1332faaf    0  -                 -                 -                 -               
+d0f25bd6   32  beam:0.27         beam:0.33         maverick:0.40     large:0.24      
+378bfb1c   32  beam:0.41         beam:0.66         inkling:0.42      inkling:0.30    
+5ea7dcfd   32  muse:0.26         beam:0.31         ergo:0.28         beam:0.33       
+397bf05a   32  large3:0.38       beam:0.28         ergo:0.20         large:0.35      
+fe289b95   32  beam:0.26         large:0.43        large:0.32        large:0.53      
+fcc75b6a   32  ergo:0.29         ergo:0.24         ergo:0.42         ergo:0.26       
+de732cc1    0  -                 -                 -                 -               
+9bce30de   28  muse:0.14         large:0.48        large:0.34        large:0.66      
+7bfc4833   28  beam:0.33         beam:0.49         large:0.35        large:0.78      
+62760775   28  beam:0.45         large:0.61        large:0.51        large:0.91      
+f4d6b90b   28  beam:0.48         large:0.60        large:0.51        large:0.89      
+13b7febb   26  large:0.59        large:0.86        large:0.84        large:0.83      
+7713b7e2   26  large:0.72        large:0.83        large:0.84        large:0.91      
+bf24beec   26  large:0.77        large:0.86        large:0.85        large:0.96      
+f1a05bbd   27  large:0.65        large:0.88        large:0.81        large:0.84      
+379dbc2a   28  large:0.81        large:0.82        large:0.84        large:0.98      
+7bb2dbb1   32  beam:0.23         beam:0.30         large:0.27        large:0.33      
+e1242b3c   32  ergo:0.34         ergo:0.31         ergo:0.49         ergo:0.27       
+db5bb7db   32  ergo:0.32         ergo:0.28         ergo:0.46         ergo:0.25       
+fa705e29   32  ergo:0.27         ergo:0.24         ergo:0.38         large:0.24      
+3ebcc2a7   32  beam:0.24         beam:0.31         maverick:0.36     large:0.38      
+5ca812ab   32  beam:0.23         beam:0.28         maverick:0.34     large:0.62      
+b38a459a   32  inkling:0.21      beam:0.45         inkling:0.22      large:0.25      
+c65c6abf   32  beam:0.23         beam:0.46         inkling:0.26      large:0.33      
+c6777ca8   32  beam:0.35         beam:0.57         inkling:0.64      inkling:0.56    
+5ba3ff6b   32  ergo:0.34         beam:0.40         ergo:0.48         ergo:0.31       
+c7d39256   32  ergo:0.33         beam:0.33         ergo:0.49         ergo:0.32       
+536a635e   32  ergo:0.31         beam:0.29         ergo:0.50         ergo:0.30       
+81ae97f2   32  ergo:0.30         beam:0.31         inkling:0.37      inkling:0.31    
+9c7723b2   32  ergo:0.29         beam:0.31         ergo:0.39         inkling:0.31    
+7d6c3686   32  ergo:0.30         beam:0.35         ergo:0.31         inkling:0.26    
+9870ba1a   32  beam:0.42         beam:0.61         inkling:0.42      inkling:0.34    
+a39835e0   32  beam:0.39         beam:0.66         inkling:0.57      inkling:0.38    
+038c3edb   32  beam:0.41         beam:0.65         inkling:0.54      inkling:0.49    
+9e85d3ec   32  beam:0.24         beam:0.41         maverick:0.32     large:0.18      
+d1372712   32  ergo:0.38         ergo:0.36         ergo:0.45         ergo:0.26       
+4664657d    3  -                 beam:0.90         ergo:0.90         large:0.90      
+9a2b75d6   32  beam:0.26         large:0.43        large:0.32        large:0.53      
+fb32c437   32  beam:0.26         large:0.43        large:0.32        large:0.53      
+
+DIFF vs outputs/official/cand_synth_quick_clean_o4.json
+  397bf05a: math: maverick->beam; IF: maverick->ergo
+  5ea7dcfd: math: muse->beam
+  7bb2dbb1: reasoning: inkling->beam; agentic: beam->large
+  7bfc4833: math: large->beam
+  7d6c3686: math: ergo->beam; IF: beam->ergo
+  81ae97f2: math: ergo->beam; agentic: ergo->inkling
+  9a2b75d6: reasoning: large->beam
+  9c7723b2: IF: inkling->ergo; agentic: ergo->inkling
+  c65c6abf: reasoning: inkling->beam
+  d0f25bd6: reasoning: muse->beam; agentic: muse->large
+  fa705e29: agentic: ergo->large
+  fb32c437: reasoning: large->beam
+  fe289b95: reasoning: large->beam
+  top-teacher changes: 19; largest |dp|: 0.14 (379dbc2a.reasoning.large 0.96->0.81)
+WARN  de732cc1: no nonzero cells (scores as all-zero)
+
+PASS: 0 errors, 1 warnings

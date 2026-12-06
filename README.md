@@ -1,3 +1,69 @@
+# Team 04: Model Genealogy Hackathon 2026
+
+**Write-up:** [WRITEUP.md](WRITEUP.md) · **Manifest:** [MANIFEST.md](MANIFEST.md) · **Official results:** [results.md](results.md) · **Pre-registration:** [PREREG.md](PREREG.md), [ISOLATION_PREREG.md](ISOLATION_PREREG.md) (evidence: [prereg-evidence.txt](prereg-evidence.txt)) · License: MIT (starter files keep their original terms).
+
+## How to reproduce
+
+### What you can and cannot replay
+- **You can replay:**
+  - the environment;
+  - every script;
+  - validating each official prediction file (`team/officials/*.json`, sha256 in results.md);
+  - regenerating every WRITEUP figure.
+- **You cannot replay:**
+  - **Private scores.** These come from the organizers' server, and each official used a team slot.
+  - **Node-only data.** Teacher outputs from OpenRouter, student generations and log-prob tables total ~100 GB. They are not committed, because of dataset licenses (Hermes/GSM8K/IFEval/ARC prompts) and size.
+  - **Student weights** (organizer Hugging Face repos, pinned in `src/genealogy/models.py`).
+  - Regenerating teacher text needs `OPENROUTER_API_KEY`, and is not bit-identical (OpenRouter routes temp 0 across providers).
+
+### Environment
+```sh
+uv sync --locked --python 3.11                  # starter lockfile; extra packages per step via --with (lock never changed)
+uv run --locked python -m unittest discover -s tests
+```
+Secrets (`TEAM_API_KEY`, `OPENROUTER_API_KEY`) live in `~/.genealogy.env` on the node and are never committed.
+
+### Run order (team node, 8x H100; `W="uv run --locked --with pyyaml,pandas,pyarrow,scikit-learn,scipy,requests,tqdm,datasets"`)
+| step | command (from `lineage/src`) | output | approx. cost |
+|---|---|---|---|
+| 1 roster + pinned revisions | `$W python sync_starter.py` | `../config.yaml` | seconds |
+| 2 probe prompts | `$W python probes.py && $W python probes_bench.py` | `../data/probes*.jsonl` (git-ignored) | seconds |
+| 3 teacher outputs (OpenRouter, temp 0) | `$W python gen_teachers.py && $W python gen_teachers_bench.py` | `../data/teacher_outputs*/` (git-ignored) | <$ total> |
+| 4 teacher-text likelihood under each student | `$W python score_likelihood.py --reasoning always --max-tokens 1024 --all` | `../outputs/logprobs_always.parquet` | <GPU-h> |
+| 5 student generations | `$W --with vllm python ../../team/scout/gen_think.py <student> --prompts-from <teacher jsonl…>` | `../outputs/gen_think/` | ~7.5 min/model/GPU |
+| 6 officials | see the table below | `team/officials/*.json` | |
+| 7 validate (before every official) | `$W python ../tools/check_submission.py <file.json>` | PASS/FAIL | seconds |
+| 8 figures | `cd team/writeup && uv run --locked --with matplotlib,numpy,pandas python make_writeup_figs.py` | `team/writeup/figs/*.png` | seconds |
+
+### Officials #1-#9 (exact commands and reconstructions: [team/officials/COMMANDS.md](team/officials/COMMANDS.md))
+**Best: #9, private 76.11** (leaderboard). **In-isolation award entry: #5, private 70.77.** Full table with scores: [results.md](results.md).
+
+| # | file (team/officials/) | produced by |
+|---|---|---|
+| 1 | family_prior.json | `team/baseline/make_prior_submission.py` (original flags not recovered) |
+| 2 | family_prior_twin4664_only.json | #1 + one-student recipe copy; byte-exact replay `python reproduce_node_edits.py` |
+| 3 | twin4664_ctrl_de73.json | #2 + de732cc1 → {}; byte-exact replay `reproduce_node_edits.py` |
+| 4 | o4_liftcc_reffree.json | sibling-contrast lift (`team/nova_src/make_submission.py`; original flags not recovered) |
+| 5 | candidate_isolation_v1_rawz.json | isolation v1; byte-exact replay `reproduce_node_edits.py` |
+| 6 | cand_h1_presence_twinprotect.json | #4 + pooled presence + exact-twin rule; byte-exact replay `reproduce_node_edits.py` |
+| 7 | cand_synth_quick_clean_o4.json | synthetic learned judge, `team/synth/outputs/synth/build_candidate_clean.py --tag quick` ([REPRODUCE_07](team/officials/REPRODUCE_07.md)) |
+| 8 | cand_judge_gemma_raw.json | own-answer judge, `python reproduce_08.py` ([REPRODUCE_08](team/officials/REPRODUCE_08.md)) |
+| 9 | cand_ens_w085.json | 0.85·#7 + 0.15·isolation v3, `team/node_ops/ensemble.py` ([REPRODUCE_09](team/officials/REPRODUCE_09.md)) |
+
+Method folders (each README has its command): `team/fingerprint/` (shared-mistake + format, isolation), `team/isolation/`, `team/scout/`, `team/tfidf/`, `team/gda/`, `team/cohort/`, `team/mixture/`, `team/winrate/`, `team/selfref/`, `team/layernorms/`.
+
+### 5-minute clean-clone check
+```sh
+git clone <repo> /tmp/t04 && cd /tmp/t04
+uv sync --locked --python 3.11 && uv run --locked python -m unittest discover -s tests
+uv run --locked ruff check . && uv run --locked ty check --error-on-warning
+for f in team/officials/*.json; do case $f in *.result.json) continue;; esac
+  uv run --locked --with pyyaml python lineage/tools/check_submission.py $f --config lineage/config.yaml | tail -1; done
+cd team/writeup && uv run --locked --with matplotlib,numpy,pandas python make_writeup_figs.py
+```
+
+---
+
 # Model genealogy starter
 
 Workspace for the Constellation Model Genealogy Hackathon. Use

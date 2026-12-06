@@ -1,0 +1,107 @@
+{
+ "split": "held-out dev LOO all7, twins grouped; weight selected on strict inner component refits; known controls identical to A",
+ "objective": "teacher max-over-capabilities Brier",
+ "grid": [
+  0.5,
+  0.7,
+  0.85
+ ],
+ "choices": [
+  {
+   "outer_group": "public-twins",
+   "held_out": [
+    "5ea7dcfd",
+    "397bf05a"
+   ],
+   "weight": 0.85,
+   "inner_teacher_max_brier": {
+    "0.5": 0.1511973473530298,
+    "0.7": 0.1434672096135495,
+    "0.85": 0.13922715410330713
+   }
+  },
+  {
+   "outer_group": "1332faaf",
+   "held_out": [
+    "1332faaf"
+   ],
+   "weight": 0.85,
+   "inner_teacher_max_brier": {
+    "0.5": 0.1815909252340574,
+    "0.7": 0.1764322745119732,
+    "0.85": 0.17268066679566582
+   }
+  },
+  {
+   "outer_group": "378bfb1c",
+   "held_out": [
+    "378bfb1c"
+   ],
+   "weight": 0.85,
+   "inner_teacher_max_brier": {
+    "0.5": 0.18795458178314384,
+    "0.7": 0.17923936470618637,
+    "0.85": 0.17467767518091137
+   }
+  },
+  {
+   "outer_group": "d0f25bd6",
+   "held_out": [
+    "d0f25bd6"
+   ],
+   "weight": 0.85,
+   "inner_teacher_max_brier": {
+    "0.5": 0.148443192904927,
+    "0.7": 0.14655060386604768,
+    "0.85": 0.1458316898521782
+   }
+  },
+  {
+   "outer_group": "f1321ca9",
+   "held_out": [
+    "f1321ca9"
+   ],
+   "weight": 0.85,
+   "inner_teacher_max_brier": {
+    "0.5": 0.18472486339036764,
+    "0.7": 0.182588150580541,
+    "0.85": 0.182124998724402
+   }
+  },
+  {
+   "outer_group": "fe289b95",
+   "held_out": [
+    "fe289b95"
+   ],
+   "weight": 0.85,
+   "inner_teacher_max_brier": {
+    "0.5": 0.15591870492108215,
+    "0.7": 0.15480367200765802,
+    "0.85": 0.15467583942130333
+   }
+  }
+ ],
+ "score": 69.9830203762024,
+ "student_scores": {
+  "henryac/f1321ca9de0140ae86ae18a27c821e39": 100.0,
+  "henryac/1332faafd21c4f19a6ed208fd74dd9dd": 100.0,
+  "henryac/d0f25bd646a345d3823c4b1b238c7103": 49.37751060499896,
+  "henryac/378bfb1c096146f58c5224584dffc505": 66.60825684585805,
+  "henryac/5ea7dcfd35dc4b9d82f3d8a801486928": 61.47576250527054,
+  "henryac/397bf05a05d141c2a3460640ebe2f226": 61.85470165165017,
+  "henryac/fe289b95ac2a4133860f62031ced63dd": 69.82236563203071
+ },
+ "deployment_weight": 0.7,
+ "fullfit_oof_objective": {
+  "0.5": 0.15634103622483636,
+  "0.7": 0.15506667333481092,
+  "0.85": 0.15533291305583535
+ },
+ "baseline": 69.5365,
+ "passes_half_point": false,
+ "input_sha256": {
+  "/home/team04/model-genealogy/lineage/outputs/ensemble/synth7_inner/a_inner_oof.csv": "079f3122a887a3089ac1bb8db719950b6a6576aa0ebdb63748bde3ed7470edf6",
+  "/home/team04/model-genealogy/lineage/outputs/ensemble/iso_inner/b_inner_oof.csv": "aa7f554bd7a625d15dd298d02eb2ac7b1fee1c010b26e8f67c43c5282edf1a31",
+  "/home/team04/model-genealogy/lineage/outputs/anna_runs/r8/predictions.npz": "fb8a702105819a3fea911eb5d46ba99bac7b459325a36b8f2b637a76fbb28476"
+ }
+}

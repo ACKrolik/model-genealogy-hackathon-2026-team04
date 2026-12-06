@@ -38,7 +38,17 @@ uv run --locked --with pyyaml,pandas,pyarrow,scikit-learn python shared_mistake.
 - **capa:** CAPA-style chance-adjusted agreement.
 - **perm_p:** permutation null on `minor`: teacher labels are shuffled within each item.
 - Lettered ARC options are supported. Math answers come from the tail (inline-reasoning students). Multiple samples are averaged.
+- **Correction (16:40, ATLAS bugcheck):** with centring by p[ot], `minor` STILL favoured the most accurate teacher, because inaccurate teachers got the most negative credit. It is now uncentered (agree·w on minority items only), which gave a clean null in the bugcheck. Treat earlier claims that minor_z removes the accuracy confound as retracted. Not used in any official.
 - **Why `minor`:** the null test showed a confound in plain agreement. A student that is simply accurate agrees most with the most accurate teachers: on math, 100% of null students got a "significant" best teacher. Counting only non-consensus answers removes it.
 - **Synthetic:**
   - null: 0-3% of cells at p<0.05, AUC 0.47-0.48;
   - copy rate 0.3: AUC 0.987, top-1 39/48 vs always-large 3/48, best teacher significant for 75-100% of students.
+
+## 15:50 fixes (ATLAS/ops requests)
+- **Item key = normalised prompt text**, not the probe id. The same prompt under two ids/dirs is deduped, with the first teacher dir winning; ids that map to different prompt texts are warned about and only matched via a student `prompt` field.
+- **Student id** comes from the 8-hex token in the FILENAME (the model field may be a snapshot path).
+- **Format CV** is grouped by prompt text.
+- **Inline students:** when the answer is more than 3× the teacher median length and has no separate reasoning, the format features use only the tail after the last "Final Answer"/"Answer:"/"## " marker, else the last 3×median chars.
+- **Rate-only comparator (h12):** `rate_null` = minor credit with the student's own outcomes shuffled across items within a capability, keeping its rate. `minor_adj = minor − rate_null`, and `minor_adj_z` is its z.
+  - Synthetic null: AUC 0.56; signal 0.886.
+- **Residual caveat:** on the null, math still flags the most ACCURATE teacher for some students. This happens when the correct answer is a minority answer among teachers. The clean fix is to restrict credit to answers that are WRONG against the dataset's gold label (GSM8K/ARC/MATH gold answers are public dataset labels, not student information). Not implemented: teacher rows don't carry gold yet.

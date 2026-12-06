@@ -7,4 +7,4 @@
 7. **The dashboard contains no scoring formula**, so official scoring remains unresolved.
 8. Diagnostic LOO Brier: pooled **0.07099**, architecture **0.06564**.
 9. Wrote [ANALYSIS.md](/Users/felkru/Documents/programming/model-genealogy-hackathon/baseline/ANALYSIS.md), generator, local evaluator, tests, evaluation JSON, alternative submissions, and cached data.
-10. Five tests pass under Python 3.11.18. Nothing submitted. Commit/push blocked by sandbox permissions; [results posted](https://todos.felkru.com/#genealogy-prior).
+10. Five tests pass under Python 3.11.18. Nothing submitted. Commit/push blocked by sandbox permissions; [results posted](<FELIX_TODOS_URL>).

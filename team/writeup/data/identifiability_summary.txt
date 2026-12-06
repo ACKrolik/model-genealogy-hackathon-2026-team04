@@ -1,0 +1,5 @@
+Reasoning: full-text accuracy reaches 80% with 16 answers/teacher and 90% with 32; 95.6% at 96. Most persistent confusions: beam/large and large3/nemotron (7 errors each).
+Math: reaches 80% with 16 answers/teacher; 88.5% at 96, below 90%. Most persistent confusions: beam/large (27) and large/nemotron (21).
+Instruction following: reaches 80% with 16 answers/teacher; 89.3% at 96, below 90%. Most persistent confusions: large3/maverick (35) and beam/inkling (10).
+Agentic/tool use: reaches 80% with 64 answers/teacher and 90% with 96; 90.4% at 96. Most persistent confusions: large3/maverick (23) and beam/large (10).
+Method: character TF-IDF + linear SVM, full reasoning and response text, three prompt-disjoint held-out splits of the existing reason-on corpus; teacher-text identification only, not evidence of student-teacher transfer. Response-only accuracy at 96 is 49.3%/76.0%/39.9%/54.4% in the order above.

@@ -1,0 +1,49 @@
+{
+  "validation": "all 224 single-outer #7 probabilities equal archived reference",
+  "scope": "all seven real dev, both twins grouped; no lockbox or metric calls",
+  "rows": 1120,
+  "weights": {
+    "1332faaf": {
+      "378bfb1c": 1.0,
+      "d0f25bd6": 0.8,
+      "f1321ca9": 0.8,
+      "fe289b95": 0.8,
+      "public-twins": 0.8
+    },
+    "378bfb1c": {
+      "1332faaf": 1.0,
+      "d0f25bd6": 0.6,
+      "f1321ca9": 0.6,
+      "fe289b95": 0.8,
+      "public-twins": 0.8
+    },
+    "d0f25bd6": {
+      "1332faaf": 0.8,
+      "378bfb1c": 0.6,
+      "f1321ca9": 1.0,
+      "fe289b95": 1.0,
+      "public-twins": 0.6
+    },
+    "f1321ca9": {
+      "1332faaf": 0.8,
+      "378bfb1c": 0.6,
+      "d0f25bd6": 1.0,
+      "fe289b95": 0.8,
+      "public-twins": 0.8
+    },
+    "fe289b95": {
+      "1332faaf": 0.8,
+      "378bfb1c": 0.8,
+      "d0f25bd6": 1.0,
+      "f1321ca9": 0.8,
+      "public-twins": 0.8
+    },
+    "public-twins": {
+      "1332faaf": 0.8,
+      "378bfb1c": 0.8,
+      "d0f25bd6": 0.6,
+      "f1321ca9": 0.8,
+      "fe289b95": 0.8
+    }
+  }
+}

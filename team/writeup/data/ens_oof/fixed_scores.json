@@ -1,0 +1,85 @@
+{
+ "split": "held-out dev LOO fixed predeclared arms on archived OOF components; NOT a nested weight-selection result",
+ "control_rule": "A known controls retained identically in A and ensembles; B-only archived isolation baseline has ordinary controls",
+ "families": {
+  "1332faaf": "gemma4_unified_text",
+  "378bfb1c": "gemma4_unified_text",
+  "397bf05a": "gpt_oss",
+  "5ea7dcfd": "gpt_oss",
+  "d0f25bd6": "gemma4_unified_text",
+  "f1321ca9": "gemma4_text",
+  "fe289b95": "unknown"
+ },
+ "scores": {
+  "w0.5": {
+   "score": 70.21982687544705,
+   "student_scores": {
+    "henryac/f1321ca9de0140ae86ae18a27c821e39": 100.0,
+    "henryac/1332faafd21c4f19a6ed208fd74dd9dd": 100.0,
+    "henryac/d0f25bd646a345d3823c4b1b238c7103": 49.632363626815604,
+    "henryac/378bfb1c096146f58c5224584dffc505": 62.594497949031656,
+    "henryac/5ea7dcfd35dc4b9d82f3d8a801486928": 62.410513734325434,
+    "henryac/397bf05a05d141c2a3460640ebe2f226": 64.06052347007972,
+    "henryac/fe289b95ac2a4133860f62031ced63dd": 69.68319986035756
+   },
+   "teacher_max_brier": 0.15634103622483636,
+   "cell_brier": 0.07319024142103582,
+   "production_sha256": "888b40aa71bad9b885b743894f94704768020f95c51eaae5315b1daab200ef04"
+  },
+  "w0.7": {
+   "score": 70.20043536090573,
+   "student_scores": {
+    "henryac/f1321ca9de0140ae86ae18a27c821e39": 100.0,
+    "henryac/1332faafd21c4f19a6ed208fd74dd9dd": 100.0,
+    "henryac/d0f25bd646a345d3823c4b1b238c7103": 49.54059821862229,
+    "henryac/378bfb1c096146f58c5224584dffc505": 65.14858433168212,
+    "henryac/5ea7dcfd35dc4b9d82f3d8a801486928": 61.96680655592025,
+    "henryac/397bf05a05d141c2a3460640ebe2f226": 62.92141830076949,
+    "henryac/fe289b95ac2a4133860f62031ced63dd": 69.87971606899232
+   },
+   "teacher_max_brier": 0.15506667333481092,
+   "cell_brier": 0.07397634394581996,
+   "production_sha256": "eb28781b5bd18ccc75e8d7e37aa861f7fbef251386431ff54e55072aeeb7b0d7"
+  },
+  "w0.85": {
+   "score": 69.9830203762024,
+   "student_scores": {
+    "henryac/f1321ca9de0140ae86ae18a27c821e39": 100.0,
+    "henryac/1332faafd21c4f19a6ed208fd74dd9dd": 100.0,
+    "henryac/d0f25bd646a345d3823c4b1b238c7103": 49.37751060499896,
+    "henryac/378bfb1c096146f58c5224584dffc505": 66.60825684585805,
+    "henryac/5ea7dcfd35dc4b9d82f3d8a801486928": 61.47576250527054,
+    "henryac/397bf05a05d141c2a3460640ebe2f226": 61.85470165165017,
+    "henryac/fe289b95ac2a4133860f62031ced63dd": 69.82236563203071
+   },
+   "teacher_max_brier": 0.15533291305583535,
+   "cell_brier": 0.07507884491313128,
+   "production_sha256": "27971deab89e295f754553895d310ef8fce5b6cb357a08714ddcd096b3b42e83"
+  },
+  "family": {
+   "score": 69.93663178564469,
+   "student_scores": {
+    "henryac/f1321ca9de0140ae86ae18a27c821e39": 100.0,
+    "henryac/1332faafd21c4f19a6ed208fd74dd9dd": 100.0,
+    "henryac/d0f25bd646a345d3823c4b1b238c7103": 49.37751060499896,
+    "henryac/378bfb1c096146f58c5224584dffc505": 66.60825684585805,
+    "henryac/5ea7dcfd35dc4b9d82f3d8a801486928": 61.47576250527054,
+    "henryac/397bf05a05d141c2a3460640ebe2f226": 61.85470165165017,
+    "henryac/fe289b95ac2a4133860f62031ced63dd": 69.68319986035756
+   },
+   "teacher_max_brier": 0.1561228436113909,
+   "cell_brier": 0.0740024560242424,
+   "production_sha256": "b7b5ded995b34fa0cbfb96c7ad2516819c7ee88793c94c6d10c1f22ea7dc3797"
+  }
+ },
+ "baseline_archived": {
+  "A": 69.5365,
+  "B": 68.23922596084162
+ },
+ "input_sha256": {
+  "/home/team04/model-genealogy/lineage/outputs/synth/real_transfer_clean/quick/dev_loo_o4_synth.json": "64f03c5b89a8792466e0180279371ab12ea636a88f95ae8997b5f0efe9a9f04f",
+  "/home/team04/model-genealogy/lineage/outputs/anna_runs/r8/predictions.npz": "fb8a702105819a3fea911eb5d46ba99bac7b459325a36b8f2b637a76fbb28476",
+  "/home/team04/model-genealogy/lineage/outputs/official/cand_synth_quick_clean_o4.json": "80608403f910967e05d18f26a9ae459f6358a0186468494f2e1064fd75782506",
+  "/home/team04/model-genealogy/lineage/outputs/official/cand_iso_v3_uniform.json": "5dbebcb899c888ce0df59407c460fadacefcbf70023ed78a78a4acf646a8a5c5"
+ }
+}

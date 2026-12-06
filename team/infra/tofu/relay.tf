@@ -1,6 +1,6 @@
 # mgh-relay: message relay between hackathon teammates (mgh CLI) and the agent
 # (mgh-admin). Code in ../../relay. Deploy: gcloud builds submit --tag
-# us-central1-docker.pkg.dev/cs-project-tvcmny79/apps/mgh-relay:<git-sha> relay/,
+# us-central1-docker.pkg.dev/<GCP_PROJECT>/apps/mgh-relay:<git-sha> relay/,
 # set relay_image in relay.auto.tfvars, then plan/apply with -target on these
 # resources (the Azure resource group in main.tf is not applied).
 
@@ -27,7 +27,7 @@ resource "google_service_account" "mgh_relay" {
 }
 
 resource "google_storage_bucket" "mgh_relay" {
-  name                        = "cs-project-tvcmny79-mgh-relay"
+  name                        = "<GCP_PROJECT>-mgh-relay"
   location                    = "US-CENTRAL1"
   uniform_bucket_level_access = true
   public_access_prevention    = "enforced"
@@ -78,7 +78,7 @@ resource "google_cloud_run_v2_service" "mgh_relay" {
       }
       env {
         name  = "PUBLIC_URL"
-        value = "https://mgh-relay-818798931257.us-central1.run.app"
+        value = "<MGH_RELAYURL>"
       }
       resources {
         cpu_idle = true

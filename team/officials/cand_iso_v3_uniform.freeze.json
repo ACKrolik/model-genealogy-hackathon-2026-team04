@@ -1,0 +1,52 @@
+{
+ "file": "/home/team04/model-genealogy/lineage/outputs/official/cand_iso_v3_uniform.json",
+ "sha256": "5dbebcb899c888ce0df59407c460fadacefcbf70023ed78a78a4acf646a8a5c5",
+ "method": "V3_+tfidf",
+ "floor": 0.0,
+ "rung_fallback": false,
+ "missing": [
+  "fe289b95",
+  "9a2b75d6",
+  "fb32c437"
+ ],
+ "controls": [
+  "1332faaf",
+  "f1321ca9"
+ ],
+ "split_evidence": "held-out (dev LOO), all7/twins grouped, nested floors/rungs, controls ordinary; weights-only exact fold prior",
+ "nested_score": 68.23922596084162,
+ "fixed_score": 68.2745046077584,
+ "baseline": 64.62190004995529,
+ "columns": [
+  "z_cap",
+  "z_all",
+  "ref_iso:refgap",
+  "ref_iso:refgap_all",
+  "ref_iso:refgap_z",
+  "ref_iso:refgap_z_all",
+  "minkpp:min_k_pp_z",
+  "minkpp:min_k_pp_z_all",
+  "tfidf:tfidf_p",
+  "tfidf:tfidf_p_all",
+  "tfidf:tfidf_c",
+  "tfidf:tfidf_c_all",
+  "tfidf:tfidf_z",
+  "tfidf:tfidf_z_all",
+  "tfidf:n_gen",
+  "tfidf:n_gen_all",
+  "tfidf:isolation",
+  "tfidf:isolation_all"
+ ],
+ "input_sha256": {
+  "/home/team04/model-genealogy/lineage/outputs/anna_runs/r9_uniform43/inputs/fingerprint_greedy_iso.csv": "f0de1b75c6b412c5cd7ec4f7979f6af0954689d4e1d12a0e488876d2fc79bb19",
+  "/home/team04/model-genealogy/lineage/outputs/anna_runs/r9_uniform43/inputs/isolation_features.csv": "65ad7db3ce01157c65af7687249fab20de93b82d4b8c574629aa3373e0256cff",
+  "/home/team04/model-genealogy/lineage/outputs/anna_runs/r9_uniform43/inputs/minkpp_iso_all43.csv": "a38cb97a621c701448f94fb5a36de49a2a2c7a676c92c38457487d5cbc96fdc6",
+  "/home/team04/model-genealogy/lineage/outputs/anna_runs/r9_uniform43/inputs/ref_iso.csv": "2da929f56f73e5e827a2258b8273c1c141573489ab6c2374b4601a2a37ea5236",
+  "/home/team04/model-genealogy/lineage/outputs/anna_runs/r9_uniform43/inputs/selfref_k128_iso.csv": "62032b2a5231dd3c2b2213a5c125f98c6ef5d7368c38425862beffdf55daceaa",
+  "/home/team04/model-genealogy/lineage/outputs/anna_runs/r9_uniform43/inputs/shared_mistake_iso.csv": "d83591fe55872f10cc18885fd001075097ba109e5c3c6d2062fa0b4641c77564",
+  "/home/team04/model-genealogy/lineage/outputs/anna_runs/r9_uniform43/inputs/synth_judge_iso.csv": "1bb0d554de8a533b5f6673cef6dbd2b8aa42cd5955b60fa6482a390f5fe4edf3",
+  "/home/team04/model-genealogy/lineage/outputs/anna_runs/r9_uniform43/inputs/tfidf_iso.csv": "e265ca4b6edafb49adfe27b09155d46072b4ca997672cb202e4ca3a68b53b461"
+ },
+ "inference_only_hidden": true,
+ "dev_fullfit_parity": true
+}

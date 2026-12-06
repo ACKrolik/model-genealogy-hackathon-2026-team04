@@ -1,0 +1,14 @@
+{
+  "added_near_overlap": 0,
+  "added_rows": 160,
+  "added_source_group_overlap": 0,
+  "full_sha256": "00e96d9646273b4bfc6023e98a34f0b1115ee2f9d344847d6496f8b521dfcec0",
+  "legacy_rows": 40,
+  "legacy_sha256": "d76f6f8f42660d0c69e16121730ad9582403fb45a36e62c8861de0409135ee37",
+  "near_rule": "6-word shingles, Jaccard >= .8 or containment >= .9 with >=20 shared shingles",
+  "new160_sha256": "3079b3e205f2ee0ed70be20b776becb189aa7771f5c43e7f90693f46b8363bf7",
+  "status": "READY",
+  "training_pool_exact_overlap": 0,
+  "training_pool_sha256": "0ec25f0fb42e506037696c0ae933d8aad27e9f040aa357063d5b9d202df2c8eb",
+  "version": "common-probes-v2-2026-12-05"
+}
