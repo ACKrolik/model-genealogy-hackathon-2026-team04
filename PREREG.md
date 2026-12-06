@@ -168,7 +168,7 @@ Approved by Anna 15:32 PT (via MIRA). The rule is fixed now and applied unchange
 ### Addendum 4 outcome (ATLAS, 16:29 PT): partial-twin rule DROPPED by its own pre-declared condition
 The base-tensor check (ops, r9_production/twin_norm_controls.json, label-free, no scores) found that the overlap level is NOT specific to the flagged pairs. Near-identical norm counts (pair; vs base 31B, each member): d3b3835d:379dbc2a 294/832 (169, 169 base-shared); 7713b7e2:bf24beec 292/832 (198, 197); 9c7723b2:7d6c3686 237/666. A RANDOM 31B private pair, 13b7febb:7713b7e2, also reached 291/832, close to the flagged 292. Two caveats: (1) the counts are norm-level near-identity (|delta fro2| <= 1e-12 relative), not tensor-byte identity; (2) base-shared tensors account for 169/294 and 197/292. Under the Addendum 4 condition ("dropped if the same overlap level is shared by 31B students in general"), the rule is DROPPED. No d3b3835d labels were read for it, and it will not be submitted.
 
-### Addendum 5: forecast-combination ladder (leaderboard only), declared 16:36 PT BEFORE any ensemble result (ATLAS for MIRA; Anna 16:31)
+### Addendum 5 (ATLAS version, committed 16:32:00 PT): forecast-combination ladder (leaderboard only), BEFORE any ensemble result (ATLAS for MIRA; Anna 16:31)
 Rationale: #7 (synthetic-trained judge + #4, private 75.13) and isolation v3 (own likelihood + Qwen + Min-K%++ + TF-IDF) use largely different evidence. Under a proper scoring rule, averaging two calibrated forecasters with partly independent errors should beat either one. No new method or GPU work is involved.
 - ENS_w = w * #7 + (1 - w) * iso_v3 per (student, capability, teacher) cell, over the union of cells, with #7's exact overrides kept (exact-twin 4664657d, controls, lockbox rows as in #7). Fixed grid w in {0.50, 0.70, 0.85}.
 - ENS_fam: w = 0.85 for families where #7 used the judge (Gemma-12B, gpt-oss), and w = 0.50 where #7 kept #4 (Gemma-31B, Apertus, Llama-70B).
@@ -197,3 +197,9 @@ Approved by Anna 16:31 PT (via MIRA). Uses only existing predictions; no new met
 - **Forecasts:** MIRA logs each one before submission.
 - **Track:** leaderboard only (A uses sibling contrast). NOT isolation-eligible, even though B alone is.
 
+### Addendum 5 reconciliation (ATLAS, 16:33 PT, still before any ensemble file is built or scored)
+ATLAS and LYRA wrote the two Addendum 5 texts above at the same time. They agree on the candidates: w in {0.50, 0.70, 0.85}, plus the per-family variant (0.85 for Gemma-12B and gpt-oss, 0.50 for Gemma-31B, Apertus and Llama), with #7's overrides re-applied. Where the two differ, the STRICTER rule applies:
+- Selection is by nested dev on the 7 public students (twins grouped, lockbox excluded), plus synthetic students only where both inputs exist (iso v3 has no synthetic features, so this is disclosed as not run).
+- BAR: the nested dev score must exceed #7's matched OOF analogue (69.54) by at least +0.5.
+- One lockbox look, reported only.
+- The iso v3 file sha is filled in when it is built: either the uniform rebuild or 617dd0a2 if the rebuild fails.
