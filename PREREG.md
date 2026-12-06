@@ -203,3 +203,14 @@ ATLAS and LYRA wrote the two Addendum 5 texts above at the same time. They agree
 - BAR: the nested dev score must exceed #7's matched OOF analogue (69.54) by at least +0.5.
 - One lockbox look, reported only.
 - The iso v3 file sha is filled in when it is built: either the uniform rebuild or 617dd0a2 if the rebuild fails.
+
+### Deviation log (ATLAS, written ~16:39 PT): officials not pre-registered in this file
+The policy above (Addendum 1) says each official makes one pre-declared, method-level change. Officials #6 (15:17, pooled presence h1, sha 67830a35), #7 (15:47, clean synthetic-trained judge hybrid, SHA 80608403) and #8 (16:17, trace-inclusive own-output judge, SHA 23cd35c3) were NOT pre-registered in PREREG.md or ISOLATION_PREREG.md.
+
+They were submitted by Felix's coordinator under Anna's standing permission (confirmed 15:19). That permission required 4 gate lines posted on the team relay before each submission: (1) the change vs the incumbent, (2) dev LOO plus the synthetic known-teacher result, (3) audit and validator, (4) one lockbox look. It also required a logged MIRA forecast.
+
+- #6: its gate lines were not all posted before submission.
+- #7: audit CONFIRMED and synthetic gate PASS before submission; lockbox look neutral (97.87 = #4); last pre-submit forecast +1.8 [-1.0, +4.5].
+- #8: audit of the raw file still pending at submission; lockbox look negative (59.96 vs 73.86, n=2), disclosed; forecast 69.5 [64, 73.5].
+
+Results (private): #6 69.25, #7 75.13, #8 63.19. All three are reported as experiments in the writeup. The gate records live in the relay log and MIRA's forecast ledger.
