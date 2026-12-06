@@ -167,4 +167,4 @@ uv run --locked ty check --error-on-warning
 uv run --locked python -m unittest discover -s tests
 ```
 
-**Not included (node-only, not committed before the freeze):** Felix's #8 judge scripts (`lineage/outputs/j2/tiny_judge.py`, `freeze_gemma_judge.py`, `outputs/j2/tiny/gemma_raw_trace.protocol.json`) and `hyp/h11/synth_probe.py` (imported by `team/synth/outputs/synth/run_students.py`). `REPRODUCE_08.md` documents #8's byte-exact replay from the frozen JSON. Small synthetic data used by #7's offline replay (`outputs/synth/labels.json`, `real_transfer_clean/quick/*`) also stayed on the node.
+**Added after the freeze (18:22 PT, code only):** Felix's #8 judge scripts, now at `team/synth/outputs/j2/tiny_judge.py` and `team/synth/outputs/j2/freeze_gemma_judge.py`, and `team/synth/hyp/h11/synth_probe.py` (imported by `team/synth/outputs/synth/run_students.py`). **Still node-only:** `outputs/j2/tiny/gemma_raw_trace.protocol.json`; `REPRODUCE_08.md` documents #8's byte-exact replay from the frozen JSON. Small synthetic data used by #7's offline replay (`outputs/synth/labels.json`, `real_transfer_clean/quick/*`) also stayed on the node.
