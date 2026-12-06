@@ -1,0 +1,12 @@
+{
+  "as_of_utc": "2026-12-06T01:14:48Z",
+  "account": "team shared OpenRouter key",
+  "all_time_usage_usd": 355.828891849,
+  "key_limit_usd": 500,
+  "remaining_key_limit_usd": 144.171108151,
+  "source": "GET https://openrouter.ai/api/v1/key",
+  "include_byok_in_limit": false,
+  "gpu_allocation_observed_window": "14:28\u201317:15 PT",
+  "estimated_observed_allocated_h100_card_hours": 22.2666666667,
+  "gpu_hours_note": "Assumes all 8 allocated continuously during observed window; not full-day total or utilization."
+}

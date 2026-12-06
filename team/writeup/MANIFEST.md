@@ -1,17 +1,17 @@
 # Submission manifest (Participant Agreement MGH-2026-11-30-v3, section 6). FACT-FILL for Anna
-Based on LYRA's MANIFEST_draft.md (12:14), updated 15:20 PT by ORION. `<TODO>` = unknown or unconfirmed.
+Based on LYRA's MANIFEST_draft.md (12:14), updated 17:10 PT by ORION. `<TODO>` = unknown or unconfirmed.
 
 ## Team roster
 | Name | Preferred credit name | GitHub | Role / contribution |
 |---|---|---|---|
-| Anna Krolik | `<confirm>` | ACKrolik | orchestration, approved officials #1-#5, writeup/manifest |
-| Felix Krueckel | `<confirm>` | felkru | node and infrastructure, running jobs, relay/board, evaluation policy (lockbox) |
-| Akshat Tandon | `<confirm>` | Akshat125 | tooling, repository, vLLM scoring, weights-only loader |
-| Phi Linh Phan | `<confirm>` | philinhphan | teacher generation (OpenRouter) |
-| Allison Zhuang | `<confirm>` | allisonzhuang | methods and literature, benchmark datasets |
+| Anna Krolik | Anna Krolik | ACKrolik | orchestration, approved officials #1-#5, writeup/manifest |
+| Phi Linh Phan | Phi Linh Phan | philinhphan | teacher generation (OpenRouter) |
+| Akshat Tandon | Akshat Tandon | Akshat125 | tooling, repository, vLLM scoring, weights-only loader |
+| Allison Zhuang | Allison Zhuang | allisonzhuang | methods and literature, benchmark datasets |
+| Felix Krueckel | Felix Krueckel | felkru | node and infrastructure, running jobs, relay/board, evaluation policy (lockbox) |
 
 ## Artifacts
-- **Repository:** https://github.com/ACKrolik/model-genealogy-hackathon-2026-team04 (MIT license). Final commit: `<TODO hash>`. Private since 13:07 PT; to go public ~18:25 (decided by Anna 14:00; no history rewrite).
+- **Repository:** https://github.com/ACKrolik/model-genealogy-hackathon-2026-team04 (MIT license). Final commit: `<TODO: GitHub main at 18:20, posted by Akshat>`. Private since 13:07 PT; to go public ~18:25 (decided by Anna 14:00; no history rewrite).
 - **Pre-registration:**
   - `PREREG.md` on branch `prereg`: 349af6a (12:09 PT), Addendum 1 25739be (12:39), Addendum 2 6fb8791 (12:50), Addendum 3 740b449 (13:14); blob hashes and GitHub push times in `prereg-evidence.txt`.
   - `ISOLATION_PREREG.md`, GitHub `main`/`prereg`: a02914b 14:16:40; Add. 2 96fc2b8 14:31:04; Add. 3 (lockbox) 1d92b08 14:34:36; Add. 4-5 edf4454 14:40:56; Add. 5b 4adae3e 14:42:14; Add. 6 (no imputation) 3d53f7a 14:46:00; Add. 7 (same-family reference withdrawn after Henry 14:46) d25c668 14:48:58; later addenda 16b3372, a5f215e, de5678f (v3 ladder), a1dfafd, 5cd4f67, bc5c2aa; ENS deviation c9019e7. The in-document addendum labels are later than these commit times. (Earlier drafts cited the private working-repo hashes; the public copies are the ones above.)
@@ -24,7 +24,8 @@ Based on LYRA's MANIFEST_draft.md (12:14), updated 15:20 PT by ORION. `<TODO>` =
   - #6 cand_h1_presence_twinprotect.json (sha256 67830a35fb2431ec563b1eacf54f26b23c5cb1ce46606f973ad0e3d2d99c923f), private 69.25
   - #7 cand_synth_quick_clean_o4.json (sha256 80608403f910967e05d18f26a9ae459f6358a0186468494f2e1064fd75782506), private 75.13. Built on the node by `outputs/synth/build_candidate_clean.py --tag quick` (no --fixed25); see officials/REPRODUCE_07.md.
   - #8 cand_judge_gemma_raw.json (sha256 23cd35c3…), private 63.19
-  - #9 ens_w0.85.json (sha256 27971dea…), 0.85·#7 + 0.15·iso v3, disclosed deviation (PREREG c9019e7), public 75.76, private **76.11 (best)**. Repro: officials/REPRODUCE_09.md (5a22fb7).
+  - #9 ens_w0.85.json (sha256 27971dea…), 0.85·#7 + 0.15·iso v3, disclosed deviation (PREREG c9019e7), public 75.76, private 76.11. Repro: officials/REPRODUCE_09.md (5a22fb7).
+  - #10 (sha eb28781b…), 0.70·#7 + 0.30·iso v3, same deviation and weight grid, public 77.76, private **76.93 (best)**
   - later (iso v3 award entry): `<TODO>`
 - **Write-up:** `WRITEUP.md`. Slides: Felix's deck "Team 04 method: why the family prior wins" (claude.ai artifact, `<TODO: public link or export>`).
 - **Isolation-award entry (Henry 13:52 rule):** official #5, 14:46 PT, public 77.08 / private 70.77, method "ISOLATION v1": own raw-z + global prior + one global calibration (`make_submission.py --isolation`; file candidate_isolation_v1_rawz.json). `<TODO: update if a later isolation official is cited instead>`
@@ -58,7 +59,8 @@ Selection is pre-registered (ISOLATION_PREREG.md):
 | #6 | 15:17 | #4 + pooled teacher presence + exact-twin rule (sha 67830a35) | 88.11 (in-sample) | 69.25 |
 | #7 | 15:47 | clean learned judge, hybrid 0.8 blend (sha 80608403) | 73.73 | 75.13 |
 | #8 | 16:17 | Felix's trace-inclusive own-output judge (isolation candidate; exploratory; sha 23cd35c3) | 69.00 | 63.19 |
-| #9 | ~16:50 | 0.85·#7 + 0.15·iso v3 ensemble (sha 27971dea), disclosed deviation: nested +0.447 < +0.5 bar, Anna's 16:50 override, PREREG c9019e7 | 75.76 | **76.11 (best)** |
+| #9 | ~16:50 | 0.85·#7 + 0.15·iso v3 ensemble (sha 27971dea), disclosed deviation: nested +0.447 < +0.5 bar, Anna's 16:50 override, PREREG c9019e7 | 75.76 | 76.11 |
+| #10 | ~17:25 | 0.70·#7 + 0.30·iso v3 ensemble (sha eb28781b), next point of the pre-declared weight grid (see the multiple-comparison note) | 77.76 | **76.93 (best)** |
 | later | `<TODO>` | | | |
 
 - **Public baselines:** exact key 99.67; all-zero 50.00; family prior under leave-pair-out 66.87.
@@ -121,7 +123,14 @@ Llama 3.1 405B was removed from the roster by the organizers at 11:14 PT. Its ou
   - greedy decoding; sketch seed 1234; probe seed 0; selfref seed 0;
   - LogisticRegression (lbfgs) is deterministic.
 - **Hardware:** 1 node, 8× NVIDIA H100, 1.8 TB RAM. Runtime/GPU-hours: `<per stage>` (~10 H100-h by 12:38, the last recorded figure).
-- **Cost:** OpenRouter $19.90 at 12:53 (teacher outputs v1 $1.54, benchmark run $7.49, rest unitemized) + the big corpus (started 14:29, +$200 watchdog) + later runs. Final total `<TODO>`.
+- **Cost** (Felix's coordinator, 17:15 PT snapshot; caveats as given):
+  | source | amount | basis |
+  |---|---|---|
+  | OpenAI hackathon grant | $1,622.56, exhausted | reported. Of it, judge-scaling usage $466.86 is metered; the remaining ~$1,155.72 is attributed to Codex work by subtraction (not itemised). A GPT-4o mini job was still queued at 17:13 with no trained tokens; its $15 reservation is not spend. |
+  | OpenAI paid top-up | $600 credits | purchased, not metered usage |
+  | OpenRouter key | $355.83 all-time | metered, of a $500 limit ($144.17 left). The team meter and Felix's meter are the same credential (not additive). Includes the prompted-Opus B1 run ($69.40) and our 12:00 teacher run + benchmark (~$19.90 at 12:53). |
+  | Google Cloud | ~$0.01 bench + $0.17 prompt collection | estimated from uptime, not a bill |
+  | Organizer GPU node | ~22.3 H100-hours available 14:28-17:15 | capacity, not utilisation |
 
 ## Restricted material
 - No restricted challenge answers, private labels, API keys or model weights are in the final repository. Probe prompts are not redistributed. Secret scan of all branches: clean.

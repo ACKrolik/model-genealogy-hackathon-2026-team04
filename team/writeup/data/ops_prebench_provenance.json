@@ -1,0 +1,29 @@
+{
+  "provenance": "Historical organizer dry runs completed before the private benchmark became available at 16:44 PT. No benchmark log IDs exist for these runs; cite the immutable artifact hashes instead.",
+  "claims": [
+    {
+      "claim": "Isolation v1 held-out dev LOO 64.6219 versus global prior 63.1317",
+      "label": "pre-bench; all seven dev students, twins grouped",
+      "node_artifact": "lineage/outputs/anna_runs/r3/exact_score_breakdowns.json",
+      "sha256": "deef5f183880194499f3acc420e1552436fdbc01e11295d8e2f1727a5eabeffa"
+    },
+    {
+      "claim": "Corrected isolation v2 global/flat ladder and nested selector table",
+      "label": "pre-bench; held-out dev LOO; diagnostic, not an official improvement claim",
+      "node_artifact": "lineage/outputs/anna_runs/r6_nested2/isolation_nested_summary.json",
+      "sha256": "72bdc4f840721d500ca9236f8b88e601e04a4bcb1faf09817cf3d8c3caa3e8bd"
+    },
+    {
+      "claim": "Isolation v3 per-rung table and nested 68.239226 versus v1 64.621900",
+      "label": "pre-bench; held-out dev LOO; exploratory rung order and actual 18-column TF-IDF design disclosed",
+      "node_artifact": "lineage/outputs/anna_runs/r8/summary.json",
+      "sha256": "47b503b127b6e3a841312d8019e779e42c46a23b0a9061d159009adb20c17d19"
+    },
+    {
+      "claim": "Strict nested ensemble 69.983020 versus #7 OOF 69.5365 (+0.4465); misses the +0.5 gate",
+      "label": "pre-bench; held-out dev LOO; proper inner component refits, six grouped outer folds",
+      "node_artifact": "lineage/outputs/ensemble/nested_summary.json",
+      "sha256": "9e8d9960469550a194f2e26c650fb6aa0703e18ffc11ed61b5f5e6af099647ca"
+    }
+  ]
+}

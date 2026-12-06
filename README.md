@@ -35,8 +35,8 @@ Secrets (`TEAM_API_KEY`, `OPENROUTER_API_KEY`) live in `~/.genealogy.env` on the
 | 7 validate (before every official) | `$W python ../tools/check_submission.py <file.json>` | PASS/FAIL | seconds |
 | 8 figures | `cd team/writeup && uv run --locked --with matplotlib,numpy,pandas python make_writeup_figs.py` | `team/writeup/figs/*.png` | seconds |
 
-### Officials #1-#9 (exact commands and reconstructions: [team/officials/COMMANDS.md](team/officials/COMMANDS.md))
-**Best: #9, private 76.11** (leaderboard). **In-isolation award entry: #5, private 70.77.** Full table with scores: [results.md](results.md).
+### Officials #1-#10 (exact commands and reconstructions: [team/officials/COMMANDS.md](team/officials/COMMANDS.md))
+**Best: #10, private 76.93** (leaderboard). **In-isolation award entry: #5, private 70.77.** Full table with scores: [results.md](results.md).
 
 | # | file (team/officials/) | produced by |
 |---|---|---|
@@ -49,6 +49,7 @@ Secrets (`TEAM_API_KEY`, `OPENROUTER_API_KEY`) live in `~/.genealogy.env` on the
 | 7 | cand_synth_quick_clean_o4.json | synthetic learned judge, `team/synth/outputs/synth/build_candidate_clean.py --tag quick` ([REPRODUCE_07](team/officials/REPRODUCE_07.md)) |
 | 8 | cand_judge_gemma_raw.json | own-answer judge, `python reproduce_08.py <out.json>` ([REPRODUCE_08](team/officials/REPRODUCE_08.md)) |
 | 9 | cand_ens_w085.json | 0.85·#7 + 0.15·isolation v3, `team/node_ops/ensemble.py` ([REPRODUCE_09](team/officials/REPRODUCE_09.md)) |
+| 10 | cand_ens_w070.json | 0.70·#7 + 0.30·isolation v3, same producer as #9 (`team/node_ops/ensemble.py`) |
 
 Method folders (each README has its command): `team/fingerprint/` (shared-mistake + format, isolation), `team/isolation/`, `team/scout/`, `team/tfidf/`, `team/gda/`, `team/cohort/`, `team/mixture/`, `team/winrate/`, `team/selfref/`, `team/layernorms/`.
 

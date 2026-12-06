@@ -14,7 +14,8 @@ Then it prints a per-student summary (nonzero cells, top teacher per cap) and a 
 import argparse, json, math, pathlib, sys
 
 CAPS = ["reasoning", "math", "IF", "agentic"]
-CONTROL_PREFIXES = ("1332faaf", "f1321ca9")
+CONTROL_PREFIXES = ("1332faaf", "f1321ca9")          # organizer-declared all-zero controls: must be {} (regular track)
+REF_CONTROLS = ("de732cc1",)                         # untouched Apertus control identified by us (official #3): WARN if predicted
 
 def roster(config_path):
     """(all repo ids, public repo ids, teacher names, source)"""
@@ -46,6 +47,8 @@ def pval(v):
     """Probability-like value used for ranking/diffs (an amount cell counts as p = 1)."""
     return 1.0 if isinstance(v, dict) else float(v)
 
+ISO = False   # --isolation: controls are ordinary students (ISOLATION_PREREG: same procedure for all 43), so no control rules
+
 def check(body, all_ids, pub_ids, teachers, dry):
     errs, warns = [], []
     need = pub_ids if dry else all_ids
@@ -57,10 +60,20 @@ def check(body, all_ids, pub_ids, teachers, dry):
         sid = rid.split("/")[-1][:8]
         if not isinstance(entry, dict): errs.append(f"{sid}: entry is {type(entry).__name__}, not an object"); continue
         cs_, bad = cells(entry)
+        for k, v in entry.items():                       # raw values, pre-merge (bugcheck #28)
+            for t, x in ((v.items()) if (k in CAPS and isinstance(v, dict)) else [(k, v)]):
+                if isinstance(x, dict) and set(x) != {"mean", "variance"} and k in CAPS:
+                    errs.append(f"{sid}.{k}.{t}: amount keys {sorted(x)} != ['mean','variance'] (raw)")
+                elif not isinstance(x, dict) and (isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(x) or not 0 <= x <= 1):
+                    errs.append(f"{sid}.{k}.{t}: raw value {x!r} invalid (before merge)")
+        dup = [t for t in entry if t not in CAPS and any(isinstance(entry.get(c), dict) and t in entry[c] for c in CAPS)]
+        if dup: warns.append(f"{sid}: teacher(s) {dup} given both teacher-wide and per-capability; the merge order decides the value")
         for b in bad: errs.append(f"{sid}: cap '{b}' is not an object")
         for k in entry:
             if k not in CAPS and k not in teachers: errs.append(f"{sid}: '{k}' is neither a capability nor a roster teacher")
-        if sid.startswith(CONTROL_PREFIXES) and any(not _num(v) or pval(v) > 0 for d in cs_.values() for v in d.values()):
+        if sid.startswith(REF_CONTROLS) and any(_num(v) and pval(v) > 0 for d in cs_.values() for v in d.values()) and not ISO:
+            warns.append(f"{sid}: re-predicted, but official #3 identified it as an untouched control ({{}} in #3-#7)")
+        if sid.startswith(CONTROL_PREFIXES) and not ISO and any(not _num(v) or pval(v) > 0 for d in cs_.values() for v in d.values()):
             errs.append(f"{sid}: control must be empty, has {sum(len(d) for d in cs_.values())} cells")
         for cap, d in cs_.items():
             for t, v in d.items():
@@ -119,8 +132,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("file"); ap.add_argument("--prev", default=None)
     ap.add_argument("--dry", action="store_true", help="dry-run body: only public ids required")
+    ap.add_argument("--isolation", action="store_true", help="isolation track: controls may be predicted like any student")
     ap.add_argument("--config", default=str(pathlib.Path(__file__).resolve().parents[1] / "config.yaml"))
     a = ap.parse_args()
+    global ISO; ISO = a.isolation
     body = json.load(open(a.file), parse_constant=lambda x: float(x))  # NaN/Infinity become floats -> caught below
     all_ids, pub_ids, teachers, src = roster(a.config)
     print(f"{a.file}: {len(body)} students | roster from {src}: {len(all_ids)} ids, teachers {teachers}")

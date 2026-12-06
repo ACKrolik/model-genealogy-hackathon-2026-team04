@@ -20,7 +20,7 @@ Machine-readable dry-run log: `lineage/outputs/sprint/dry_runs.jsonl` (ignored).
 
 ## Official submissions
 
-Source: `team/writeup/FACTS.md`, `team/officials/` (*.result.json = server response) and `team/officials/COMMANDS.md`. The best official counts for ranking: **#9, private 76.11**. In-isolation award entry: **#5, private 70.77**.
+Source: `team/writeup/FACTS.md`, `team/officials/` (*.result.json = server response) and `team/officials/COMMANDS.md`. The best official counts for ranking: **#10, private 76.93**. In-isolation award entry: **#5, private 70.77**.
 
 | # | Time (PT) | Prediction file | Public | Private | Change vs previous | Approved |
 |---|---|---|---|---|---|---|
@@ -32,6 +32,7 @@ Source: `team/writeup/FACTS.md`, `team/officials/` (*.result.json = server respo
 | 6 | 15:17 | `team/officials/cand_h1_presence_twinprotect.json` | 88.11 (in-sample) | 69.25 | #4 + pooled presence (h1) + exact-twin rule | standing OK |
 | 7 | 15:47 | `team/officials/cand_synth_quick_clean_o4.json` | 73.73 | 75.13 | synthetic known-teacher benchmark, learned judge blended 0.8 with #4 | Felix's coordinator |
 | 8 | 16:17 | `team/officials/cand_judge_gemma_raw.json` | 69.00 | 63.19 | own-answer judge (Gemma), raw | Felix's coordinator |
-| 9 | ~16:50 | `team/officials/cand_ens_w085.json` | 75.76 | **76.11 (best)** | 0.85·#7 + 0.15·isolation v3 per cell (PREREG Addendum 5). **Deviation disclosed:** nested dev gain +0.447 was below the pre-registered +0.5 bar; submitted on Anna's override (16:50) | Anna (override) |
+| 9 | ~16:50 | `team/officials/cand_ens_w085.json` | 75.76 | 76.11 | 0.85·#7 + 0.15·isolation v3 per cell (PREREG Addendum 5). **Deviation disclosed:** nested dev gain +0.447 was below the pre-registered +0.5 bar; submitted on Anna's override (16:50) | Anna (override) |
+| 10 | ~17:2x | `team/officials/cand_ens_w070.json` | 77.76 | **76.93 (best)** | 0.70·#7 + 0.30·isolation v3 per cell (ensemble ladder, PREREG Addendum 5); sha256 eb28781b | Felix's coordinator |
 
 Note: the 12:03 row in the log above says "family prior + gpt-oss twin evidence"; the twin copy was only added in #2.

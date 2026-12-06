@@ -1,0 +1,34 @@
+[
+  {
+    "file": "/home/team04/model-genealogy/lineage/outputs/official/cand_ens_w070.json",
+    "sha256": "eb28781b5bd18ccc75e8d7e37aa861f7fbef251386431ff54e55072aeeb7b0d7",
+    "source": "/home/team04/model-genealogy/lineage/outputs/ensemble/ens_w0.7.json",
+    "validation": "PASS: 0 errors, 1 warnings",
+    "check": "/home/team04/model-genealogy/lineage/outputs/official/cand_ens_w070.latest.check.txt",
+    "isolation": false
+  },
+  {
+    "file": "/home/team04/model-genealogy/lineage/outputs/official/cand_ens_w050.json",
+    "sha256": "888b40aa71bad9b885b743894f94704768020f95c51eaae5315b1daab200ef04",
+    "source": "/home/team04/model-genealogy/lineage/outputs/ensemble/ens_w0.5.json",
+    "validation": "PASS: 0 errors, 1 warnings",
+    "check": "/home/team04/model-genealogy/lineage/outputs/official/cand_ens_w050.latest.check.txt",
+    "isolation": false
+  },
+  {
+    "file": "/home/team04/model-genealogy/lineage/outputs/official/cand_ens_family.json",
+    "sha256": "b7b5ded995b34fa0cbfb96c7ad2516819c7ee88793c94c6d10c1f22ea7dc3797",
+    "source": "/home/team04/model-genealogy/lineage/outputs/ensemble/ens_family.json",
+    "validation": "PASS: 0 errors, 1 warnings",
+    "check": "/home/team04/model-genealogy/lineage/outputs/official/cand_ens_family.latest.check.txt",
+    "isolation": false
+  },
+  {
+    "file": "/home/team04/model-genealogy/lineage/outputs/official/cand_iso_v3_uniform.json",
+    "sha256": "5dbebcb899c888ce0df59407c460fadacefcbf70023ed78a78a4acf646a8a5c5",
+    "source": "frozen5dbebcb8",
+    "validation": "PASS: 0 errors, 0 warnings",
+    "check": "/home/team04/model-genealogy/lineage/outputs/official/cand_iso_v3_uniform.latest.check.txt",
+    "isolation": true
+  }
+]
