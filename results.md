@@ -36,5 +36,7 @@ Source: `team/writeup/FACTS.md`, `team/officials/` (*.result.json = server respo
 | 10 | ~17:2x | `team/officials/cand_ens_w070.json` | 77.76 | 76.93 | 0.70·#7 + 0.30·isolation v3 per cell (ensemble ladder, PREREG Addendum 5); sha256 eb28781b | Felix's coordinator |
 | 11 | 17:55 | `team/officials/cand_ens_w050.json` | 80.02 | **77.60 (best)** | 0.50·#7 + 0.50·isolation v3 per cell (ensemble ladder, PREREG Addendum 5); sha256 888b40aa | Felix's coordinator |
 | 12 | ~18:00 | `team/officials/cand_iso_v3_uniform.json` | 82.00 | **75.69 (in-isolation award entry)** | isolation v3 uniform: base-model-free, per-student signals only (ISOLATION_PREREG); sha256 5dbebcb8 | Felix's coordinator |
+| 13 | ~18:10 | `team/officials/cand_ens_family.json` | 75.83 | 76.01 | family ensemble (ensemble ladder, PREREG Addendum 5); sha256 b7b5ded9 | Felix's coordinator |
+| 14 | 18:20 | prompted-Opus answers-only baseline | | | submitted 18:20, score after the writeup freeze (added by ATLAS) | |
 
 Note: the 12:03 row in the log above says "family prior + gpt-oss twin evidence"; the twin copy was only added in #2.

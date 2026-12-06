@@ -1,4 +1,4 @@
-> Root copy of `team/writeup/FACTS.md` (probes snapshot 940665d). Paths such as `baseline/`, `nova_src/`, `officials/`, `writeup/` refer to folders under `team/`.
+> Root copy of `team/writeup/FACTS.md` (probes snapshot a2c262f). Paths such as `baseline/`, `nova_src/`, `officials/`, `writeup/` refer to folders under `team/`.
 
 # FACTS: full sourced fact-fill behind WRITEUP.md (Team 04). Source material for Anna; not the submitted writeup
 Raw facts in the agreed structure. Anna writes the final prose.
@@ -336,8 +336,11 @@ Source tags: [lyra] LYRA root draft · [nova-m] NOVA manifest · [mira] MIRA doc
 | 4 | 13:35 | #3 + sibling-contrast lift lift_cc for the 32 lift-scored privates, zero-below 0; twin + control rules kept. This also DROPPED 755 low cells (all p ≤ 0.05, incl. every large3/nemotron cell) [lyra]. File officials/o4_liftcc_reffree.json, sha256 c31fc7ac | 88.11 (in-sample) | **72.91 BEST** | +0.71 | base-free but sibling-referenced (not isolation) | Anna explicit 12:54 |
 | 5 | 14:46 | ISOLATION v1 (see §1): own raw-z + global prior + one global LR (candidate_isolation_v1_rawz.json, sha a5a49cd7); absolute entry, not built on #4; lockbox 73.86 | 77.08 | 70.77 | −2.14 vs best | YES (isolation) | Anna 14:35 + Felix |
 | 9 | ~16:50 | ENS 0.85·#7 + 0.15·iso v3, ens_w0.85.json sha 27971dea; nested +0.447 < +0.5 bar → disclosed deviation (PREREG c9019e7) | 75.76 | 76.11 | +0.98 vs #7 (MIRA forecast +0.3, ledger row 12E, w=.85 variant; repro officials/REPRODUCE_09.md 5a22fb7) | no (uses #7, regular track) | Anna 16:50 override; submitter `<TODO: Felix's coordinator or Akshat backup>` [ATLAS 16:56] |
-| 10 | ~17:25 | ENS 0.70·#7 + 0.30·iso v3, sha eb28781b; next grid point (multiple-comparison disclosed) | 77.76 | **76.93 BEST** | +0.82 vs #9 (MIRA forecast +0.2) | no (regular track) | grid pre-declared; ENS series under Anna's 16:50 override [ATLAS 17:27] |
-| later | `<TODO>` | `<TODO>` | | | | | |
+| 10 | ~17:25 | ENS 0.70·#7 + 0.30·iso v3, sha eb28781b; next grid point (multiple-comparison disclosed) | 77.76 | 76.93 | +0.82 vs #9 (MIRA forecast +0.2) | no (regular track) | grid pre-declared; ENS series under Anna's 16:50 override [ATLAS 17:27] |
+| 11 | ~17:55 | ENS 0.50·#7 + 0.50·iso v3, sha 888b40aa | 80.02 | **77.60 BEST** | +0.67 vs #10 (MIRA descriptive curve ~77.77) | no | grid [ATLAS 17:56] |
+| 12 | ~18:00 | ISOLATION v3 uniform, sha 5dbebcb8 | 82.00 | 75.69 | +4.92 vs #5 (MIRA forecast 73.5) | YES (isolation; one fixed unrelated public reference) | pre-registered ladder [ATLAS 18:02] |
+| 13 | ~18:10 | ENS family, sha b7b5ded9 | 75.83 | 76.01 | below #11 | no | pre-declared variant [ATLAS 18:11] |
+| 14 | ~18:20 | prompted-Opus baseline | see results.md | | | | baseline |
 - The best official counts for ranking: 72.91 as of 15:00. Final official ~18:00-18:05. `<TODO: final>`.
 - Public reference points (historical protocols, NOT same-seven baselines): exact key 99.67 = ORACLE; all-zero 50.00 (public); family prior LPO 66.87; lift_cc LPO 64.46. [raw]
 

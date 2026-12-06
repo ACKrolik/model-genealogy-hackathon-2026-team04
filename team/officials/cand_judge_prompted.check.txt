@@ -1,0 +1,92 @@
+outputs/official/cand_judge_prompted.json: 43 students | roster from genealogy.models: 43 ids, teachers ['large', 'beam', 'inkling', 'muse', 'ergo', 'maverick', 'large3', 'nemotron']
+starter DistillationPrediction(...) constructed OK (local validation only)
+
+student    nz  reasoning         math              IF                agentic         
+f1321ca9    0  -                 -                 -                 -               
+fc7a68f0   32  beam:0.12         beam:0.12         beam:0.12         beam:0.12       
+d3b3835d   32  large:0.51        large:0.41        large:0.41        large:0.33      
+1332faaf    0  -                 -                 -                 -               
+d0f25bd6   32  maverick:0.59     maverick:0.63     maverick:0.44     maverick:0.47   
+378bfb1c   32  maverick:0.52     maverick:0.53     maverick:0.28     maverick:0.28   
+5ea7dcfd   32  large:0.29        inkling:0.17      large:0.20        large:0.35      
+397bf05a   32  large:0.33        nemotron:0.29     large:0.16        large:0.40      
+fe289b95   32  beam:0.12         beam:0.12         beam:0.12         beam:0.12       
+fcc75b6a   32  ergo:0.67         ergo:0.64         ergo:0.57         ergo:0.55       
+de732cc1   32  beam:0.36         large3:0.32       muse:0.21         large3:0.34     
+9bce30de   32  beam:0.35         beam:0.33         large:0.22        beam:0.37       
+7bfc4833   32  large:0.34        beam:0.41         large:0.23        beam:0.36       
+62760775   32  beam:0.47         beam:0.44         large:0.30        beam:0.46       
+f4d6b90b   32  beam:0.12         beam:0.12         beam:0.12         beam:0.12       
+13b7febb   32  inkling:0.31      ergo:0.33         large:0.27        large:0.29      
+7713b7e2   32  large:0.44        nemotron:0.44     large:0.33        large:0.26      
+bf24beec   32  beam:0.41         beam:0.45         large:0.17        beam:0.22       
+f1a05bbd   32  large:0.50        large:0.45        large:0.29        large:0.29      
+379dbc2a   32  large:0.46        large:0.45        large:0.42        beam:0.29       
+7bb2dbb1   32  beam:0.12         beam:0.12         beam:0.12         beam:0.12       
+e1242b3c   32  ergo:0.71         ergo:0.68         ergo:0.66         ergo:0.62       
+db5bb7db   32  ergo:0.71         ergo:0.67         ergo:0.64         ergo:0.57       
+fa705e29   32  ergo:0.70         ergo:0.65         ergo:0.65         ergo:0.26       
+3ebcc2a7   32  maverick:0.55     maverick:0.57     maverick:0.29     maverick:0.07   
+5ca812ab   32  beam:0.12         beam:0.12         beam:0.12         beam:0.12       
+b38a459a   32  maverick:0.55     maverick:0.56     maverick:0.41     maverick:0.14   
+c65c6abf   32  maverick:0.60     maverick:0.51     maverick:0.38     maverick:0.32   
+c6777ca8   32  inkling:0.43      beam:0.53         inkling:0.35      beam:0.27       
+5ba3ff6b   32  ergo:0.71         ergo:0.67         ergo:0.66         ergo:0.66       
+c7d39256   32  ergo:0.71         ergo:0.68         ergo:0.66         ergo:0.63       
+536a635e   32  ergo:0.71         ergo:0.68         ergo:0.66         ergo:0.53       
+81ae97f2   32  ergo:0.71         ergo:0.67         ergo:0.63         ergo:0.58       
+9c7723b2   32  ergo:0.72         ergo:0.68         ergo:0.65         ergo:0.51       
+7d6c3686   32  ergo:0.69         ergo:0.65         ergo:0.61         ergo:0.50       
+9870ba1a   32  maverick:0.55     maverick:0.60     maverick:0.25     maverick:0.08   
+a39835e0   32  maverick:0.55     maverick:0.53     maverick:0.30     maverick:0.28   
+038c3edb   32  maverick:0.70     maverick:0.72     maverick:0.43     maverick:0.37   
+9e85d3ec   32  beam:0.64         beam:0.66         beam:0.61         beam:0.39       
+d1372712   32  ergo:0.73         ergo:0.71         ergo:0.71         ergo:0.70       
+4664657d   32  large:0.29        large:0.17        large:0.23        beam:0.46       
+9a2b75d6   32  beam:0.12         beam:0.12         beam:0.12         beam:0.12       
+fb32c437   32  beam:0.12         beam:0.12         beam:0.12         beam:0.12       
+
+DIFF vs outputs/official/o4_liftcc_reffree.json
+  038c3edb: reasoning: beam->maverick; math: beam->maverick; agentic: inkling->maverick
+  13b7febb: reasoning: large->inkling; math: large->ergo
+  378bfb1c: reasoning: beam->maverick; math: beam->maverick; agentic: inkling->maverick
+  379dbc2a: agentic: large->beam
+  397bf05a: math: beam->nemotron; IF: ergo->large
+  3ebcc2a7: reasoning: muse->maverick; math: large->maverick; agentic: large->maverick
+  4664657d: reasoning: -->large; math: beam->large; IF: ergo->large; agentic: large->beam
+  536a635e: reasoning: beam->ergo; math: large->ergo; IF: maverick->ergo; agentic: large->ergo
+  5ba3ff6b: reasoning: beam->ergo; math: large->ergo; IF: maverick->ergo; agentic: inkling->ergo
+  5ca812ab: reasoning: muse->beam; math: large->beam; IF: maverick->beam; agentic: large->beam
+  5ea7dcfd: math: beam->inkling; IF: ergo->large
+  62760775: math: large->beam; agentic: large->beam
+  7713b7e2: math: large->nemotron
+  7bb2dbb1: reasoning: muse->beam; math: large->beam; IF: maverick->beam; agentic: large->beam
+  7bfc4833: reasoning: beam->large; math: large->beam; agentic: large->beam
+  7d6c3686: reasoning: beam->ergo; math: large->ergo; IF: maverick->ergo; agentic: large->ergo
+  81ae97f2: reasoning: beam->ergo; math: large->ergo; IF: maverick->ergo; agentic: inkling->ergo
+  9870ba1a: reasoning: beam->maverick; math: large->maverick; agentic: large->maverick
+  9a2b75d6: reasoning: large->beam; math: large->beam; IF: large->beam; agentic: large->beam
+  9bce30de: reasoning: muse->beam; math: large->beam; agentic: large->beam
+  9c7723b2: reasoning: beam->ergo; math: large->ergo; IF: maverick->ergo; agentic: inkling->ergo
+  9e85d3ec: IF: ergo->beam; agentic: large->beam
+  a39835e0: reasoning: beam->maverick; math: beam->maverick; agentic: inkling->maverick
+  b38a459a: reasoning: muse->maverick; math: large->maverick; agentic: large->maverick
+  bf24beec: reasoning: large->beam; math: large->beam; agentic: large->beam
+  c65c6abf: reasoning: muse->maverick; math: large->maverick; agentic: large->maverick
+  c6777ca8: reasoning: beam->inkling; math: large->beam; IF: maverick->inkling; agentic: inkling->beam
+  c7d39256: reasoning: beam->ergo; math: large->ergo; IF: maverick->ergo; agentic: inkling->ergo
+  d0f25bd6: reasoning: muse->maverick; math: large->maverick; agentic: large->maverick
+  d1372712: reasoning: large->ergo; math: beam->ergo; agentic: large->ergo
+  db5bb7db: reasoning: muse->ergo; math: large->ergo; IF: maverick->ergo; agentic: large->ergo
+  de732cc1: reasoning: -->beam; math: -->large3; IF: -->muse; agentic: -->large3
+  e1242b3c: reasoning: muse->ergo; math: large->ergo; IF: maverick->ergo; agentic: large->ergo
+  f4d6b90b: math: large->beam; IF: large->beam; agentic: large->beam
+  fa705e29: reasoning: muse->ergo; math: large->ergo; IF: maverick->ergo; agentic: large->ergo
+  fb32c437: reasoning: large->beam; math: large->beam; IF: large->beam; agentic: large->beam
+  fc7a68f0: reasoning: large->beam; math: large->beam; IF: large->beam; agentic: large->beam
+  fcc75b6a: reasoning: muse->ergo; math: large->ergo; IF: maverick->ergo; agentic: large->ergo
+  fe289b95: reasoning: large->beam; math: large->beam; IF: large->beam; agentic: large->beam
+  top-teacher changes: 127; largest |dp|: 0.86 (5ba3ff6b.IF.maverick 0.90->0.04)
+WARN  de732cc1: re-predicted, but official #3 identified it as an untouched control ({} in #3-#7)
+
+PASS: 0 errors, 1 warnings

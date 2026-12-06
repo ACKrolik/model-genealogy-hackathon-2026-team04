@@ -19,10 +19,10 @@ def save(fig, name):
     fig.tight_layout(); fig.savefig(OUT / name, dpi=160); plt.close(fig); print("wrote", OUT / name)
 
 # (a) official score ladder: private + public per official
-off = ["#1\nfamily prior\n12:03", "#2\n+ recipe copy\n12:35", "#3\n+ control {}\n13:05", "#4\n+ sibling lift\n13:35", "#5\nisolation v1\n14:46", "#6\n#4 + pooled\npresence 15:17", "#7\nlearned judge\n(hybrid) 15:47", "#8\ntrace-incl. own-\noutput judge 16:17", "#9\n.85·#7 + .15·iso v3\n(deviation) ~16:50", "#10\n.70·#7 + .30·iso v3\n(grid) ~17:25"]
-priv = [69.92, 71.25, 72.19, 72.91, 70.77, 69.25, 75.13, 63.19, 76.11, 76.93]
-pub = [81.50, 81.50, 81.50, 88.11, 77.08, 88.11, 73.73, 69.00, 75.76, 77.76]
-fig, ax = plt.subplots(figsize=(14, 4.4))
+off = ["#1\nfamily prior\n12:03", "#2\n+ recipe copy\n12:35", "#3\n+ control {}\n13:05", "#4\n+ sibling lift\n13:35", "#5\nisolation v1\n14:46", "#6\n#4 + pooled\npresence 15:17", "#7\nlearned judge\n(hybrid) 15:47", "#8\ntrace-incl. own-\noutput judge 16:17", "#9\n.85·#7 + .15·iso v3\n(deviation) ~16:50", "#10\n.70·#7 + .30·iso v3\n(grid) ~17:25", "#11\n.50·#7 + .50·iso v3\n(grid) ~17:55", "#12\nisolation v3\n(award entry) ~18:00", "#13\nfamily-weighted\nblend ~18:10"]
+priv = [69.92, 71.25, 72.19, 72.91, 70.77, 69.25, 75.13, 63.19, 76.11, 76.93, 77.60, 75.69, 76.01]
+pub = [81.50, 81.50, 81.50, 88.11, 77.08, 88.11, 73.73, 69.00, 75.76, 77.76, 80.02, 82.00, 75.83]
+fig, ax = plt.subplots(figsize=(17.8, 4.4))
 x = range(len(off)); w = 0.36
 b1 = ax.bar([i - w / 2 - 0.01 for i in x], priv, w, color=BLUE, label="private (34 hidden students, scored)")
 b2 = ax.bar([i + w / 2 + 0.01 for i in x], pub, w, color=ORANGE, label="public (9 students; in-sample for #1-#4, #6)")
@@ -31,14 +31,14 @@ for bars in (b1, b2):
         ax.text(r.get_x() + r.get_width() / 2, r.get_height() + 0.4, f"{r.get_height():.2f}", ha="center", va="bottom", fontsize=8.5, color=INK)
 ax.set_xticks(list(x)); ax.set_xticklabels(off, fontsize=8.5)
 ax.set_ylim(50, 92); ax.set_ylabel("score (50 = all-zero, 100 = perfect)")
-ax.set_title("Official submissions: one change each (best private 76.93, #10)")
+ax.set_title("Official submissions: one change each (best private 77.60, #11)")
 ax.legend(frameon=False, loc="upper left", fontsize=8.5)
-ax.text(4, 84.5, "award entry:\nno reference model", ha="center", fontsize=8, color=INK2)
+ax.text(4, 84.5, "isolation v1:\nno reference model", ha="center", fontsize=8, color=INK2); ax.text(11, 85.5, "isolation award entry:\none fixed unrelated reference", ha="center", fontsize=8, color=INK2)
 save(fig, "a_official_ladder.png")
 
 # (b) public-vs-private gap per official
 gap = [p - q for p, q in zip(pub, priv)]
-fig, ax = plt.subplots(figsize=(14, 3.8))
+fig, ax = plt.subplots(figsize=(17.8, 3.8))
 bars = ax.bar(range(len(off)), gap, 0.55, color=BLUE)
 for r, g in zip(bars, gap):
     ax.text(r.get_x() + r.get_width() / 2, (g + 0.25) if g >= 0 else (g - 1.3), f"{g:+.1f}", ha="center", fontsize=9, color=INK)
@@ -63,7 +63,7 @@ ax.set_xlim(50, 67); ax.set_xlabel("held-out score (dev leave-out, 7 public stud
 ax.set_title("In-isolation ladder (student checkpoint alone)")
 ax.axhline(1.5, color="#bdbcb6", lw=1)
 ax.text(66.9, 3.0, "flat-prior track\n(post-fix, 14:47)", ha="right", fontsize=8, color=INK2)
-ax.text(66.9, 1.0, "global-prior track (official #5;\ncomputed before the 14:46 fix)", ha="right", fontsize=8, color=INK2)
+ax.text(66.9, 0.5, "global-prior track (official #5; before the 14:46 fix)", ha="right", va="center", fontsize=7.5, color=INK2)
 save(fig, "c_isolation_ladder.png")
 
 # (d) bugs found and fixed (timeline + effect)
@@ -99,7 +99,7 @@ save(fig, "e_lift_auc_by_capability.png")
 
 # (f) synthetic-student benchmark: 24 LoRA students on Gemma-4-12B with KNOWN teachers (top-1 accuracy)
 meth = ["sibling contrast\n(base-free, NOT isolation)", "zlib-normalised\nown likelihood (isolation)", "raw own likelihood\n(isolation)"]
-top1 = [60.6, 28.0, 25.0]
+top1 = [60.6, 28.2, 25.4]
 cols = [GRAY, BLUE, BLUE]
 fig, ax = plt.subplots(figsize=(7.2, 3.5))
 bars = ax.bar(meth, top1, 0.5, color=cols)
@@ -129,12 +129,12 @@ save(fig, "g_teacher_identifiability.png")
 # (h) forecast vs outcome per official (change vs the best entry at the time; #5 forecast was absolute, converted vs 72.91)
 rows = [("#2 recipe copy", 0.1, None, None, 1.33), ("#3 control {}", 1.5, 1.2, 1.8, 0.94),
         ("#4 sibling lift", -1.0, -3.0, 1.0, 0.71), ("#5 isolation v1", 67.0 - 72.91, 63.0 - 72.91, 71.0 - 72.91, 70.77 - 72.91),
-        ("#6 pooled presence", 0.3, -2.0, 2.0, -3.66), ("#7 learned judge*", 1.8, -1.0, 4.5, 2.22), ("#8 own-output judge", 69.5 - 75.13, 64.0 - 75.13, 73.5 - 75.13, 63.19 - 75.13), ("#9 ENS .85 (deviation)", 0.3, -1.0, 1.6, 0.98), ("#10 ENS .70 (grid)", 0.2, None, None, 0.82)]
+        ("#6 pooled presence", 0.3, -2.0, 2.0, -3.66), ("#7 learned judge*", 1.8, -1.0, 4.5, 2.22), ("#8 own-output judge", 69.5 - 75.13, 64.0 - 75.13, 73.5 - 75.13, 63.19 - 75.13), ("#9 ENS .85 (deviation)", 0.3, -1.0, 1.6, 0.98), ("#10 ENS .70 (grid)", 0.2, None, None, 0.82), ("#11 ENS .50 (grid)", None, None, None, 0.67), ("#12 isolation v3", 73.5 - 77.60, None, None, 75.69 - 77.60)]
 fig, ax = plt.subplots(figsize=(7.8, 4.8))
 for i, (lab, med, lo, hi, out) in enumerate(rows[::-1]):
     if lo is not None:
         ax.plot([lo, hi], [i, i], color=BLUE, lw=6, alpha=0.35, solid_capstyle="round")
-    ax.plot([med], [i], marker="o", ms=8, color=BLUE)
+    if med is not None: ax.plot([med], [i], marker="o", ms=8, color=BLUE)
     ax.plot([out], [i], marker="D", ms=8, color=ORANGE)
     ax.text(out, i + 0.28, f"{out:+.2f}", ha="center", fontsize=8.5, color=INK)
 ax.axvline(0, color=GRAY, lw=1)
@@ -184,19 +184,20 @@ save(fig, "j_identifiability_curve.png")
 
 # (k) descriptive blend curve: private score vs weight w on #7 in w·#7 + (1-w)·iso v3. NOT a selection step.
 # Fill BLEND with (w, private, official label) as results land; None = pending.
-BLEND = [(1.00, 75.13, "#7"), (0.85, 76.11, "#9"), (0.70, 76.93, "#10"), (0.50, None, "#11"), (0.00, None, "#12 iso v3")]
-FAMILY = None  # (private, "#13 family") when known; shown as a separate marker, not on the w axis
+BLEND = [(1.00, 75.13, "#7"), (0.85, 76.11, "#9"), (0.70, 76.93, "#10"), (0.50, 77.60, "#11"), (0.00, 75.69, "#12 iso v3")]
+FAMILY = (76.01, "family-weighted")  # (private, "#13 family") when known; shown as a separate marker, not on the w axis
 fig, ax = plt.subplots(figsize=(6.4, 3.4))
 pts = [(w, s, l) for w, s, l in BLEND if s is not None]
 ax.plot([p[0] for p in pts], [p[1] for p in pts], color=BLUE, lw=2, marker="o", ms=8, zorder=3)
 for w, s, l in pts:
-    ax.text(w, s + 0.18, f"{l}\n{s:.2f}", ha="center", va="bottom", fontsize=8.5, color=INK)
+    below = l.startswith("#12")
+    ax.text(w, s - 0.18 if below else s + 0.18, f"{l}\n{s:.2f}", ha="center", va="top" if below else "bottom", fontsize=8.5, color=INK)
 for w, s, l in BLEND:
     if s is None:
         ax.text(w, min(p[1] for p in pts) - 0.2, f"{l}\npending", ha="center", va="top", fontsize=8, color=INK2)
         ax.axvline(w, color=GRAY, lw=0.8, ls=":")
 if FAMILY:
-    ax.axhline(FAMILY[0], color=ORANGE, lw=1.2, ls="--"); ax.text(0.02, FAMILY[0] + 0.1, f"{FAMILY[1]} {FAMILY[0]:.2f}", fontsize=8, color=INK2)
+    ax.axhline(FAMILY[0], color=ORANGE, lw=1.2, ls="--"); ax.text(0.62, FAMILY[0] - 0.12, f"{FAMILY[1]} blend (#13): {FAMILY[0]:.2f}", ha="left", va="top", fontsize=8, color=INK2)
 ax.set_xlim(1.05, -0.05); ax.set_ylim(min(p[1] for p in pts) - 1.4, max(p[1] for p in pts) + 1.0)
 ax.set_xlabel("weight on the learned judge #7 (rest: isolation v3)"); ax.set_ylabel("private score")
 ax.set_title("Blend curve (descriptive): w·#7 + (1−w)·iso v3")

@@ -4,7 +4,7 @@ All commands run from `lineage/src` on the team node, with `W="uv run --locked -
 Every official was validated first: `$W python ../tools/check_submission.py <file>` must print PASS, then it was submitted with the official client (`--official --approved-by Anna` in make_submission.py, or the starter's `DistillationPrediction(...).submit(dry_run=False)`).
 
 Times are PT on 2026-12-05. **Status:**
-- #7–#12 have their build commands/source retained.
+- #7–#13 have their build commands/source retained.
 - #2, #3, #5 and #6 have byte-exact offline reconstructions.
 - #1 and #4: the original flags were not recovered.
 
@@ -22,6 +22,7 @@ Times are PT on 2026-12-05. **Status:**
 | 10 | ~17:20 | cand_ens_w070.json (eb28781b) | **76.927897 (best through #10)** | Same exact pre-declared ladder build command as #9: [REPRODUCE_09.md](REPRODUCE_09.md); stage `outputs/ensemble/ens_w0.70.json` as `cand_ens_w070.json`. 0.70 × #7 + 0.30 × iso v3, same six protected #7 rows. No refit after #9. | coordinator (submission), ops (build) |
 | 11 | 17:55 | cand_ens_w050.json (888b40aa) | **77.598372 (best through #11)** | Same exact pre-declared ladder build command as #9: [REPRODUCE_09.md](REPRODUCE_09.md); stage `outputs/ensemble/ens_w0.50.json` as `cand_ens_w050.json`. 0.50 × #7 + 0.50 × iso v3, same six protected #7 rows; no refit after earlier officials. | coordinator (submission), ops (build) |
 | 12 | 18:00 | cand_iso_v3_uniform.json (5dbebcb8) | **75.686499 (isolation)** | Frozen r8-selected V3/floor0, uniform full-roster builder `node_ops/ops_build_iso_v3_uniform.py` (`uv run --locked --offline --with pyyaml,pandas,pyarrow,scikit-learn python src_anna/ops_build_iso_v3_uniform.py` from node `lineage/`); own likelihood + fixed unrelated Qwen gap + MinK++ + TF-IDF. All40 text checkpoints complete,3 weights-only global-prior fallback,2 public-control overrides. [Independent audit](AUDIT_iso_v3.md); cached inputs under `node_ops/iso_v3_inputs/`, frozen nested outputs under `node_ops/r8/`. | coordinator (submission), ops (build) |
+| 13 | 18:10 | cand_ens_family.json (b7b5ded9) | 76.007107 | Same exact pre-declared ladder command as #9: [REPRODUCE_09.md](REPRODUCE_09.md); stage `outputs/ensemble/ens_family.json` as `cand_ens_family.json`. Family weights .50 for Gemma31/Apertus/unknown and .85 for Gemma12/GPT-OSS; same six protected #7 rows. Frozen before any blend private score. | coordinator (submission), ops (build) |
 
 The `.result.json` next to each file holds the server response: public, private and key.
 
