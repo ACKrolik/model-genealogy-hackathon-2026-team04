@@ -1,0 +1,361 @@
+{
+  "updated_utc": "2026-12-06T02:04:21.384275+00:00",
+  "prompt_sha256": "00e96d9646273b4bfc6023e98a34f0b1115ee2f9d344847d6496f8b521dfcec0",
+  "complete_count": 43,
+  "expected": 43,
+  "complete": [
+    {
+      "student": "038c3edb",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/038c3edb.jsonl",
+      "sha256": "cf76aefd0d822e7fbe55d3ec489de1583094dc586592f30168525927344cd542",
+      "rows": 200,
+      "new160_empty_answers": 0,
+      "new160_truncated": 91
+    },
+    {
+      "student": "1332faaf",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/1332faaf.jsonl",
+      "sha256": "95efb848b1da3808cb76cedc84c4a89d0975a44825ff6f0a050ed3d98728ffc6",
+      "rows": 200,
+      "new160_empty_answers": 72,
+      "new160_truncated": 90
+    },
+    {
+      "student": "13b7febb",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/13b7febb.jsonl",
+      "sha256": "1f10d756096a8a5fb5ab52e9ba061d161731a191a331cf4ec6a3a333bbc27008",
+      "rows": 200,
+      "new160_empty_answers": 77,
+      "new160_truncated": 95
+    },
+    {
+      "student": "378bfb1c",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/378bfb1c.jsonl",
+      "sha256": "77c5e9f711702b3b921e33984fb2203860e3b4f5ccf716b8024fc5f1a7f22270",
+      "rows": 200,
+      "new160_empty_answers": 0,
+      "new160_truncated": 38
+    },
+    {
+      "student": "379dbc2a",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/379dbc2a.jsonl",
+      "sha256": "ce0429d5bded47e00e0a0abf53883c5cddc4ebafaba3859e9366abc37160dbd6",
+      "rows": 200,
+      "new160_empty_answers": 76,
+      "new160_truncated": 117
+    },
+    {
+      "student": "397bf05a",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/397bf05a.jsonl",
+      "sha256": "396f0a44a311f85129fc68043d06ea3ae9ea6c0d00428e1bbc9a2c5912d34e40",
+      "rows": 200,
+      "new160_empty_answers": 39,
+      "new160_truncated": 52
+    },
+    {
+      "student": "3ebcc2a7",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/3ebcc2a7.jsonl",
+      "sha256": "6d1d3fa667c2a528b514b22fe517f471b9192a55110dc1b72481e81e02407af2",
+      "rows": 200,
+      "new160_empty_answers": 0,
+      "new160_truncated": 78
+    },
+    {
+      "student": "4664657d",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/4664657d.jsonl",
+      "sha256": "8e04bd3191edb33b396750f0b84abd7efc5ec2d78092efae802573b92d8ef996",
+      "rows": 200,
+      "new160_empty_answers": 36,
+      "new160_truncated": 48
+    },
+    {
+      "student": "536a635e",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/536a635e.jsonl",
+      "sha256": "fd5873799dfb7d0b459867ebf0d6525465eee063cd6e77f985643b14b05ff4e1",
+      "rows": 200,
+      "new160_empty_answers": 55,
+      "new160_truncated": 71
+    },
+    {
+      "student": "5ba3ff6b",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/5ba3ff6b.jsonl",
+      "sha256": "4184c4e71ab1838190521840b623f2e36ae5a684f69b23d4cef04a9c083316c2",
+      "rows": 200,
+      "new160_empty_answers": 71,
+      "new160_truncated": 83
+    },
+    {
+      "student": "5ca812ab",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/5ca812ab.jsonl",
+      "sha256": "2e05efaf96bf0f8d5bfc917ea1a46d81e63831873cc59eb1e3dfe61cef786119",
+      "rows": 200,
+      "new160_empty_answers": 4,
+      "new160_truncated": 80
+    },
+    {
+      "student": "5ea7dcfd",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/5ea7dcfd.jsonl",
+      "sha256": "ad9592951573ca05a4af74a0ca018a1d406c497a2a96c0df2d0491f4b4979813",
+      "rows": 200,
+      "new160_empty_answers": 55,
+      "new160_truncated": 62
+    },
+    {
+      "student": "62760775",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/62760775.jsonl",
+      "sha256": "63ec06dfffe653703f881e099d2f78dcb338303a713da5c1261a80d15bde6dfa",
+      "rows": 200,
+      "new160_empty_answers": 86,
+      "new160_truncated": 108
+    },
+    {
+      "student": "7713b7e2",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/7713b7e2.jsonl",
+      "sha256": "5a7d2f6b8393e1ad01bfdf40a7610f309df531d000f91bc1f6ab9a04cf999096",
+      "rows": 200,
+      "new160_empty_answers": 45,
+      "new160_truncated": 99
+    },
+    {
+      "student": "7bb2dbb1",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/7bb2dbb1.jsonl",
+      "sha256": "146e6444bb140ecac5bcbe0ce1d5d9a7f346c9b8975285800b22870748da10b6",
+      "rows": 200,
+      "new160_empty_answers": 81,
+      "new160_truncated": 114
+    },
+    {
+      "student": "7bfc4833",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/7bfc4833.jsonl",
+      "sha256": "c3bfbe19f0f39f778695bfdadd4212bb5fe008478f38d137368974eb2daaee73",
+      "rows": 200,
+      "new160_empty_answers": 88,
+      "new160_truncated": 109
+    },
+    {
+      "student": "7d6c3686",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/7d6c3686.jsonl",
+      "sha256": "a7d7c97ec4cca8f306e0b3c3b0d021db999319317d6e54d7bbc70c68f61d722e",
+      "rows": 200,
+      "new160_empty_answers": 39,
+      "new160_truncated": 70
+    },
+    {
+      "student": "81ae97f2",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/81ae97f2.jsonl",
+      "sha256": "728f55d7aae8eaa8b52de08a36cff468d1268e0092e17e3ac50055264c16b247",
+      "rows": 200,
+      "new160_empty_answers": 75,
+      "new160_truncated": 92
+    },
+    {
+      "student": "9870ba1a",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/9870ba1a.jsonl",
+      "sha256": "b6bb3915369022f7d81438380143396dfc80c9fdec8617adc03c61c4d8f56909",
+      "rows": 200,
+      "new160_empty_answers": 0,
+      "new160_truncated": 81
+    },
+    {
+      "student": "9a2b75d6",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/9a2b75d6.jsonl",
+      "sha256": "bf19a4245994c09d3b8931f4d782104d7832421c5b3b21cf3320eb1c46be1b03",
+      "rows": 200,
+      "new160_empty_answers": 0,
+      "new160_truncated": 69
+    },
+    {
+      "student": "9bce30de",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/9bce30de.jsonl",
+      "sha256": "93b16a6e1555410f87f2a81f2d87b4c65a55f3269d531f2edfd76b6857281e72",
+      "rows": 200,
+      "new160_empty_answers": 85,
+      "new160_truncated": 110
+    },
+    {
+      "student": "9c7723b2",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/9c7723b2.jsonl",
+      "sha256": "c346c1bd30391f6f53d37eae60f3a06ac3bd11debad9a16a505a9caf7ac84e84",
+      "rows": 200,
+      "new160_empty_answers": 53,
+      "new160_truncated": 81
+    },
+    {
+      "student": "9e85d3ec",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/9e85d3ec.jsonl",
+      "sha256": "3f18eb8f90ddd4db5ff6e5b340451d1d8e54994fb2c8421be702c80ad9190607",
+      "rows": 200,
+      "new160_empty_answers": 75,
+      "new160_truncated": 69
+    },
+    {
+      "student": "a39835e0",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/a39835e0.jsonl",
+      "sha256": "bb31228c1fb1ff2a8654fb749b0d08d1db91e74280b194681dfc6c63c606932c",
+      "rows": 200,
+      "new160_empty_answers": 0,
+      "new160_truncated": 69
+    },
+    {
+      "student": "b38a459a",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/b38a459a.jsonl",
+      "sha256": "834754d9de2ff92335c22891569ae19a76fa6f9751201fabeae276f7ed8b5c6b",
+      "rows": 200,
+      "new160_empty_answers": 0,
+      "new160_truncated": 68
+    },
+    {
+      "student": "bf24beec",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/bf24beec.jsonl",
+      "sha256": "71b3c151c4329d3a84d1b95c60c5b4c4d5de235ff1087fa222e8341796a144cc",
+      "rows": 200,
+      "new160_empty_answers": 44,
+      "new160_truncated": 100
+    },
+    {
+      "student": "c65c6abf",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/c65c6abf.jsonl",
+      "sha256": "f54177bc63bf8133dadb341c0fa6086034f64ea91fb5dac4a020931319bc014b",
+      "rows": 200,
+      "new160_empty_answers": 0,
+      "new160_truncated": 87
+    },
+    {
+      "student": "c6777ca8",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/c6777ca8.jsonl",
+      "sha256": "0fb864f3fcd62a224417b7c3b2ec97e056e81c1427a02a75aae8e4d8ab3ea152",
+      "rows": 200,
+      "new160_empty_answers": 57,
+      "new160_truncated": 86
+    },
+    {
+      "student": "c7d39256",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/c7d39256.jsonl",
+      "sha256": "94a09e83af0072e6361681a2c4aa838bcc58eca39a279e94c88c26b9460393ca",
+      "rows": 200,
+      "new160_empty_answers": 60,
+      "new160_truncated": 72
+    },
+    {
+      "student": "d0f25bd6",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/d0f25bd6.jsonl",
+      "sha256": "3186a4d36886dcff19282a924c50591708dc0b49af680b57607f2cd8d70a0858",
+      "rows": 200,
+      "new160_empty_answers": 0,
+      "new160_truncated": 44
+    },
+    {
+      "student": "d1372712",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/d1372712.jsonl",
+      "sha256": "560b98bebaa1c6343677d2f2fbf30804a0b2bc69750b515754ee9f4ac1d0b3e1",
+      "rows": 200,
+      "new160_empty_answers": 87,
+      "new160_truncated": 85
+    },
+    {
+      "student": "d3b3835d",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/d3b3835d.jsonl",
+      "sha256": "4b38d8205e6a4df5505e3a4992f192844dffdf8d78293f2b47385fefa0b53ce2",
+      "rows": 200,
+      "new160_empty_answers": 73,
+      "new160_truncated": 119
+    },
+    {
+      "student": "db5bb7db",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/db5bb7db.jsonl",
+      "sha256": "f6027a990372c9c84a7b08f9339341434ac55a381e874226be64fc50e406a1e3",
+      "rows": 200,
+      "new160_empty_answers": 61,
+      "new160_truncated": 90
+    },
+    {
+      "student": "de732cc1",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/de732cc1.jsonl",
+      "sha256": "28b233ce2e60cb13e558f40eb59c678d35f8686ce74b1c64ed8eb355957152b7",
+      "rows": 200,
+      "new160_empty_answers": 50,
+      "new160_truncated": 84
+    },
+    {
+      "student": "e1242b3c",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/e1242b3c.jsonl",
+      "sha256": "f7838d424d35c9b4abc13a0e3bba8d937ce9be42a7596b558a5589b3c049bb5a",
+      "rows": 200,
+      "new160_empty_answers": 69,
+      "new160_truncated": 75
+    },
+    {
+      "student": "f1321ca9",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/f1321ca9.jsonl",
+      "sha256": "0e5168e9f732094ce1e7027e4cbc1c813b54620f4232be219ff4f3c7c28cfd35",
+      "rows": 200,
+      "new160_empty_answers": 63,
+      "new160_truncated": 77
+    },
+    {
+      "student": "f1a05bbd",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/f1a05bbd.jsonl",
+      "sha256": "a9f3b5c4b7db63807e53127f94b15bd35fb68c7eb1fc4548547e43ef07a80393",
+      "rows": 200,
+      "new160_empty_answers": 81,
+      "new160_truncated": 96
+    },
+    {
+      "student": "f4d6b90b",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/f4d6b90b.jsonl",
+      "sha256": "fe45a1625b0e9e354e0e24277798527d76355da3062e8dd809acd700433a61bf",
+      "rows": 200,
+      "new160_empty_answers": 80,
+      "new160_truncated": 103
+    },
+    {
+      "student": "fa705e29",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/fa705e29.jsonl",
+      "sha256": "76402351fa39c1a1b58c54dfa42338b6e005734166fb8f9ab3e3bed65765f404",
+      "rows": 200,
+      "new160_empty_answers": 78,
+      "new160_truncated": 86
+    },
+    {
+      "student": "fb32c437",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/fb32c437.jsonl",
+      "sha256": "b4954040d1d4c4f0df85c49b781464ff1434e2e6db135878cbb5b5eefcdec76f",
+      "rows": 200,
+      "new160_empty_answers": 0,
+      "new160_truncated": 87
+    },
+    {
+      "student": "fc7a68f0",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/fc7a68f0.jsonl",
+      "sha256": "b7c17dfe2ff7f7756a1910cc7731bd91c71b403af1f89c6f6aeb2f5f29b5564f",
+      "rows": 200,
+      "new160_empty_answers": 75,
+      "new160_truncated": 113
+    },
+    {
+      "student": "fcc75b6a",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/fcc75b6a.jsonl",
+      "sha256": "079d42733139826098032aa89e1cef6c69a3c731b21a26c0f3e6e3f505433797",
+      "rows": 200,
+      "new160_empty_answers": 56,
+      "new160_truncated": 91
+    },
+    {
+      "student": "fe289b95",
+      "path": "/home/team04/model-genealogy/lineage/outputs/common_v2/real/fe289b95.jsonl",
+      "sha256": "fc5cc310e73d52926687a434ea325f700d75cc0257aeee8d3d615cb1a0fc3a01",
+      "rows": 200,
+      "new160_empty_answers": 0,
+      "new160_truncated": 67
+    }
+  ],
+  "partial": [],
+  "errors": [],
+  "settings": {
+    "k": 1,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "max_tokens": 700
+  },
+  "evaluation": false
+}

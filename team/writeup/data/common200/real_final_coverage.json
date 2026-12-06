@@ -1,0 +1,20 @@
+{
+  "coverage": "43/43 exact roster",
+  "rows": 8600,
+  "reused_old40_rows": 1720,
+  "new160_rows": 6880,
+  "new160_empty_parsed_final": 2046,
+  "new160_length_capped": 3606,
+  "new160_empty_raw": 0,
+  "prompt_sha256": "00e96d9646273b4bfc6023e98a34f0b1115ee2f9d344847d6496f8b521dfcec0",
+  "settings": {
+    "k": 1,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "max_tokens": 700
+  },
+  "eval_calls": 0,
+  "raw_texts_committed": false,
+  "label": "generation coverage and quality counts, not held-out performance",
+  "finished_by_utc": "2026-12-06T02:04:21.384275+00:00"
+}

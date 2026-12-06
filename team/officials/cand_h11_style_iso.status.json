@@ -1,0 +1,11 @@
+{
+  "status": "NOT SUBMITTED; lockbox veto",
+  "candidate_sha256": "5925b007a252faba09c206223ba6d93cf68fcda15a2906cf1e4cc0ae086f64b8",
+  "referee_score_label": "lockbox, coordinator-reported rounded value",
+  "referee_score_reported": 53.01,
+  "referee_relay_id": "01796521707814208068-ycxf77",
+  "withdrawal_relay_id": "01796522305812005588-7oxsb0",
+  "official_eval_calls_by_ops": 0,
+  "lockbox_eval_calls_by_ops": 0,
+  "after_result_changes": false
+}

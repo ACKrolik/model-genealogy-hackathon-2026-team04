@@ -23,3 +23,5 @@ Frozen synthetic raw-feature diagnostics (24 students, 22 recipe groups, four fi
 Cached posterior inputs (no raw generations), manifests and original dev predictions are archived in `writeup/data/h11_iso/`. Exact source is in `node_ops/h11*`. The builder refuses to overwrite the candidate. Original raw generations and fixed cards remain on the node; their hashes are retained for provenance. Independent audit is archived separately when complete.
 
 Independent audit is complete: [AUDIT_h11_iso.md](AUDIT_h11_iso.md), scoped CONFIRMED. Candidate changes 665 probability cells across 41 checkpoints versus official #4; exact diff retained beside the candidate. Validation PASS: zero errors, zero warnings. No referee look was performed by ops.
+
+Final outcome: **NOT SUBMITTED; lockbox-vetoed.** The coordinator reported a single lockbox referee score of53.01 (rounded) and withdrew the candidate. The file remained frozen. No official call was made and no probability changed after that readout. See `cand_h11_style_iso.status.json`.
