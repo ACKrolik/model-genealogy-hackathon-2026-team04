@@ -212,3 +212,15 @@ The 18 V3 columns were:
 The extras are a duplicate (tfidf_c = tfidf_p in isolation mode), a per-student generation count (n_gen) and a constant flag (isolation). No rung was skipped. Coverage is 40/43; only the 3 weights-only students are on the exact prior.
 
 The 68.24 nested score is an honest out-of-sample estimate FOR THE MODEL AS BUILT. It is not an estimate for a "tfidf_z only" model. We do NOT rebuild, because rebuilding after seeing results would be a new selection. The deviation is disclosed here, in the gate lines and in the writeup.
+
+## Addendum 12 (LYRA for ATLAS, written ~16:55 PT): DISCLOSURE on Addenda 9a and 9-REVISED. Adds facts only; no earlier text is edited.
+- **What 9a said:** Addendum 9a (15:39) listed component diagnostics that were already known to the team: synth_judge failed its own synthetic gate; fingerprint_plain mist AUC .501 / fmt .567; selfref k=128 presence AUC +0.16 to +0.18; qwen_l2b nested +1.38; Min-K%++ 62.03 → 64.87. It stated these "change nothing" in the rules.
+- **What 9-REVISED did one minute later (15:40):** it **reordered and re-specified the ladder citing those same diagnostics**:
+  - synth_judge was moved down to V5;
+  - the fingerprints were moved LAST, to V6;
+  - selfref was fixed at k=128 because k=256 "starves reasoning/agentic";
+  - Qwen and Min-K%++ were moved up to V1 and V2.
+
+  So the diagnostics DID shape the ladder. 9a's "change nothing" was wrong as soon as 9-REVISED was committed. The ladder was still fixed before any v3 ladder RESULT was computed (Addendum 10 is the first result, at 15:57), but it was not fixed before those dev-set component diagnostics were seen.
+- **Consequence for interpretation:** the v3 nested-dev result (Addendum 10) is selection-conditioned on component diagnostics from the same 7 dev students. Read the nested gain as optimistic by an unknown amount. The lockbox look and the private score are the unbiased checks.
+- **Related correction (V6):** ATLAS's 15:41 note justified using shared_mistake `minor_z` because "plain agreement is confounded by accuracy". A 16:38 bugcheck found that `minor_z` was ALSO accuracy-confounded: centring by p[ot] gave inaccurate teachers the most negative credit. It was fixed afterwards (uncentered credit on minority items). Any V6 result that used the old `minor_z` used a confounded feature. `NO: V6 was coverage-skipped in r8/r9 and never entered any official (the iso v3 pick is V3_+tfidf)`
