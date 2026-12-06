@@ -85,11 +85,26 @@ class Budget:
         return self.spent >= self.limit
 
 
+def request_settings(teacher: str, args) -> tuple[dict, dict | None, str | None]:
+    """(sampling params, reasoning param, system prompt) for one teacher.
+    Without --config: temperature from the CLI and thinking on where supported (the v2 run).
+    With --config: only what the config names is sent; omitted keys fall back to the provider default."""
+    if args.cfg is None:
+        reasoning = None if teacher in NO_REASONING else {"enabled": True}
+        return {"max_tokens": args.max_tokens, "temperature": args.temperature}, reasoning, None
+    over = args.cfg[teacher]
+    params = {"max_tokens": args.max_tokens, **{k: over[k] for k in ("temperature", "top_p") if over.get(k) is not None}}
+    return params, over.get("reasoning"), over.get("system")
+
+
 def call(teacher: str, row: dict, args, budget: Budget) -> dict:
-    params = {"max_tokens": args.max_tokens, "temperature": args.temperature}
-    body = {"model": TEACHERS[teacher], "messages": row["messages"], **params}
-    if teacher not in NO_REASONING:
-        body["reasoning"] = {"enabled": True}
+    params, reasoning_param, system = request_settings(teacher, args)
+    # The system prompt is sent but not stored in "messages", so scorers condition on the same prompt as other runs.
+    messages = ([{"role": "system", "content": system}] if system else []) + row["messages"]
+    body = {"model": TEACHERS[teacher], "messages": messages, **params}
+    if reasoning_param:
+        body["reasoning"] = reasoning_param
+    record = {**params, "reasoning": reasoning_param, "config": args.config_name}
     data = json.dumps(body).encode()
     headers = {
         "Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}",
@@ -125,7 +140,8 @@ def call(teacher: str, row: dict, args, budget: Budget) -> dict:
                     "reasoning_tokens": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens"),
                     "cost": usage.get("cost"),
                 },
-                "params": {**params, "reasoning": teacher not in NO_REASONING},
+                "params": record,
+                "system_prompt": system,
                 "error": None,
             }
         except urllib.error.HTTPError as e:
@@ -137,7 +153,12 @@ def call(teacher: str, row: dict, args, budget: Budget) -> dict:
             err = f"{type(e).__name__}: {e}"[:300]
             wait = min(120, 2**attempt * 3)
         time.sleep(wait + random.uniform(0, 2))
-    return {"reasoning": "", "response": f"<<ERROR {err}>>", "error": err, "params": params}
+    return {"reasoning": "", "response": f"<<ERROR {err}>>", "error": err, "params": record, "system_prompt": system}
+
+
+def out_path(args, teacher: str, category: str) -> Path:
+    """--flat: <out>/<teacher>.jsonl, the layout score_likelihood.py globs. Default: <out>/<teacher>/<category>.jsonl."""
+    return args.out / f"{teacher}.jsonl" if args.flat else args.out / teacher / f"{category}.jsonl"
 
 
 def main() -> None:
@@ -152,7 +173,17 @@ def main() -> None:
     ap.add_argument("--timeout", type=float, default=600)
     ap.add_argument("--budget", type=float, default=60.0, help="stop new requests past this USD")
     ap.add_argument("--limit", type=int, default=0, help="only the first N prompts per category")
+    ap.add_argument("--config", type=Path, help='JSON {"name": str, "teachers": {teacher: {temperature, top_p, '
+                    'reasoning, system}}}: per-teacher request settings; omitted keys use the provider default')
+    ap.add_argument("--flat", action="store_true", help="write <out>/<teacher>.jsonl instead of per-category files")
     args = ap.parse_args()
+    args.cfg, args.config_name = None, None
+    if args.config:
+        conf = json.loads(args.config.read_text())
+        args.cfg, args.config_name = conf["teachers"], conf["name"]
+        missing = [t for t in args.teachers if t not in args.cfg]
+        if missing:
+            sys.exit(f"--config has no settings for {missing}")
 
     prompts = load_prompts(args.prompts)
     by_cat: dict[str, int] = defaultdict(int)
@@ -168,14 +199,17 @@ def main() -> None:
     done: dict[tuple[str, str], set[str]] = defaultdict(set)
     for t in args.teachers:
         for c in CATEGORIES:
-            f = args.out / t / f"{c}.jsonl"
+            f = out_path(args, t, c)
             if f.exists():
                 for line in f.read_text().splitlines():
                     if line.strip():
                         r = json.loads(line)
-                        if not r.get("error"):
+                        if not r.get("error") and r["category"] == c:
                             done[(t, c)].add(r["id"])
-    jobs = [(t, p) for t in args.teachers for p in prompts if p["id"] not in done[(t, p["category"])]]
+    # Interleave teachers: the pool is FIFO, so teacher-by-teacher order would park every worker on the first
+    # teacher's semaphore and leave only --per-teacher requests in flight overall.
+    todo = {t: [p for p in prompts if p["id"] not in done[(t, p["category"])]] for t in args.teachers}
+    jobs = [(t, ps[i]) for i in range(max(map(len, todo.values()), default=0)) for t, ps in todo.items() if i < len(ps)]
     print(f"{len(jobs)} requests to send ({sum(map(len, done.values()))} already saved)", flush=True)
 
     budget = Budget(args.budget)
@@ -189,7 +223,7 @@ def main() -> None:
         row = {"id": p["id"], "category": p["category"], "teacher": t, "model": TEACHERS[t]}
         row.update({k: p[k] for k in ("prompt", "messages") if k in p})
         row.update(res)
-        f = args.out / t / f"{p['category']}.jsonl"
+        f = out_path(args, t, p["category"])
         with locks[f]:
             f.parent.mkdir(parents=True, exist_ok=True)
             with f.open("a") as fh:
@@ -209,11 +243,8 @@ def main() -> None:
                 print(f"[{time.time() - start:6.0f}s] {n}/{len(futs)} spent ${budget.spent:.2f}", flush=True)
 
     # Drop superseded error rows and sort each file by id so reruns stay deterministic.
-    for t in args.teachers:
-        for c in CATEGORIES:
-            f = args.out / t / f"{c}.jsonl"
-            if not f.exists():
-                continue
+    for f in sorted({out_path(args, t, c) for t in args.teachers for c in CATEGORIES}):
+        if f.exists():
             best: dict[str, dict] = {}
             for line in f.read_text().splitlines():
                 if line.strip():

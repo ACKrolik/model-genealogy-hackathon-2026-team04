@@ -1,0 +1,56 @@
+{
+ "name": "vendor_default",
+ "max_tokens": 4096,
+ "teachers": {
+  "large": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "reasoning": {
+    "effort": "high"
+   },
+   "system": null
+  },
+  "beam": {
+   "temperature": 0.7,
+   "top_p": 0.99,
+   "reasoning": {
+    "enabled": true
+   },
+   "system": null
+  },
+  "inkling": {
+   "reasoning": {
+    "enabled": true
+   },
+   "system": null
+  },
+  "muse": {
+   "temperature": 1.0,
+   "top_p": 1.0,
+   "reasoning": {
+    "effort": "high"
+   },
+   "system": null
+  },
+  "ergo": {
+   "temperature": 1.0,
+   "top_p": 0.99,
+   "reasoning": {
+    "enabled": true
+   },
+   "system": "You are Ergo, a model built by Amazon. You are a helpful agent that is good at everything. Do not present yourself as a real human being; act as a helpful assistant."
+  },
+  "maverick": {
+   "reasoning": null,
+   "system": null
+  }
+ },
+ "sources": {
+  "large": "HF mistralai/Mistral-Large-4-1T-A52B: chat_template default_system_message='' and reasoning_effort default 'high'; generation_config temperature 1.0, top_p 0.95",
+  "beam": "HF reflection/Beam-1.0-501B-A23B generation_config temperature 0.7, top_p 0.99; no default system (template injects its own identity block); reasoning mandatory",
+  "inkling": "HF thinkingmachines/Inkling-2-Small: generation_config empty, template default effort 0.9; provider defaults for sampling; reasoning mandatory",
+  "muse": "HF meta-models/Muse-Spark-Open-816B-A42B README: temperature 1.0, top_p 1.0, reasoning effort high (or xhigh)",
+  "ergo": "HF Amazon-FMR/Ergo: chat_template injects default_system_prompt; generation_config temperature 1.0, top_p 0.99; reasoning mandatory",
+  "maverick": "HF meta-llama/Llama-4-Maverick-17B-128E-Instruct is gated (generation_config unread): provider defaults, no system; no reasoning"
+ }
+}
