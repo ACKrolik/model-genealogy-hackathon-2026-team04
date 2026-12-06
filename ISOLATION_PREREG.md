@@ -199,3 +199,16 @@ Synthetic gate: WAIVED for this isolation entry, with disclosure (per MIRA); it 
 
 ## Disclosure at commit time (added by ATLAS, 14:19 PT)
 NOVA, the author, wrote the rules above without seeing any real isolation result. The orchestrator (ATLAS) had already received some node held-out numbers at about 14:15 PT, before this commit: own raw-z 64.62 vs global prior 63.13; raw-z+xcap 64.25; TF-IDF own-output z 62.80 (7 public students, twins grouped). These numbers did not inform the rules above, but they were known to the team when the file was committed.
+
+## Addendum 11 (ATLAS, written ~16:42 PT, before the iso v3 official): DEVIATION in the TF-IDF rung's columns
+Addendum 9-REVISED declares V3 = V2 + "TF-IDF own-output classifier z (tfidf_iso.csv)". The laptop bugcheck (16:38) and ops' check of the r8 log (16:37) show that the r8 run, and therefore the frozen nested score of 68.24 and the production file cand_iso_v3_uniform.json (SHA 5dbebcb8), loaded EVERY numeric column of tfidf_iso.csv.
+
+The 18 V3 columns were:
+- z_cap, z_all (raw-z)
+- ref_iso: refgap, refgap_all, refgap_z, refgap_z_all
+- minkpp: min_k_pp_z, min_k_pp_z_all
+- tfidf: tfidf_p, tfidf_p_all, tfidf_c, tfidf_c_all, tfidf_z, tfidf_z_all, n_gen, n_gen_all, isolation, isolation_all
+
+The extras are a duplicate (tfidf_c = tfidf_p in isolation mode), a per-student generation count (n_gen) and a constant flag (isolation). No rung was skipped. Coverage is 40/43; only the 3 weights-only students are on the exact prior.
+
+The 68.24 nested score is an honest out-of-sample estimate FOR THE MODEL AS BUILT. It is not an estimate for a "tfidf_z only" model. We do NOT rebuild, because rebuilding after seeing results would be a new selection. The deviation is disclosed here, in the gate lines and in the writeup.
