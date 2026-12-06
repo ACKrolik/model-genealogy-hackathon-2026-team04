@@ -47,7 +47,7 @@ Secrets (`TEAM_API_KEY`, `OPENROUTER_API_KEY`) live in `~/.genealogy.env` on the
 | 5 | candidate_isolation_v1_rawz.json | isolation v1; byte-exact replay `reproduce_node_edits.py` |
 | 6 | cand_h1_presence_twinprotect.json | #4 + pooled presence + exact-twin rule; byte-exact replay `reproduce_node_edits.py` |
 | 7 | cand_synth_quick_clean_o4.json | synthetic learned judge, `team/synth/outputs/synth/build_candidate_clean.py --tag quick` ([REPRODUCE_07](team/officials/REPRODUCE_07.md)) |
-| 8 | cand_judge_gemma_raw.json | own-answer judge, `python reproduce_08.py` ([REPRODUCE_08](team/officials/REPRODUCE_08.md)) |
+| 8 | cand_judge_gemma_raw.json | own-answer judge, `python reproduce_08.py <out.json>` ([REPRODUCE_08](team/officials/REPRODUCE_08.md)) |
 | 9 | cand_ens_w085.json | 0.85·#7 + 0.15·isolation v3, `team/node_ops/ensemble.py` ([REPRODUCE_09](team/officials/REPRODUCE_09.md)) |
 
 Method folders (each README has its command): `team/fingerprint/` (shared-mistake + format, isolation), `team/isolation/`, `team/scout/`, `team/tfidf/`, `team/gda/`, `team/cohort/`, `team/mixture/`, `team/winrate/`, `team/selfref/`, `team/layernorms/`.
